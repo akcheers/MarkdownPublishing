@@ -36,7 +36,7 @@ A|--2--   (finger 2)
 E|--0--
 ```
 
-<img src="https://chordbank.com/cb4dg/earthy_clo_1_750.pngg" alt="Alt text description" width="400" />
+<img src="https://chordbank.com/cb4dg/earthy_clo_1_750.png" alt="Alt text description" width="400" />
 
 Strum: all 6 strings.
 
