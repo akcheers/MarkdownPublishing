@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Markdown Notes</title>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --sidebar-bg: #f6f8fa;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --accent: #0969da;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      display: flex;
+      min-height: 100vh;
+    }
+    aside {
+      width: 260px;
+      flex-shrink: 0;
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border);
+      padding: 16px;
+      overflow-y: auto;
+    }
+    aside h2 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+    }
+    aside ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    aside li { margin: 4px 0; }
+    aside a {
+      display: block;
+      padding: 6px 8px;
+      border-radius: 6px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.92rem;
+      word-break: break-word;
+    }
+    aside a:hover { background: #eaeef2; }
+    aside a.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    main {
+      flex: 1;
+      max-width: 820px;
+      padding: 32px 40px;
+      line-height: 1.6;
+    }
+    main img { max-width: 100%; }
+    main pre {
+      background: var(--sidebar-bg);
+      padding: 12px;
+      border-radius: 6px;
+      overflow-x: auto;
+    }
+    @media (max-width: 720px) {
+      body { flex-direction: column; }
+      aside { width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
+      main { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <aside>
+    <h2 id="site-title">Notes</h2>
+    <ul id="nav"><li>Loading...</li></ul>
+  </aside>
+  <main id="content">Select a file from the sidebar.</main>
+
+  <script>
+    // --- TWEAK THESE SETTINGS ---
+    const CONFIG = {
+      owner: "YOUR_GITHUB_USERNAME",
+      repo: "YOUR_REPO_NAME",
+      branch: "main",
+      folder: "mds",
+      title: "Notes"
+    };
+    // ----------------------------
+
+    document.title = CONFIG.title;
+    document.getElementById("site-title").textContent = CONFIG.title;
+
+    const navEl = document.getElementById("nav");
+    const contentEl = document.getElementById("content");
+
+    async function loadFile(path, linkEl) {
+      document.querySelectorAll("#nav a").forEach(a => a.classList.remove("active"));
+      if (linkEl) linkEl.classList.add("active");
+      location.hash = encodeURIComponent(path);
+
+      contentEl.innerHTML = "Loading...";
+      const rawUrl = `https://raw.githubusercontent.com/${CONFIG.owner}/${CONFIG.repo}/${CONFIG.branch}/${path}`;
+      const res = await fetch(rawUrl);
+      if (!res.ok) {
+        contentEl.innerHTML = `<p>Failed to load <code>${path}</code>.</p>`;
+        return;
+      }
+      const md = await res.text();
+      contentEl.innerHTML = marked.parse(md);
+    }
+
+    async function init() {
+      const apiUrl = `https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repo}/git/trees/${CONFIG.branch}?recursive=1`;
+      const res = await fetch(apiUrl);
+      if (!res.ok) {
+        navEl.innerHTML = "<li>Could not load file list. Check CONFIG.</li>";
+        return;
+      }
+
+      const data = await res.json();
+      const prefix = CONFIG.folder.replace(/^\/|\/$/g, "") + "/";
+      const files = (data.tree || [])
+        .filter(item => item.type === "blob" && item.path.startsWith(prefix) && item.path.endsWith(".md"))
+        .map(item => item.path)
+        .sort();
+
+      navEl.innerHTML = "";
+      if (files.length === 0) {
+        navEl.innerHTML = `<li>No .md files found in <code>${prefix}</code></li>`;
+        return;
+      }
+
+      let initialLink = null;
+      let initialPath = files[0];
+      const hashPath = decodeURIComponent(location.hash.slice(1));
+      if (hashPath && files.includes(hashPath)) {
+        initialPath = hashPath;
+      }
+
+      for (const path of files) {
+        const label = path.slice(prefix.length).replace(/\.md$/i, "").replace(/[-_]/g, " ");
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = "#" + encodeURIComponent(path);
+        a.textContent = label;
+        a.onclick = (e) => {
+          e.preventDefault();
+          loadFile(path, a);
+        };
+        if (path === initialPath) initialLink = a;
+        li.appendChild(a);
+        navEl.appendChild(li);
+      }
+
+      loadFile(initialPath, initialLink);
+    }
+
+    init();
+  </script>
+</body>
+</html>
