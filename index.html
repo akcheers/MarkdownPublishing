@@ -82,12 +82,29 @@
   <main id="content">Select a file from the sidebar.</main>
 
   <script>
+    function detectGitHubRepo(folder = "mds") {
+      const host = location.hostname;
+      const parts = location.pathname.split("/").filter(Boolean);
+      const cleanFolder = folder.replace(/^\/|\/$/g, "");
+
+      if (host.endsWith(".github.io")) {
+        const owner = host.slice(0, -".github.io".length);
+        const isUserSite = parts.length === 0 || parts[0] === cleanFolder;
+        const repo = isUserSite ? `${owner}.github.io` : parts[0];
+        return { owner, repo };
+      }
+      return { owner: null, repo: null };
+    }
+
     // --- TWEAK THESE SETTINGS ---
+    const folder = "mds";
+    const detected = detectGitHubRepo(folder);
+
     const CONFIG = {
-      owner: "YOUR_GITHUB_USERNAME",
-      repo: "YOUR_REPO_NAME",
+      owner: detected.owner || "YOUR_GITHUB_USERNAME",
+      repo: detected.repo || "YOUR_REPO_NAME",
       branch: "main",
-      folder: "mds",
+      folder,
       title: "Notes"
     };
     // ----------------------------
