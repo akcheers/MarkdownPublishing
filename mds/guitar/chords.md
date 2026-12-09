@@ -35,6 +35,8 @@ D|--2--   (finger 3)
 A|--2--   (finger 2)
 E|--0--
 ```
+![](https://chordbank.com/cb4dg/earthy_clo_1_750.png)
+
 Strum: all 6 strings.
 
 ### Am (A minor)
