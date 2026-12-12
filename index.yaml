@@ -1,0 +1,17 @@
+site_name: PERSONAL NOTES
+
+nav:
+  Budgeting:
+    Budgeting: mds/budgeting/budgeting.md
+  Diet:
+    Ingredients: mds/diet/Ingredients.md
+    Recipes: mds/diet/Recipes.md
+  Guitar:
+    Overview: mds/guitar/init.md
+    Chords: mds/guitar/chords.md
+    Tabs Index: mds/guitar/Tabs.md
+    Song Tabs:
+      American Idiot: mds/guitar/tabs/AmericanIdiot.md
+      The Anthem: mds/guitar/tabs/TheAnthem.md
+  Skincare:
+    Context: mds/skincare/Context.md
