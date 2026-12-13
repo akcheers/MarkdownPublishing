@@ -36,7 +36,7 @@ A|--2--   (finger 2)
 E|--0--
 ```
 
-<img src="https://chordbank.com/cb4dg/earthy_clo_1_750.png" alt="Alt text description" width="400" />
+<img src="https://chordbank.com/cb4dg/earthy_clo_1_750.png" alt="Chord diagram for Em" width="200" />
 
 Strum: all 6 strings.
 
@@ -50,6 +50,9 @@ D|--2--   (finger 2)
 A|--0--
 E|--x--
 ```
+
+<img src="https://chordbank.com/cb4dg/artful_luigi_1_750.png" alt="Chord diagram for Am" width="200" />
+
 Strum: 5 strings (skip low E).
 
 ### E (E major)
@@ -62,6 +65,9 @@ D|--2--   (finger 3)
 A|--2--   (finger 2)
 E|--0--
 ```
+
+<img src="https://chordbank.com/cb4dg/earthy_ian_1_750.png" alt="Chord diagram for E" width="200" />
+
 Strum: all 6 strings. It's the same shape as Em plus one finger.
 
 ### A (A major)
@@ -74,6 +80,9 @@ D|--2--   (finger 1)
 A|--0--
 E|--x--
 ```
+
+<img src="https://chordbank.com/cb4dg/artful_mae_1_750.png" alt="Chord diagram for A" width="200" />
+
 Strum: 5 strings (skip low E). The three fingers sit side by side on the 2nd fret.
 
 ### D (D major)
@@ -86,6 +95,9 @@ D|--0--
 A|--x--
 E|--x--
 ```
+
+<img src="https://chordbank.com/cb4dg/acidic_mel_1_750.png" alt="Chord diagram for D" width="200" />
+
 Strum: 4 strings (skip low E and A).
 
 ### Dm (D minor)
@@ -98,6 +110,9 @@ D|--0--
 A|--x--
 E|--x--
 ```
+
+<img src="https://chordbank.com/cb4dg/acidic_mei_1_750.png" alt="Chord diagram for Dm" width="200" />
+
 Strum: 4 strings.
 
 ### C (C major)
@@ -110,6 +125,9 @@ D|--2--   (finger 2)
 A|--3--   (finger 3)
 E|--x--
 ```
+
+<img src="https://chordbank.com/cb4dg/cagey_dani_1_750.png" alt="Chord diagram for C" width="200" />
+
 Strum: 5 strings (skip low E). This one is a stretch at first, so be patient.
 
 ### G (G major)
@@ -122,6 +140,9 @@ D|--0--
 A|--2--   (finger 1)
 E|--3--   (finger 2)
 ```
+
+<img src="https://chordbank.com/cb4dg/notable_cora_1_750.png" alt="Chord diagram for G" width="200" />
+
 Strum: all 6 strings. Some players use fingers 2, 1, 3 and some use 3, 2, 4. Pick whichever makes switching to C and D easier.
 
 ---
@@ -141,6 +162,8 @@ A|--2--   (finger 2)
 E|--0--
 ```
 
+<img src="https://chordbank.com/cb4dg/dynamic_ian_1_750.png" alt="Chord diagram for E7" width="200" />
+
 ### A7
 
 ```
@@ -151,6 +174,8 @@ D|--2--   (finger 1)
 A|--0--
 E|--x--
 ```
+
+<img src="https://chordbank.com/cb4dg/artful_dix_1_750.png" alt="Chord diagram for A7" width="200" />
 
 ### D7
 
@@ -163,6 +188,8 @@ A|--x--
 E|--x--
 ```
 
+<img src="https://chordbank.com/cb4dg/acidic_luna_1_750.png" alt="Chord diagram for D7" width="200" />
+
 ### G7
 
 ```
@@ -174,6 +201,8 @@ A|--2--   (finger 2)
 E|--3--   (finger 3)
 ```
 
+<img src="https://chordbank.com/cb4dg/notable_cob_1_750.png" alt="Chord diagram for G7" width="200" />
+
 ### B7
 
 ```
@@ -184,6 +213,8 @@ D|--1--   (finger 1)
 A|--2--   (finger 2)
 E|--x--
 ```
+
+<img src="https://chordbank.com/cb4dg/bouncy_lois_1_750.png" alt="Chord diagram for B7" width="200" />
 
 ---
 
@@ -199,6 +230,9 @@ D|--2--   (finger 2)
 A|--3--   (finger 3)
 E|--x--
 ```
+
+<img src="https://chordbank.com/cb4dg/cagey_eli_1_750.png" alt="Chord diagram for Cadd9" width="200" />
+
 Written as `x32033`. It sounds great and is easy to switch to from G, since you can keep your ring and pinky fingers near the high strings.
 
 ### Asus2
@@ -212,6 +246,8 @@ A|--0--
 E|--x--
 ```
 
+<img src="https://chordbank.com/cb4dg/artful_liz_1_750.png" alt="Chord diagram for Asus2" width="200" />
+
 ### Asus4
 
 ```
@@ -222,6 +258,8 @@ D|--2--   (finger 1)
 A|--0--
 E|--x--
 ```
+
+<img src="https://chordbank.com/cb4dg/artful_meg_1_750.png" alt="Chord diagram for Asus4" width="200" />
 
 ### Dsus2
 
@@ -234,6 +272,8 @@ A|--x--
 E|--x--
 ```
 
+<img src="https://chordbank.com/cb4dg/acidic_meg_1_750.png" alt="Chord diagram for Dsus2" width="200" />
+
 ### Dsus4
 
 ```
@@ -244,6 +284,8 @@ D|--0--
 A|--x--
 E|--x--
 ```
+
+<img src="https://chordbank.com/cb4dg/acidic_mia_1_750.png" alt="Chord diagram for Dsus4" width="200" />
 
 ---
 
@@ -261,6 +303,8 @@ D|--x--   (finger 4 – optional, adds the octave)
 A|--x--   (finger 3)
 E|--x--   (finger 1 – this is the root)
 ```
+
+<img src="https://chordbank.com/cb4dg/grumpy_ace_5_750.png" alt="Chord diagram for A5 power chord (movable shape, root on 5th fret)" width="200" />
 
 Shape: **index finger** on the low E string at the fret of your root note, **ring finger** two frets higher on the A string, and optionally **pinky** on the D string, also two frets higher.
 
@@ -300,6 +344,9 @@ D|--3--   (finger 3)
 A|--x--
 E|--x--
 ```
+
+<img src="https://chordbank.com/cb4dg/agile_lulu_1_750.png" alt="Chord diagram for F (mini)" width="200" />
+
 Strum: 4 strings. A great stepping stone to the full barre.
 
 ### F major (full barre, E-shape)
@@ -312,6 +359,9 @@ D|--3--   (finger 4)
 A|--3--   (finger 3)
 E|--1--   (finger 1 barre)
 ```
+
+<img src="https://chordbank.com/cb4dg/grumpy_lulu_1_750.png" alt="Chord diagram for F (full barre)" width="200" />
+
 This is the **E major shape** moved up the neck. Slide it to any fret to get any major chord:
 
 | Barre at fret | Chord |
@@ -333,11 +383,16 @@ D|--4--   (finger 3)
 A|--2--   (finger 1 barre)
 E|--x--
 ```
+
+<img src="https://chordbank.com/cb4dg/bestial_sam_2_750.png" alt="Chord diagram for Bm" width="200" />
+
 Written as `x24432`. This is the **Am shape** moved up two frets.
 
 ### B (B major, A-shape barre)
 
 Simplified: `x24442`. This is the **A major shape** moved up two frets.
+
+<img src="https://chordbank.com/cb4dg/bestial_skip_2_750.png" alt="Chord diagram for B" width="200" />
 
 ---
 
