@@ -4,8 +4,8 @@ nav:
   Budgeting:
     Budgeting: mds/budgeting/budgeting.md
   Diet:
-    Ingredients: mds/diet/Ingredients.md
-    Recipes: mds/diet/Recipes.md
+    Ingredients: mds/diet/QuickBowlIngredients.md
+    Recipes: mds/diet/QuickBowlRecipes.md
   Guitar:
     Overview: mds/guitar/init.md
     Chords: mds/guitar/chords.md

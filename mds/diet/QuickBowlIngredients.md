@@ -41,7 +41,7 @@ Context: Meal prep plan built around precut veggies stored in fridge containers,
 - Broccoli florets
 - Edamame (sometimes available)
  
-### Fresh aromatics
+### Fresh aromatics 
 - Onion
 - Garlic (or peeled garlic / ready paste)
 - Ginger
