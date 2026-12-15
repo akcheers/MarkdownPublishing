@@ -28,7 +28,7 @@ E |-------------------------------|  <-- 6th string (Thickest / Low E)
 Numbers written on the lines tell you **which fret to press down** on that specific string. Read tabs from **left to right**.
 
 * **`0`**: Play the string **open** (do not press any fret).
-* **`1` – `24**`: Press down the numbered fret on that string.
+* **`1` – `24`**: Press down the numbered fret on that string.
 * **Single notes**: Numbers appearing one after another horizontally are played sequentially.
 * **Chords**: Numbers stacked vertically on top of each other are played simultaneously.
 
@@ -61,7 +61,7 @@ Letters and symbols placed between or above numbers indicate specific playing te
 | **`\`** | **Slide down** | Pluck the first note and slide your finger down toward the headstock (e.g., `5\3`). |
 | **`b`** | **Bend** | Pluck the note and push the string upward across the fretboard to raise the pitch (e.g., `7b9`). |
 | **`r`** | **Release** | Lower a bent string back down to its original fret/pitch (e.g., `7b9r7`). |
-| **`~` or `v**` | **Vibrato** | Rapidly shake or slightly bend the fretted note back and forth to create a wavering pitch (e.g., `7~~~`). |
+| **`~` or `v`** | **Vibrato** | Rapidly shake or slightly bend the fretted note back and forth to create a wavering pitch (e.g., `7~~~`). |
 | **`x`** | **Muted note** | Lightly rest your fretting finger over the string to deaden it, then pluck for a percussive click. |
 | **`PM`** | **Palm mute** | Rest the edge of your picking hand lightly on the strings near the bridge while strumming. |
 

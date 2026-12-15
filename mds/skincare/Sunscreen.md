@@ -1,4 +1,4 @@
-# My Skin, Explained: Dry, Oil-Averse, and Looking for Sunscreen
+# Choosing a Sunscreen for Dry, Oil-Averse Skin
 
 *Updated Dec 12, 2026. A living reference; items marked "to confirm" get filled in as I check labels.*
 

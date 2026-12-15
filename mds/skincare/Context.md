@@ -1,4 +1,4 @@
-# My Skin Context: Dry but Oil-Averse
+# Skin Profile: Dry but Oil-Averse
  
 A living reference for choosing skincare products. Draft started Nov 30, 2026. Sections marked *to confirm* get filled in as I answer follow-up questions.
  

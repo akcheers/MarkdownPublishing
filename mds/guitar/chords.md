@@ -1,6 +1,6 @@
-# Starter Guitar Chords for Beginners
+# Guitar Chords: Open, Seventh, Power and Barre Shapes
 
-A practical guide to the chords you'll use in the first months of playing electric (or acoustic) guitar.
+The chord shapes used in most rock and pop songs, what each type of chord is made of, and how the shapes relate to each other. Applies to electric and acoustic guitar.
 
 ---
 
@@ -25,7 +25,9 @@ E|  <- thickest string (6th, low E)
 
 ## 1. The Essential Open Chords
 
-### Em (E minor): the easiest chord, start here
+**Open chords** use one or more unfretted (open) strings. A **major** or **minor** chord is built from three notes: the **root** (the note it is named after), the **third** and the **fifth**. The third decides the character: a **major third** (four semitones above the root) sounds bright, a **minor third** (three semitones) sounds darker. Several pairs below (E and Em, A and Am, D and Dm) differ by only that one note, which is why their shapes differ by one finger.
+
+### Em (E minor)
 
 ```
 e|--0--
@@ -68,7 +70,7 @@ E|--0--
 
 <img src="https://chordbank.com/cb4dg/earthy_ian_1_750.png" alt="Chord diagram for E" width="200" />
 
-Strum: all 6 strings. It's the same shape as Em plus one finger.
+Strum: all 6 strings. It's the Em shape plus one finger on the G string, 1st fret. That finger raises the open G (the minor third) to G# (the major third).
 
 ### A (A major)
 
@@ -128,7 +130,7 @@ E|--x--
 
 <img src="https://chordbank.com/cb4dg/cagey_dani_1_750.png" alt="Chord diagram for C" width="200" />
 
-Strum: 5 strings (skip low E). This one is a stretch at first, so be patient.
+Strum: 5 strings (skip low E). The fingers span three frets across three strings, which is the widest stretch of the open chords. It is usually the slowest one to learn.
 
 ### G (G major)
 
@@ -149,7 +151,7 @@ Strum: all 6 strings. Some players use fingers 2, 1, 3 and some use 3, 2, 4. Pic
 
 ## 2. Dominant 7th Chords (Bluesy and Rock Flavor)
 
-These add a "tension" sound and are used constantly in blues, rock, and funk.
+A **dominant 7th** is a major chord plus a fourth note, the **minor seventh** (ten semitones above the root). That added note creates tension that pulls towards the chord a fifth lower: B7 leads naturally to E, E7 to A. This pull is what drives the 12-bar blues, and why these chords are common in blues, rock and funk.
 
 ### E7
 
@@ -218,9 +220,11 @@ E|--x--
 
 ---
 
-## 3. Easy Variations and Substitutes
+## 3. Added-Note and Suspended Chords
 
-### Cadd9: a friendly alternative to C
+A **sus** (suspended) chord replaces the third with the **second** (sus2) or the **fourth** (sus4). With no third it is neither major nor minor, so it sounds open and unresolved, and it is often played just before returning to the plain major chord (Dsus4 → D). An **add9** chord keeps the full major chord and adds the ninth (the second, an octave up).
+
+### Cadd9: a substitute for C
 
 ```
 e|--3--   (finger 4)
@@ -233,7 +237,7 @@ E|--x--
 
 <img src="https://chordbank.com/cb4dg/cagey_eli_1_750.png" alt="Chord diagram for Cadd9" width="200" />
 
-Written as `x32033`. It sounds great and is easy to switch to from G, since you can keep your ring and pinky fingers near the high strings.
+Written as `x32033`. It contains C, E and G plus D, so it can replace C in most songs. Switching from G is fast because the ring and pinky fingers stay on the 3rd fret of the B and high E strings in both shapes.
 
 ### Asus2
 
@@ -291,7 +295,7 @@ E|--x--
 
 ## 4. Power Chords: The Heart of Rock and Metal
 
-Power chords use only two or three notes and are **very** common on electric guitar. They work great with distortion. The root note is on the lowest string and the shape is movable.
+A **power chord** (written with a 5, as in A5) contains only the root and the fifth, often with the root doubled an octave higher. With no third it is neither major nor minor, so it fits both major and minor songs. Distortion adds extra overtones to every note, and fuller chords turn muddy under it; the simple root-and-fifth interval stays clear, which is why power chords dominate rock and metal. The root is on the lowest string played, and because the shape contains no open strings it can be moved to any fret.
 
 ### The movable shape
 
@@ -330,11 +334,11 @@ E5 : 0 2 2 x x x       A5 : x 0 2 2 x x       D5 : x x 0 2 3 x
 
 ---
 
-## 5. Barre Chords (Learn These Next)
+## 5. Barre Chords
 
-Barre chords use your index finger across all six strings like a movable "capo." They're hard at first but unlock **every** chord in every key. Don't worry if they buzz for the first few weeks.
+In a **barre chord** the index finger presses across several strings at one fret, doing the job the nut does in an open chord. The other fingers then form an open-chord shape above it. Because nothing depends on open strings, the shape can slide to any fret, so two or three shapes give every major and minor chord in every key. Buzzing is common at first: the index finger needs enough pressure along its whole length, and rolling it slightly onto its bony edge helps.
 
-### F major (easy mini-version)
+### F major (mini version)
 
 ```
 e|--1--   (finger 1, barre across top two strings)
@@ -347,7 +351,7 @@ E|--x--
 
 <img src="https://chordbank.com/cb4dg/agile_lulu_1_750.png" alt="Chord diagram for F (mini)" width="200" />
 
-Strum: 4 strings. A great stepping stone to the full barre.
+Strum: 4 strings. The index finger barres only the B and high E strings, which takes far less pressure than a full barre and builds the same technique.
 
 ### F major (full barre, E-shape)
 
@@ -398,7 +402,9 @@ Simplified: `x24442`. This is the **A major shape** moved up two frets.
 
 ## 6. Common Chord Progressions to Practice
 
-Once you know a few chords, practice switching between them with these classic progressions. Strum down-down-up-up-down-up (D D U U D U) or just simple downstrokes at first.
+A **progression** is a sequence of chords. Progressions are written in **Roman numerals** that count up the major scale of the key, so the same pattern can be played in any key. Uppercase means a major chord, lowercase a minor one. In the key of G, I = G, IV = C, V = D and vi = Em.
+
+Practice switching with these progressions. Use steady downstrokes first, then the pattern down-down-up-up-down-up (D D U U D U).
 
 | Progression | Chords | Songs in this style |
 |-------------|--------|---------------------|
@@ -406,8 +412,8 @@ Once you know a few chords, practice switching between them with these classic p
 | **I – IV – V** | G – C – D | Rock, country, folk |
 | **12-bar blues** | E7 – E7 – E7 – E7 / A7 – A7 – E7 – E7 / B7 – A7 – E7 – B7 | Blues and rock and roll |
 | **vi – IV – I – V** | Em – C – G – D | Pop, rock ballads |
-| **Easy two-chord** | Em – Am | Warm-up and smooth switching |
-| **Easy two-chord** | G – D | Smooth switching |
+| **Two-chord** | Em – Am | Warm-up and smooth switching |
+| **Two-chord** | G – D | Smooth switching |
 | **Power chord riff** | E5 – G5 – A5 – G5 | Classic rock |
 
 ---
@@ -421,7 +427,7 @@ Once you know a few chords, practice switching between them with these classic p
 5. **Practice chord changes slowly.** Smoothness matters more than speed. Try the "one-minute changes" drill: switch between two chords as many times as you can in 60 seconds.
 6. **Move your fingers together** as one shape instead of one at a time.
 7. **Short sessions beat long ones.** 15–20 minutes a day is better than 2 hours once a week.
-8. **Expect sore fingertips** for the first 1–2 weeks. Calluses will form and it will get easier.
+8. **Sore fingertips are normal** for the first 1–2 weeks. Pressing steel strings repeatedly makes the skin form calluses, after which fretting stops hurting.
 9. **Use a metronome** (or a free app) set to 50–60 BPM and change chords on the beat.
 10. **On electric guitar,** try playing clean first before adding distortion. Distortion hides mistakes less than you'd think, and muted strings sound messy.
 
@@ -435,7 +441,5 @@ Once you know a few chords, practice switching between them with these classic p
 | 2 | D, G, C |
 | 3 | Dm, E7, A7, D7 |
 | 4 | Power chords (E5, A5, D5 and movable shape) |
-| 5–6 | Sus chords (Asus2, Dsus2, Cadd9) and the easy F |
+| 5–6 | Sus chords (Asus2, Dsus2, Cadd9) and the mini F |
 | 7+ | Barre chords: F and Bm, then movable shapes |
-
-Happy playing! 🎸
