@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tab Viewer (SVG)</title>
+<style>
+  :root {
+    --bg: #fbfaf7; --panel: #ffffff; --border: #e3e0d8;
+    --fg: #1d1d1f; --muted: #86868b; --line: #9c988f; --staff: #c4c0b7;
+    --accent: #b4432b; --chord: #2a5d9f; --tag: #ece6d8; --hl: rgba(42, 93, 159, .08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161616; --panel: #1e1e1e; --border: #333;
+      --fg: #ece9e4; --muted: #8d8b86; --line: #77746e; --staff: #4a4844;
+      --accent: #ff8a6b; --chord: #8ab4f8; --tag: #2c2a26; --hl: rgba(138, 180, 248, .10);
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+  header {
+    position: sticky; top: 0; z-index: 2;
+    background: var(--panel); border-bottom: 1px solid var(--border);
+    padding: 10px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px;
+  }
+  header label { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); white-space: nowrap; }
+  header select, header button { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; }
+  header button { cursor: pointer; }
+  header button:hover:not(:disabled) { border-color: var(--muted); }
+  #trackSel { max-width: 380px; }
+  .grow { flex: 1; }
+
+  main { padding: 18px 20px 60px; }
+  #info h1 { font-size: 20px; margin: 0 0 4px; font-weight: 650; }
+  #info .meta { color: var(--muted); margin-bottom: 14px; }
+  #errors { color: var(--accent); white-space: pre-wrap; margin-bottom: 12px; }
+  #empty { border: 2px dashed var(--border); border-radius: 12px; padding: 48px 24px; text-align: center; color: var(--muted); max-width: 640px; margin: 40px auto; }
+  #empty strong { color: var(--fg); }
+  body.dragging main { outline: 2px dashed var(--chord); outline-offset: -6px; }
+  #out { width: 100%; }
+
+  #legend { color: var(--muted); margin-top: 24px; border-top: 1px solid var(--border); padding-top: 12px; display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; }
+  #legend span { display: inline-flex; align-items: center; gap: 6px; }
+  #legend svg { overflow: visible; }
+
+  @media print {
+    header, #legend, #empty { display: none !important; }
+    main { padding: 0; }
+    svg.system { break-inside: avoid; }
+  }
+</style>
+
+<!-- Styles for the drawing itself. Kept separate so "Download SVG" can embed them in the file. -->
+<style id="svgStyle">
+  svg.system { display: block; margin: 0 0 4px; overflow: visible; }
+  .st   { stroke: var(--staff); stroke-width: 1; }
+  .bar  { stroke: var(--line); stroke-width: 1.2; }
+  .barT { fill: var(--line); }
+  .ko   { fill: var(--bg); }
+  .fn   { fill: var(--fg); font: 600 12px "Helvetica Neue", Arial, sans-serif; }
+  .fn.tie   { fill: var(--muted); }
+  .fn.grace { font-size: 9px; }
+  .dead { color: var(--fg); }
+  .tech { stroke: var(--accent); fill: none; stroke-width: 1.2; stroke-linecap: round; }
+  .techT { fill: var(--accent); font: 700 8.5px Arial, sans-serif; }
+  .tieArc { stroke: var(--muted); fill: none; stroke-width: 1; }
+  .stem { stroke: var(--fg); stroke-width: 1.1; }
+  .beam, .dot { fill: var(--fg); }
+  .sym  { color: var(--fg); }
+  .pick { color: var(--chord); }
+  .tup  { fill: var(--muted); font: 600 9px Arial, sans-serif; }
+  .chord { fill: var(--chord); font: 700 12px system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .barNo { fill: var(--muted); font: 500 9px system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .tag rect { fill: var(--tag); }
+  .tag text { fill: var(--fg); font: 700 11px system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .clef { fill: var(--fg); font-family: Georgia, "Times New Roman", serif; font-weight: 700; opacity: .8; }
+  .tun  { fill: var(--muted); font: 600 9px system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .sig  { fill: var(--fg); font: 800 19px Georgia, "Times New Roman", serif; }
+  .dyn  { fill: var(--muted); font: italic 700 11px Georgia, "Times New Roman", serif; }
+  .hl { fill: transparent; }
+  .hl:hover { fill: var(--hl); }
+</style>
+</head>
+<body>
+
+<!--
+  Symbol sprite sheet: each symbol is drawn once here and placed with <use href="#id">.
+  Symbols draw in currentColor, so the CSS "color" of the <use> element sets their colour.
+-->
+<svg id="sprites" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Rests, sized for a box centred on the rhythm row -->
+    <symbol id="rest-1" viewBox="0 0 12 12"><rect x="1" y="3" width="10" height="4" fill="currentColor"/><line x1="0" y1="3" x2="12" y2="3" stroke="currentColor" stroke-width="1"/></symbol>
+    <symbol id="rest-2" viewBox="0 0 12 12"><rect x="1" y="5" width="10" height="4" fill="currentColor"/><line x1="0" y1="9" x2="12" y2="9" stroke="currentColor" stroke-width="1"/></symbol>
+    <symbol id="rest-4" viewBox="0 0 10 24">
+      <path fill="currentColor" d="M3.2,0.5 L8.6,6.8 C7,8.3 6.1,10.2 7.4,12.6 L9,14.8 C6.5,13.6 3.8,14.2 4.6,17.6 C5,19.6 6.6,21.6 7.6,23 C3.4,20.8 1,17.6 2.6,14.8 C3.4,13.4 5.2,12.9 6.6,13.3 L1.4,7.2 C3.6,5.2 4.4,3.4 3.2,0.5 Z"/>
+    </symbol>
+    <symbol id="rest-8" viewBox="0 0 10 18">
+      <circle cx="2.6" cy="4" r="2.3" fill="currentColor"/>
+      <path d="M2.6,5.8 C4.6,6.6 7,5.6 8.8,2.6 L4,17.5" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    </symbol>
+    <symbol id="rest-16" viewBox="0 0 11 24">
+      <circle cx="3.6" cy="4" r="2.2" fill="currentColor"/>
+      <circle cx="2.4" cy="10.4" r="2.2" fill="currentColor"/>
+      <path d="M3.6,5.8 C5.6,6.6 8,5.6 9.8,2.6 L4.2,23.5 M2.4,12.2 C4.4,13 6.6,12.2 8.2,9.4" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    </symbol>
+    <symbol id="rest-32" viewBox="0 0 12 30">
+      <circle cx="4.6" cy="4" r="2.1" fill="currentColor"/>
+      <circle cx="3.4" cy="10.2" r="2.1" fill="currentColor"/>
+      <circle cx="2.2" cy="16.4" r="2.1" fill="currentColor"/>
+      <path d="M4.6,5.8 C6.6,6.6 9,5.6 10.8,2.6 L4.4,29.5 M3.4,12 C5.4,12.8 7.6,12 9.2,9.4 M2.2,18.2 C4.2,19 6.2,18.2 7.8,15.8" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    </symbol>
+
+    <!-- Flag for an unbeamed eighth (or shorter) note; stems point down, flags curl up from the stem end -->
+    <symbol id="flag" viewBox="0 0 8 12"><path d="M0.6,12 C1.2,8.2 7.6,7.6 6.6,0.6" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+
+    <!-- Pick strokes: standard notation signs for downstroke and upstroke -->
+    <symbol id="pick-down" viewBox="0 0 10 9"><rect x="0.4" y="0.4" width="9.2" height="2.6" fill="currentColor"/><path d="M1.1,9 V1 M8.9,9 V1" stroke="currentColor" stroke-width="1.4"/></symbol>
+    <symbol id="pick-up" viewBox="0 0 10 10"><path d="M1,0.6 L5,9.4 L9,0.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="miter"/></symbol>
+
+    <!-- Dead (muted) note -->
+    <symbol id="dead-x" viewBox="0 0 8 8"><path d="M1,1 L7,7 M7,1 L1,7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<header>
+  <button id="openBtn" type="button">Open JSON…</button>
+  <input id="fileInput" type="file" accept=".json,application/json" multiple hidden>
+  <label>Track <select id="trackSel" disabled></select></label>
+  <label>Spacing
+    <select data-opt="spacing">
+      <option value="rhythmic" selected>By rhythm</option>
+      <option value="compact">Compact</option>
+      <option value="proportional">Proportional</option>
+    </select>
+  </label>
+  <label>Bars per line
+    <select data-opt="perLine">
+      <option value="0" selected>Fit width</option>
+      <option value="2">2</option><option value="3">3</option><option value="4">4</option>
+      <option value="5">5</option><option value="6">6</option>
+    </select>
+  </label>
+  <label><input type="checkbox" data-opt="chords" checked> Chords</label>
+  <label><input type="checkbox" data-opt="rhythm" checked> Rhythm</label>
+  <label><input type="checkbox" data-opt="picks" checked> Picking</label>
+  <label><input type="checkbox" data-opt="ties" checked> Tied notes</label>
+  <label><input type="checkbox" data-opt="breakAtSections" checked> New line per section</label>
+  <label>Zoom <input type="range" data-opt="zoom" min="70" max="200" step="5" value="110"></label>
+  <span class="grow"></span>
+  <button id="svgBtn" type="button" disabled>Download SVG</button>
+  <button id="printBtn" type="button" disabled>Print</button>
+</header>
+
+<main>
+  <div id="errors"></div>
+  <div id="empty">
+    <p><strong>Open or drop one or more guitar track JSON files</strong> (for example <code>tabs/4.json</code>).</p>
+    <p>Each file is one track. When you load several, the track menu switches between them.</p>
+  </div>
+  <div id="info"></div>
+  <div id="out"></div>
+  <div id="legend" hidden></div>
+</main>
+
+<script>
+/* ======================= Data: track JSON → columns ======================= */
+
+const UNIT = 1920;                       // ticks per whole note
+const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+
+function beatTicks(b) {
+  if (b.graceNote) return 0;             // grace notes take no time in the bar
+  const d = b.duration || [1, 4];
+  return Math.round(UNIT * d[0] / d[1]);
+}
+
+/* Merge voices into time-ordered columns; link each note to the previous and next note on its string. */
+function prepareTrack(track) {
+  const nStr = track.strings || (track.tuning || []).length || 6;
+  let sig = [4, 4];
+  const measures = (track.measures || []).map((m, mi) => {
+    const sigChanged = !!m.signature;
+    if (m.signature) sig = m.signature;
+    const cols = new Map();
+    (m.voices || []).forEach(v => {
+      let t = 0;
+      (v.beats || []).forEach(b => {
+        const grace = !!b.graceNote;
+        const key = t * 2 + (grace ? 0 : 1);  // a grace note sorts just before the beat it leads into
+        let c = cols.get(key);
+        if (!c) { c = { key, t, grace, beats: [], notes: [], ticks: Infinity }; cols.set(key, c); }
+        c.beats.push(b);
+        c.ticks = Math.min(c.ticks, grace ? UNIT / 32 : beatTicks(b));
+        (b.notes || []).forEach(n => {
+          if (!n.rest && n.string != null && n.string < nStr) c.notes.push(n);
+        });
+        t += beatTicks(b);
+      });
+    });
+    const list = [...cols.values()].sort((a, b) => a.key - b.key);
+    list.forEach(c => {
+      c.beat = c.beats.find(b => !b.rest) || c.beats[0];
+      c.rest = c.notes.length === 0;
+    });
+    return { mi, sig: sigChanged ? sig : null, marker: m.marker && m.marker.text, cols: list };
+  });
+
+  const next = new WeakMap(), prev = new WeakMap();
+  const last = new Array(nStr).fill(null);
+  for (const M of measures) for (const c of M.cols) {
+    for (const n of c.notes) {
+      const p = last[n.string];
+      prev.set(n, p);
+      if (p) next.set(p, n);
+    }
+    for (const n of c.notes) last[n.string] = n;
+  }
+  return { track, nStr, measures, next, prev };
+}
+
+function stringNames(track, nStr) {
+  const tuning = track.tuning || [];
+  const names = [];
+  for (let s = 0; s < nStr; s++) names.push(tuning[s] != null ? NOTE_NAMES[tuning[s] % 12] : String(s + 1));
+  if (names.length > 1 && names[0] === names[names.length - 1]) names[0] = names[0].toLowerCase();
+  return names;
+}
+
+/* ======================= Geometry ======================= */
+
+const G = {
+  S: 13,        // gap between strings
+  START: 40,    // x where the first bar begins (after tuning letters and TAB clef)
+  STAFF_X: 14,  // x where the string lines begin
+  PADL: 10, PADR: 6, SIG: 24,
+};
+const FRET_FONT  = '600 12px "Helvetica Neue", Arial, sans-serif';
+const GRACE_FONT = '600 9px "Helvetica Neue", Arial, sans-serif';
+const CHORD_FONT = '700 12px system-ui, -apple-system, "Segoe UI", sans-serif';
+const TAG_FONT   = '700 11px system-ui, -apple-system, "Segoe UI", sans-serif';
+
+let measureCtx = null;
+function textW(s, font) {
+  if (typeof document === 'undefined') return s.length * parseFloat(font.match(/([\d.]+)px/)[1]) * 0.6;
+  measureCtx = measureCtx || document.createElement('canvas').getContext('2d');
+  measureCtx.font = font;
+  return measureCtx.measureText(s).width;
+}
+
+const plain = s => String(s).replace(/\u266F/g, '#').replace(/\u266D/g, 'b');
+const r1 = v => Math.round(v * 10) / 10;
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const beamLevel = type => (type >= 8 ? Math.round(Math.log2(type)) - 2 : 0);   // 8th → 1, 16th → 2, 32nd → 3
+
+function noteLabel(n, o, grace) {
+  if (n.tie && !o.ties) return null;
+  const dead = !!n.dead || n.fret == null;
+  const paren = !dead && (n.tie || n.ghost);
+  const text = dead ? '' : (paren ? `(${n.fret})` : String(n.fret));
+  const w = dead ? 8 : textW(text, grace ? GRACE_FONT : FRET_FONT);
+  return { n, dead, text, w };
+}
+
+/* Natural width of a column: room for its rhythm value, widened to fit its widest label. */
+function colBase(ticks, spacing) {
+  const sixteenths = ticks / UNIT * 16;
+  if (spacing === 'compact') return 16;
+  if (spacing === 'proportional') return Math.max(14, sixteenths * 9);
+  return 14 + 9 * Math.log2(Math.max(sixteenths, 1));   // 16th 14, 8th 23, quarter 32, half 41, whole 50
+}
+
+function measureGeom(M, o) {
+  const cols = M.cols.map(c => {
+    const labels = c.notes.map(n => noteLabel(n, o, c.grace)).filter(Boolean);
+    const lw = Math.max(0, ...labels.map(l => l.w));
+    const chord = o.chords && !c.grace && c.beat.chord && c.beat.chord.text ? plain(c.beat.chord.text) : null;
+    const chordW = chord ? textW(chord, CHORD_FONT) : 0;
+    const minW = Math.max(lw + 10, chord ? chordW + 8 : 0, 14);
+    const base = c.grace ? 12 : colBase(c.ticks, o.spacing);
+    return { c, labels, lw, chord, w: Math.max(base, minW) };
+  });
+  const sigW = M.sig ? G.SIG : 0;
+  return { M, cols, sigW, width: G.PADL + sigW + cols.reduce((a, x) => a + x.w, 0) + G.PADR };
+}
+
+/* Pack bars into lines, then stretch each full line so it ends at the right edge. */
+function layoutTrack(P, o, availW) {
+  const built = P.measures.map(M => measureGeom(M, o));
+  const usable = Math.max(200, availW - G.START - 4);
+  const groups = [];
+  let cur = [], w = 0;
+  for (const b of built) {
+    const full = o.perLine > 0 ? cur.length >= o.perLine : w + b.width > usable;
+    const section = o.breakAtSections && b.M.marker;
+    if (cur.length && (full || section)) { groups.push(cur); cur = []; w = 0; }
+    cur.push(b); w += b.width;
+  }
+  if (cur.length) groups.push(cur);
+
+  return groups.map((ms, li) => {
+    const natural = ms.reduce((a, m) => a + m.width, 0);
+    const endsEarly = li === groups.length - 1 || (o.breakAtSections && groups[li + 1][0].M.marker);
+    let extra = usable - natural;
+    if (extra < 0 || (endsEarly && natural < usable * 0.7)) extra = 0;   // short lines keep natural spacing
+    const sumCols = ms.reduce((a, m) => a + m.cols.reduce((b, c) => b + c.w, 0), 0) || 1;
+
+    let x = G.START;
+    const bars = ms.map(m => {
+      const g = { m, x, cols: [] };
+      let cx = x + G.PADL + m.sigW;
+      for (const col of m.cols) {
+        const cw = col.w + extra * col.w / sumCols;
+        g.cols.push({ col, x: cx, w: cw, cx: cx + Math.max(7, col.lw / 2 + 3) });
+        cx += cw;
+      }
+      g.end = cx + G.PADR;
+      if (m.cols.length === 1 && m.cols[0].c.rest) g.cols[0].cx = (x + G.PADL + m.sigW + g.end) / 2;  // whole-bar rest sits mid-bar
+      x = g.end;
+      return g;
+    });
+    return { li, bars, width: x };
+  });
+}
+
+/* ======================= Drawing ======================= */
+
+function use(id, x, y, w, h, cls) {
+  return `<use href="#${id}" x="${r1(x)}" y="${r1(y)}" width="${w}" height="${h}" class="${cls}"/>`;
+}
+
+function restSymbol(type, x, yMid) {
+  switch (type) {
+    case 1:  return use('rest-1', x - 6, yMid - 7, 12, 12, 'sym');
+    case 2:  return use('rest-2', x - 6, yMid - 7, 12, 12, 'sym');
+    case 4:  return use('rest-4', x - 4.5, yMid - 11, 9, 22, 'sym');
+    case 8:  return use('rest-8', x - 4, yMid - 8, 8, 15, 'sym');
+    case 16: return use('rest-16', x - 4.5, yMid - 10, 9, 20, 'sym');
+    default: return use('rest-32', x - 4.5, yMid - 12, 9, 24, 'sym');
+  }
+}
+
+function vibratoPath(x, y, len) {
+  const waves = Math.max(2, Math.round(len / 4));
+  let d = `M${r1(x)},${r1(y)}`;
+  for (let i = 0; i < waves; i++) d += ` q2,${i % 2 ? 3 : -3} 4,0`;
+  return `<path class="tech" d="${d}"/>`;
+}
+
+function renderLine(L, P, o, pos, names, isLastLine) {
+  const S = G.S, nStr = P.nStr;
+  const allCols = L.bars.flatMap(g => g.cols);
+  const pickable = gc => !gc.col.c.rest && !gc.col.c.grace && gc.col.c.beat.pickStroke;
+  const hasMarker = L.bars.some(g => g.m.M.marker);
+  const hasChord = o.chords && allCols.some(gc => gc.col.chord);
+  const hasPick = o.picks && allCols.some(pickable);
+  const hasTech = allCols.some(gc => gc.col.labels.some(l => l.n.hp || l.n.leftHandVibrato || l.n.vibrato));
+  const hasDyn = o.rhythm && allCols.some(gc => gc.col.c.beat.velocity && !gc.col.c.rest);
+
+  // Vertical rows, top to bottom; a row takes space only if this line uses it.
+  const Y = {};
+  let y = 4;
+  if (hasMarker) { Y.marker = y; y += 23; }
+  if (hasChord) { Y.chord = y + 11; y += 17; }
+  if (hasPick) { Y.pick = y + 1; y += 14; }
+  if (hasTech) { Y.tech = y + 8; y += 12; }
+  y += 10;
+  Y.top = y; Y.bot = y + (nStr - 1) * S;
+  Y.stemTop = Y.bot + 8; Y.stemBot = Y.bot + 30;
+  y = o.rhythm ? Y.stemBot + 4 : Y.bot + 8;
+  if (hasDyn) { Y.dyn = y + 10; y += 15; }
+  const H = Math.ceil(y + 6), W = Math.ceil(L.width + 2);
+  const sy = s => Y.top + s * S;
+
+  const hl = [], staff = [], top = [], notes = [], tech = [], rhy = [];
+
+  // Staff: tuning letters, string lines, system bracket, TAB clef
+  for (let s = 0; s < nStr; s++) {
+    staff.push(`<line class="st" x1="${G.STAFF_X}" y1="${sy(s)}" x2="${L.width}" y2="${sy(s)}"/>`);
+    staff.push(`<text class="tun" x="6.5" y="${r1(sy(s) + 3)}" text-anchor="middle">${esc(names[s])}</text>`);
+  }
+  staff.push(`<line class="bar" x1="${G.STAFF_X}" y1="${Y.top}" x2="${G.STAFF_X}" y2="${Y.bot}"/>`);
+  const staffH = Y.bot - Y.top, clefSize = Math.min(15, staffH / 3.6);
+  ['T', 'A', 'B'].forEach((ch, i) => {
+    staff.push(`<text class="clef" x="28" y="${r1(Y.top + staffH * (i + 0.5) / 3 + clefSize * 0.36)}" font-size="${r1(clefSize)}" text-anchor="middle">${ch}</text>`);
+  });
+
+  L.bars.forEach((g, bi) => {
+    const M = g.m.M;
+    // Bar line (a final double bar at the very end of the song)
+    if (isLastLine && bi === L.bars.length - 1) {
+      staff.push(`<line class="bar" x1="${r1(g.end - 5)}" y1="${Y.top}" x2="${r1(g.end - 5)}" y2="${Y.bot}"/>`);
+      staff.push(`<rect class="barT" x="${r1(g.end - 3)}" y="${Y.top}" width="3" height="${staffH}"/>`);
+    } else {
+      staff.push(`<line class="bar" x1="${r1(g.end)}" y1="${Y.top}" x2="${r1(g.end)}" y2="${Y.bot}"/>`);
+    }
+    top.push(`<text class="barNo" x="${r1(g.x + 3)}" y="${Y.top - 4}">${M.mi + 1}</text>`);
+    if (M.marker) {
+      const t = plain(M.marker), tw = textW(t, TAG_FONT) + 12;
+      top.push(`<g class="tag"><rect x="${r1(g.x + 2)}" y="${Y.marker}" width="${r1(tw)}" height="18" rx="4"/>` +
+               `<text x="${r1(g.x + 8)}" y="${Y.marker + 13}">${esc(t)}</text></g>`);
+    }
+    if (M.sig) {
+      const sx = g.x + G.PADL / 2 + G.SIG / 2, mid = (Y.top + Y.bot) / 2;
+      top.push(`<text class="sig" x="${r1(sx)}" y="${r1(mid - 2)}" text-anchor="middle">${M.sig[0]}</text>`);
+      top.push(`<text class="sig" x="${r1(sx)}" y="${r1(mid + 15)}" text-anchor="middle">${M.sig[1]}</text>`);
+    }
+
+    // Columns: highlight, notes, chord, picking, techniques
+    for (const gc of g.cols) {
+      const { col } = gc, c = col.c, b = c.beat, cx = gc.cx;
+      hl.push(`<rect class="hl" x="${r1(gc.x - 2)}" y="${Y.top - 7}" width="${r1(gc.w)}" height="${r1((o.rhythm ? Y.stemBot : Y.bot) - Y.top + 14)}"/>`);
+      if (col.chord) top.push(`<text class="chord" x="${r1(cx - col.lw / 2)}" y="${Y.chord}">${esc(col.chord)}</text>`);
+      if (o.picks && pickable(gc)) {
+        top.push(b.pickStroke === 'down' ? use('pick-down', cx - 4.5, Y.pick, 9, 8, 'pick') : use('pick-up', cx - 4, Y.pick, 8, 9, 'pick'));
+      }
+
+      for (const l of col.labels) {
+        const n = l.n, s = n.string, yy = sy(s), w = l.w, f = n.fret;
+        const midi = (P.track.tuning || [])[s] != null && !l.dead ? P.track.tuning[s] + f : null;
+        const title = `${names[s]} string · ` + (l.dead ? 'muted' : `fret ${f}` + (midi != null ? ` · ${NOTE_NAMES[midi % 12]}${Math.floor(midi / 12) - 1}` : '')) +
+                      (n.tie ? ' · tied' : '') + (n.hp ? ' · hammer/pull' : '') + (n.slide ? ` · slide (${n.slide})` : '');
+        let el = `<g><title>${esc(title)}</title><rect class="ko" x="${r1(cx - w / 2 - 2)}" y="${r1(yy - 6.5)}" width="${r1(w + 4)}" height="13"/>`;
+        el += l.dead ? use('dead-x', cx - 3.5, yy - 3.5, 7, 7, 'dead')
+                     : `<text class="fn${n.tie ? ' tie' : ''}${c.grace ? ' grace' : ''}" x="${r1(cx)}" y="${r1(yy + (c.grace ? 3.2 : 4.2))}" text-anchor="middle">${esc(l.text)}</text>`;
+        notes.push(el + '</g>');
+
+        const left = cx - w / 2 - 1, right = cx + w / 2 + 1;
+        const nx = P.next.get(n), np = nx && pos.get(nx);
+        const nf = nx && !nx.dead && nx.fret != null ? nx.fret : null;
+        const sameLine = np && np.li === L.li;
+        const targetX = sameLine ? np.x - np.w / 2 - 1 : null;
+
+        // Hammer-on / pull-off: arc to the next note on the string, H or P above the staff
+        if (n.hp && !l.dead && nf != null && nf !== f) {
+          const x2 = targetX != null ? targetX : Math.min(L.width - 2, right + 18);
+          tech.push(`<path class="tech" d="M${r1(right)},${r1(yy - 6)} Q${r1((right + x2) / 2)},${r1(yy - 13)} ${r1(x2)},${r1(yy - 6)}"/>`);
+          tech.push(`<text class="techT" x="${r1((right + x2) / 2)}" y="${Y.tech}" text-anchor="middle">${nf > f ? 'H' : 'P'}</text>`);
+        }
+        // Slides
+        const up = nf != null && f != null ? nf > f : true;
+        if (['shift', 'legato', 'aboveshift'].includes(n.slide) && nf != null && nf !== f) {
+          const x2 = targetX != null ? targetX : right + 14;
+          tech.push(`<line class="tech" x1="${r1(right + 1)}" y1="${r1(yy + (up ? 3 : -3))}" x2="${r1(x2 - 1)}" y2="${r1(yy + (up ? -3 : 3))}"/>`);
+        }
+        if (n.slide === 'below') tech.push(`<line class="tech" x1="${r1(left - 10)}" y1="${yy + 4}" x2="${r1(left - 1)}" y2="${yy - 2}"/>`);
+        if (n.slide === 'above' || n.slide === 'aboveshift') tech.push(`<line class="tech" x1="${r1(left - 10)}" y1="${yy - 4}" x2="${r1(left - 1)}" y2="${yy + 2}"/>`);
+        if (n.slide === 'downwards') tech.push(`<line class="tech" x1="${r1(right + 1)}" y1="${yy - 2}" x2="${r1(right + 11)}" y2="${yy + 4}"/>`);
+        if (n.slide === 'upwards') tech.push(`<line class="tech" x1="${r1(right + 1)}" y1="${yy + 2}" x2="${r1(right + 11)}" y2="${yy - 4}"/>`);
+        // Vibrato: wavy line above the staff
+        if (n.leftHandVibrato || n.vibrato) tech.push(vibratoPath(cx - 3, Y.tech - 3, Math.max(12, gc.w - 8)));
+        // Tie: arc from the previous note on this string
+        if (n.tie) {
+          const pp = pos.get(P.prev.get(n));
+          const x1 = pp && pp.li === L.li ? pp.x + pp.w / 2 + 1 : G.START - 6;
+          tech.push(`<path class="tieArc" d="M${r1(x1)},${r1(yy + 6)} Q${r1((x1 + left) / 2)},${r1(yy + 12)} ${r1(left)},${r1(yy + 6)}"/>`);
+        }
+      }
+    }
+
+    // Rhythm: stems, dots, rests, then beams and flags
+    if (!o.rhythm) return;
+    const rc = g.cols.filter(gc => !gc.col.c.grace);
+    const yMid = (Y.stemTop + Y.stemBot) / 2;
+    const staccato = gc => gc.col.labels.some(l => l.n.staccato);
+    for (const gc of rc) {
+      const b = gc.col.c.beat, t = b.type, cx = gc.cx;
+      if (gc.col.c.rest) { rhy.push(restSymbol(t, cx, yMid)); continue; }
+      const stemStart = t === 2 ? yMid : Y.stemTop + (staccato(gc) ? 3 : 0);
+      if (t >= 2) rhy.push(`<line class="stem" x1="${r1(cx)}" y1="${r1(stemStart)}" x2="${r1(cx)}" y2="${Y.stemBot}"/>`);
+      if (staccato(gc)) rhy.push(`<circle class="dot" cx="${r1(cx)}" cy="${Y.bot + 6}" r="1.3"/>`);
+      for (let i = 0; i < (b.dots || 0); i++) rhy.push(`<circle class="dot" cx="${r1(cx + 5 + i * 4)}" cy="${Y.stemBot - 9}" r="1.4"/>`);
+      if (b.tuplet) rhy.push(`<text class="tup" x="${r1(cx)}" y="${Y.stemBot + 10}" text-anchor="middle">${esc(b.tuplet)}</text>`);
+      if (hasDyn && b.velocity) rhy.push(`<text class="dyn" x="${r1(cx)}" y="${Y.dyn}" text-anchor="middle">${esc(b.velocity)}</text>`);
+    }
+
+    // Beam groups come from beamStart/beamStop in the data; without them, notes are grouped per quarter-note beat.
+    const hasBeamInfo = rc.some(gc => gc.col.c.beat.beamStart);
+    const groups = [];
+    let grp = null;
+    for (const gc of rc) {
+      const b = gc.col.c.beat;
+      if (gc.col.c.rest) { if (!hasBeamInfo || b.beamStop) grp = null; continue; }
+      if (beamLevel(b.type) < 1) { grp = null; continue; }
+      if (hasBeamInfo) {
+        if (b.beamStart || !grp) { grp = []; groups.push(grp); }
+        grp.push(gc);
+        if (b.beamStop) grp = null;
+      } else {
+        const q = Math.floor(gc.col.c.t / (UNIT / 4));
+        if (!grp || grp.q !== q) { grp = []; grp.q = q; groups.push(grp); }
+        grp.push(gc);
+      }
+    }
+    for (const gr of groups) {
+      const lv = gr.map(gc => beamLevel(gc.col.c.beat.type));
+      if (gr.length === 1) {
+        for (let k = 0; k < lv[0]; k++) rhy.push(use('flag', gr[0].cx - 0.6, Y.stemBot - 12 - k * 5, 8, 12, 'sym'));
+        continue;
+      }
+      const maxL = Math.max(...lv);
+      for (let L2 = 1; L2 <= maxL; L2++) {
+        const by = Y.stemBot - 3 - (L2 - 1) * 5;
+        for (let i = 0; i < gr.length; i++) {
+          if (lv[i] < L2) continue;
+          if (i + 1 < gr.length && lv[i + 1] >= L2) {
+            rhy.push(`<rect class="beam" x="${r1(gr[i].cx - 0.55)}" y="${by}" width="${r1(gr[i + 1].cx - gr[i].cx + 1.1)}" height="3"/>`);
+          } else if (!(i > 0 && lv[i - 1] >= L2)) {
+            const toRight = i === 0;   // isolated short note inside a group: a stub toward its neighbour
+            rhy.push(`<rect class="beam" x="${r1(toRight ? gr[i].cx - 0.55 : gr[i].cx - 7)}" y="${by}" width="7.5" height="3"/>`);
+          }
+        }
+      }
+    }
+  });
+
+  const inner = hl.join('') + staff.join('') + tech.filter(t => t.includes('tieArc')).join('') + notes.join('') +
+                tech.filter(t => !t.includes('tieArc')).join('') + top.join('') + rhy.join('');
+  return { W, H, inner };
+}
+
+function renderTrack(P, o, availW) {
+  const lines = layoutTrack(P, o, availW);
+  const pos = new Map();
+  for (const L of lines) for (const g of L.bars) for (const gc of g.cols) for (const l of gc.col.labels) {
+    pos.set(l.n, { li: L.li, x: gc.cx, w: l.w });
+  }
+  const names = stringNames(P.track, P.nStr);
+  return lines.map((L, i) => renderLine(L, P, o, pos, names, i === lines.length - 1));
+}
+
+function trackSummary(t) {
+  const tuning = (t.tuning || []).slice().reverse().map(m => NOTE_NAMES[m % 12]).join(' ');
+  const tempo = t.automations && t.automations.tempo && t.automations.tempo[0];
+  return {
+    title: t.name || 'Untitled track',
+    meta: [t.instrument, tuning && `tuning ${tuning}`, tempo && `${tempo.bpm} bpm`, `${(t.measures || []).length} bars`].filter(Boolean).join(' · ')
+  };
+}
+
+/* ======================= UI ======================= */
+
+if (typeof document !== 'undefined') {
+  const $ = s => document.querySelector(s);
+  const out = $('#out'), info = $('#info'), errors = $('#errors'), trackSel = $('#trackSel');
+  const state = { tracks: [], cur: 0, systems: [] };
+  const opts = { spacing: 'rhythmic', perLine: 0, chords: true, rhythm: true, picks: true, ties: true, breakAtSections: true, zoom: 110 };
+
+  function legend() {
+    const sw = (inner, w = 26, h = 16) => `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${inner}</svg>`;
+    $('#legend').innerHTML = [
+      [sw(use('pick-down', 8, 3, 10, 9, 'pick')), 'downstroke'],
+      [sw(use('pick-up', 8, 3, 10, 10, 'pick')), 'upstroke'],
+      [sw(`<path class="tech" d="M3,12 Q13,4 23,12"/><text class="techT" x="13" y="6" text-anchor="middle">H</text>`), 'hammer-on (P: pull-off)'],
+      [sw(`<line class="tech" x1="4" y1="12" x2="22" y2="4"/>`), 'slide'],
+      [sw(vibratoPath(2, 9, 20)), 'vibrato'],
+      [sw(use('dead-x', 9, 4, 8, 8, 'dead')), 'muted note'],
+      [sw(`<text class="fn tie" x="13" y="12" text-anchor="middle">(5)</text>`), 'tied (held) note'],
+    ].map(([icon, label]) => `<span>${icon}${label}</span>`).join('') +
+    '<span>Hover a note for its string, fret and pitch.</span>';
+  }
+
+  function render() {
+    const has = state.tracks.length > 0;
+    $('#empty').hidden = has; $('#legend').hidden = !has;
+    $('#svgBtn').disabled = $('#printBtn').disabled = trackSel.disabled = !has;
+    if (!has) { out.innerHTML = info.innerHTML = ''; return; }
+
+    const T = state.tracks[state.cur];
+    T.prepared = T.prepared || prepareTrack(T.data);
+    const z = opts.zoom / 100;
+    state.systems = renderTrack(T.prepared, opts, out.clientWidth / z);
+
+    const sum = trackSummary(T.data);
+    info.innerHTML = `<h1>${esc(sum.title)}</h1><div class="meta">${esc(sum.meta)} · ${esc(T.name)}</div>`;
+    out.innerHTML = state.systems.map(s =>
+      `<svg class="system" viewBox="0 0 ${s.W} ${s.H}" width="${Math.round(s.W * z)}" height="${Math.round(s.H * z)}">${s.inner}</svg>`).join('');
+  }
+
+  function exportSvg() {
+    const T = state.tracks[state.cur], sum = trackSummary(T.data);
+    const W = Math.max(...state.systems.map(s => s.W));
+    let y = 40, body = '';
+    for (const s of state.systems) { body += `<g transform="translate(0,${y})">${s.inner}</g>`; y += s.H + 6; }
+    const vars = 'svg{--bg:#fff;--fg:#1d1d1f;--muted:#86868b;--line:#9c988f;--staff:#c4c0b7;--accent:#b4432b;--chord:#2a5d9f;--tag:#ece6d8;--hl:transparent}';
+    const doc = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${y + 10}" width="${W}" height="${y + 10}">` +
+      `<style>${vars}${$('#svgStyle').textContent}</style>${$('#sprites').innerHTML}` +
+      `<rect width="100%" height="100%" fill="#fff"/>` +
+      `<text x="${G.STAFF_X}" y="24" style="font:700 16px system-ui,sans-serif;fill:#1d1d1f">${esc(sum.title)}</text>${body}</svg>`;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([doc], { type: 'image/svg+xml' }));
+    a.download = T.name.replace(/\.json$/i, '') + '.svg';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  function fillTrackMenu() {
+    trackSel.innerHTML = state.tracks.map((t, i) =>
+      `<option value="${i}">${esc(t.data.partId != null ? t.data.partId : '?')} · ${esc(t.data.name || t.name)}</option>`).join('');
+    trackSel.value = state.cur;
+  }
+
+  async function loadFiles(files) {
+    const errs = [];
+    let firstNew = null;
+    for (const f of files) {
+      try {
+        const data = JSON.parse(await f.text());
+        if (!data || !Array.isArray(data.measures)) throw new Error('not a track file (no "measures" list)');
+        const entry = { name: f.name, data };
+        const i = state.tracks.findIndex(t => t.name === f.name);
+        if (i >= 0) state.tracks[i] = entry; else state.tracks.push(entry);
+        if (!firstNew) firstNew = entry;
+      } catch (e) { errs.push(`${f.name}: ${e.message}`); }
+    }
+    state.tracks.sort((a, b) => (a.data.partId ?? 1e9) - (b.data.partId ?? 1e9) || a.name.localeCompare(b.name));
+    if (firstNew) state.cur = state.tracks.indexOf(firstNew);
+    errors.textContent = errs.join('\n');
+    fillTrackMenu();
+    render();
+  }
+
+  $('#openBtn').onclick = () => $('#fileInput').click();
+  $('#fileInput').onchange = e => { loadFiles([...e.target.files]); e.target.value = ''; };
+  trackSel.onchange = () => { state.cur = +trackSel.value; render(); window.scrollTo(0, 0); };
+  $('#printBtn').onclick = () => window.print();
+  $('#svgBtn').onclick = exportSvg;
+
+  document.querySelectorAll('[data-opt]').forEach(el => {
+    el.addEventListener('input', () => {
+      const k = el.dataset.opt;
+      opts[k] = el.type === 'checkbox' ? el.checked : (k === 'spacing' ? el.value : +el.value);
+      render();
+    });
+  });
+
+  let dragDepth = 0;
+  addEventListener('dragenter', e => { e.preventDefault(); dragDepth++; document.body.classList.add('dragging'); });
+  addEventListener('dragleave', () => { if (--dragDepth <= 0) { dragDepth = 0; document.body.classList.remove('dragging'); } });
+  addEventListener('dragover', e => e.preventDefault());
+  addEventListener('drop', e => {
+    e.preventDefault(); dragDepth = 0; document.body.classList.remove('dragging');
+    const files = [...e.dataTransfer.files].filter(f => /\.json$/i.test(f.name) || f.type === 'application/json');
+    if (files.length) loadFiles(files);
+  });
+
+  let resizeTimer, lastWidth = out.clientWidth;
+  addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { if (out.clientWidth !== lastWidth) { lastWidth = out.clientWidth; render(); } }, 150);
+  });
+
+  // When served over http(s), ?src=tabs/4.json&src=tabs/1.json loads files directly.
+  const srcs = new URLSearchParams(location.search).getAll('src');
+  if (srcs.length && location.protocol.startsWith('http')) {
+    Promise.all(srcs.map(async s => {
+      const r = await fetch(s);
+      if (!r.ok) throw new Error(`${s}: HTTP ${r.status}`);
+      return new File([await r.text()], s.split('/').pop(), { type: 'application/json' });
+    })).then(loadFiles).catch(e => { errors.textContent = e.message; });
+  }
+
+  legend();
+  render();
+}
+
+if (typeof module !== 'undefined') module.exports = { prepareTrack, layoutTrack, renderTrack };
+</script>
+</body>
+</html>
