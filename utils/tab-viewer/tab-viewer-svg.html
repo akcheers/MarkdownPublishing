@@ -38,6 +38,10 @@
   #errors { color: var(--accent); white-space: pre-wrap; margin-bottom: 12px; }
   #empty { border: 2px dashed var(--border); border-radius: 12px; padding: 48px 24px; text-align: center; color: var(--muted); max-width: 640px; margin: 40px auto; }
   #empty strong { color: var(--fg); }
+  #empty .sounds { font-size: 13px; text-align: left; margin-top: 22px; }
+  #empty a { color: var(--chord); }
+  #soundSel { max-width: 300px; }
+  #soundDel { padding: 4px 7px; }
   body.dragging main { outline: 2px dashed var(--chord); outline-offset: -6px; }
   #out { width: 100%; position: relative; }
 
@@ -184,8 +188,10 @@
     </label>
     <label>Volume <input id="volume" type="range" min="0" max="100" value="80"></label>
     <label><input id="follow" type="checkbox" checked> Follow</label>
-    <button id="soundBtn" type="button">Load sound…</button>
-    <input id="soundInput" type="file" accept="audio/*,.mp3,.wav,.ogg" hidden>
+    <label>Sound <select id="soundSel" title="Auto picks the sound that matches the track's instrument"></select></label>
+    <button id="soundDel" type="button" title="Forget the selected sound" hidden>✕</button>
+    <button id="soundBtn" type="button" title="Add one or more sounds: a recording of single notes, or MIDI.js soundfont files (*-mp3.js)">Load sound…</button>
+    <input id="soundInput" type="file" accept="audio/*,.mp3,.wav,.ogg,.js" multiple hidden>
     <span id="sndStatus"></span>
   </div>
 </header>
@@ -195,6 +201,17 @@
   <div id="empty">
     <p><strong>Open or drop one or more guitar track JSON files</strong> (for example <code>tabs/4.json</code>).</p>
     <p>Each file is one track. When you load several, the track menu switches between them.</p>
+    <p class="sounds">To play a track, click <strong>Load sound…</strong> and pick one or more sound files (or drop them here).
+      Each file can be a recording of single guitar notes with a gap between them (such as <code>gtr_clean.mp3</code>),
+      or a MIDI.js soundfont file, which holds every note already labelled:
+      <a href="https://gleitz.github.io/midi-js-soundfonts/MusyngKite/electric_guitar_clean-mp3.js">clean</a> ·
+      <a href="https://gleitz.github.io/midi-js-soundfonts/MusyngKite/overdriven_guitar-mp3.js">overdrive</a> ·
+      <a href="https://gleitz.github.io/midi-js-soundfonts/MusyngKite/distortion_guitar-mp3.js">distortion</a> ·
+      <a href="https://gleitz.github.io/midi-js-soundfonts/MusyngKite/electric_guitar_muted-mp3.js">muted</a> ·
+      <a href="https://gleitz.github.io/midi-js-soundfonts/FatBoy/electric_guitar_jazz-mp3.js">jazz</a> ·
+      <a href="https://gleitz.github.io/midi-js-soundfonts/FatBoy/acoustic_guitar_steel-mp3.js">acoustic steel</a> ·
+      <a href="https://gleitz.github.io/midi-js-soundfonts/FluidR3_GM/acoustic_guitar_nylon-mp3.js">acoustic nylon</a>
+      (save each link, then load the saved files). With the sound menu on <em>Auto</em>, each track plays with the sound that matches its instrument.</p>
   </div>
   <div id="info"></div>
   <div id="out"></div>
@@ -689,6 +706,53 @@ function sliceSamples(audioBuffer) {
   return { pitched, muted: muted[0] || null };
 }
 
+/*
+  MIDI.js soundfont files (for example distortion_guitar-mp3.js from gleitz/midi-js-soundfonts) hold one
+  short recording per note, as base64 data URIs keyed by note name: "Eb2": "data:audio/mp3;base64,...".
+  The text is parsed, never run. Returns the instrument name and the notes inside the given MIDI range.
+*/
+const PITCH_CLASS = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+function parseSoundfont(text, lo = 0, hi = 127) {
+  const name = (text.match(/MIDI\.Soundfont\.(\w+)\s*=/) || [])[1] || '';
+  const notes = [];
+  const re = /"([A-G])([b#]?)(-?\d)"\s*:\s*"data:(audio\/[\w.+-]+);base64,([A-Za-z0-9+/=]+)"/g;
+  let m;
+  while ((m = re.exec(text))) {
+    const midi = PITCH_CLASS[m[1]] + (m[2] === 'b' ? -1 : m[2] === '#' ? 1 : 0) + 12 * (+m[3] + 1);
+    if (midi >= lo && midi <= hi) notes.push({ midi, type: m[4], b64: m[5] });
+  }
+  return { name, notes: notes.sort((a, b) => a.midi - b.midi) };
+}
+
+/*
+  Kinds of guitar sound. A track asks for one through its General MIDI program number (instrumentId) or
+  its instrument name; a sound file gets its kind from the instrument name inside it or its file name.
+  When the wanted kind is not loaded, the closest loaded kind plays instead.
+*/
+const SOUND_KINDS = {
+  clean: 'Clean', jazz: 'Jazz', overdrive: 'Overdrive', distortion: 'Distortion',
+  muted: 'Muted', steel: 'Acoustic steel', nylon: 'Acoustic nylon',
+};
+const GM_GUITARS = { 24: 'nylon', 25: 'steel', 26: 'jazz', 27: 'clean', 28: 'muted', 29: 'overdrive', 30: 'distortion' };
+const KIND_FALLBACK = {
+  clean: ['jazz', 'overdrive', 'steel'], jazz: ['clean', 'steel'], overdrive: ['distortion', 'clean'],
+  distortion: ['overdrive', 'clean'], muted: ['clean', 'jazz'], steel: ['nylon', 'clean'], nylon: ['steel', 'clean'],
+};
+function guitarKind(text) {
+  const s = String(text || '').toLowerCase();
+  if (/nylon|classical/.test(s)) return 'nylon';
+  if (/distort|hi-?gain/.test(s)) return 'distortion';
+  if (/overdriv|drive|crunch|(^|[^a-z])od([^a-z]|$)/.test(s)) return 'overdrive';
+  if (/mute/.test(s)) return 'muted';
+  if (/jazz/.test(s)) return 'jazz';
+  if (/acoustic|steel/.test(s)) return 'steel';
+  if (/clean|electric|guitar|gtr/.test(s)) return 'clean';
+  return null;
+}
+function trackKind(track) {
+  return GM_GUITARS[track.instrumentId] || guitarKind(track.instrument) || 'clean';
+}
+
 const VELOCITY = { ppp: 0.35, pp: 0.45, p: 0.55, mp: 0.66, mf: 0.78, f: 0.9, ff: 1, fff: 1 };
 
 /*
@@ -734,7 +798,7 @@ function buildTimeline(P) {
         t: t + k * gap, end: Math.max(end, t + k * gap + 0.05), string: n.string,
         midi: n.dead || n.fret == null ? null : tuning[n.string] + n.fret,
         vel: vel * (legato ? 0.55 : 1) * (n.ghost ? 0.5 : 1),
-        vibrato: !!(n.leftHandVibrato || n.vibrato), slideTo: null, n,
+        vibrato: !!(n.leftHandVibrato || n.vibrato), palmMute: !!(n.palmMute || c.beat.palmMute), slideTo: null, n,
       };
       evOf.set(n, ev);
       const trem = c.beat.tremolo;
@@ -824,7 +888,9 @@ if (typeof document !== 'undefined') {
   /* ======================= Player ======================= */
 
   const player = (() => {
-    let ctx = null, master = null, buffer = null, samples = null, soundName = '';
+    let ctx = null, master = null, active = null, starting = false;
+    const sounds = new Map();                              // file name → { name, kind, data, pitched, muted }
+    let choice = localStorage.getItem('tab-viewer-sound') || 'auto';
     let playing = false, songPos = 0, startSong = 0, startCtx = 0, speed = 1, nextNote = 0;
     let timer = null, raf = null, voices = [], lastLine = -1;
     const cursorEl = () => $('#cursor');
@@ -845,25 +911,138 @@ if (typeof document !== 'undefined') {
 
     function status(text, warn) { const el = $('#sndStatus'); el.textContent = text; el.classList.toggle('warn', !!warn); }
 
-    async function setSound(arrayBuffer, name, remember) {
-      try {
-        const copy = arrayBuffer.slice(0);                  // decodeAudioData consumes its input
-        buffer = await audio().decodeAudioData(arrayBuffer);
-        samples = sliceSamples(buffer);
-        if (!samples.pitched.length) throw new Error('no pitched notes found in it');
-        soundName = name;
-        const names = samples.pitched.map(s => { const m = Math.round(s.midi); return NOTE_NAMES[m % 12] + (Math.floor(m / 12) - 1); });
-        status(`Sound: ${name} · ${samples.pitched.length} notes (${names.join(' ')})${samples.muted ? ' + muted hit' : ''}`);
-        $('#soundBtn').textContent = 'Change sound…';
-        if (remember) idbSet('sound', { name, data: copy }).catch(() => {});
-      } catch (e) {
-        buffer = samples = null;
-        status(`Could not use ${name}: ${e.message}`, true);
-      }
-      refreshButtons();
+    /* ---- Sounds: each loaded file becomes a set of note samples { buffer, start, end, midi, gain } ---- */
+
+    // Every note is scaled so its first 0.3 s has this loudness (dBFS RMS), the level of gtr_clean.mp3.
+    // Sound sets are recorded at very different levels (up to 20 dB apart), and some vary from note to note.
+    const TARGET_DB = -15;
+    const noteName = m => NOTE_NAMES[((m % 12) + 12) % 12] + (Math.floor(m / 12) - 1);
+    const levelDb = (x, i0, sr) => {
+      const i1 = Math.min(x.length, i0 + Math.round(sr * 0.3));
+      let s = 0; for (let i = i0; i < i1; i++) s += x[i] * x[i];
+      return 10 * Math.log10(s / Math.max(1, i1 - i0) + 1e-12);
+    };
+    const gainFor = db => 10 ** (Math.max(-6, Math.min(24, TARGET_DB - db)) / 20);
+    const isSoundfont = (data, name) => /\.js$/i.test(name) ||
+      /MIDI\.Soundfont/.test(new TextDecoder().decode(new Uint8Array(data, 0, Math.min(600, data.byteLength))));
+
+    // One soundfont note: mixed to mono (halves the memory), silence before the attack skipped,
+    // loudness matched, and the pitch label refined by measurement when it is off by a few cents.
+    function noteSample(buf, midi) {
+      const sr = buf.sampleRate, n = buf.length, nc = buf.numberOfChannels;
+      const mono = ctx.createBuffer(1, n, sr), x = mono.getChannelData(0);
+      for (let c = 0; c < nc; c++) { const y = buf.getChannelData(c); for (let i = 0; i < n; i++) x[i] += y[i] / nc; }
+      let peak = 0; for (let i = 0; i < n; i++) peak = Math.max(peak, Math.abs(x[i]));
+      let on = 0; while (on < n && Math.abs(x[on]) < peak * 0.02) on++;
+      on = Math.max(0, on - Math.round(sr * 0.002));
+      const db = levelDb(x, on, sr), p = yinPitch(x, on + Math.round(sr * 0.1), sr);
+      const tuned = p && p.ap < 0.3 && Math.abs(p.midi - midi) < 0.5 ? p.midi : midi;
+      return { buffer: mono, start: on / sr, end: n / sr, midi: tuned, gain: gainFor(db), db };
     }
 
-    // Remember the chosen sound file between visits (pages opened from disk cannot fetch files next to them).
+    async function decodeSound(data, name) {
+      if (isSoundfont(data, name)) {
+        // Guitar range with room for low tunings and high frets: E1 to C7.
+        const sf = parseSoundfont(new TextDecoder().decode(data), 28, 96);
+        if (!sf.notes.length) throw new Error('no notes found in it');
+        const decoded = await Promise.all(sf.notes.map(async nt => {
+          const bytes = Uint8Array.from(atob(nt.b64), ch => ch.charCodeAt(0));
+          try { return noteSample(await audio().decodeAudioData(bytes.buffer), nt.midi); } catch { return null; }
+        }));
+        let pitched = decoded.filter(Boolean);
+        // Drop notes that are far quieter than the rest: some soundfonts have near-silent notes.
+        const dbs = pitched.map(s => s.db).sort((a, b) => a - b), mid = dbs[Math.floor(dbs.length / 2)];
+        pitched = pitched.filter(s => s.db > mid - 20);
+        if (!pitched.length) throw new Error('none of its notes could be decoded');
+        return { pitched, muted: null };
+      }
+      const buf = await audio().decodeAudioData(data.slice(0));   // decodeAudioData consumes its input
+      const sl = sliceSamples(buf);
+      if (!sl.pitched.length) throw new Error('no pitched notes found in it');
+      const x = buf.getChannelData(0), sr = buf.sampleRate;
+      const pitched = sl.pitched
+        .map(s => ({ ...s, buffer: buf, gain: gainFor(levelDb(x, Math.round(s.start * sr), sr)) }))
+        .sort((a, b) => a.midi - b.midi);
+      return { pitched, muted: sl.muted && { ...sl.muted, buffer: buf, gain: 1 } };
+    }
+
+    // Decoding waits until a sound is first needed: a decoded soundfont takes about 40 MB.
+    function prepare(S) {
+      S.ready = S.ready || decodeSound(S.data, S.name).then(r => Object.assign(S, r), e => { S.ready = null; throw e; });
+      return S.ready;
+    }
+
+    function register(data, name) {
+      let kind = null;
+      if (isSoundfont(data, name)) kind = guitarKind((new TextDecoder().decode(new Uint8Array(data, 0, Math.min(600, data.byteLength))).match(/MIDI\.Soundfont\.(\w+)/) || [])[1]);
+      const S = { name, kind: kind || guitarKind(name) || 'clean', data };
+      sounds.delete(name);                                 // re-adding a file moves it to the end (newest)
+      sounds.set(name, S);
+      return S;
+    }
+
+    // Loads a file the person picked; returns an error message, or null when it worked.
+    async function addSound(data, name) {
+      const S = register(data, name);
+      try { await prepare(S); } catch (e) { sounds.delete(name); fillMenu(); return `Could not use ${name}: ${e.message}`; }
+      idbSet('sound:' + name, { name, data, added: Date.now() }).catch(() => {});
+      fillMenu();
+      refreshButtons();
+      return null;
+    }
+
+    // Keep decoded notes only for the sound in use: the others are decoded again when next needed.
+    function freeUnused() {
+      const keep = pick();
+      for (const S of sounds.values()) if (S !== keep && !(playing && S === active) && S.pitched) { S.pitched = S.muted = S.ready = null; }
+    }
+
+    function removeSound(name) {
+      pause();
+      sounds.delete(name);
+      idbDel('sound:' + name).catch(() => {});
+      if (choice === name) setChoice('auto');
+      fillMenu(); refreshButtons();
+    }
+
+    // The sound to play the current track with: the one picked in the menu, or on Auto the newest sound
+    // of the track's kind (or the nearest kind loaded).
+    function pick() {
+      if (choice !== 'auto' && sounds.has(choice)) return sounds.get(choice);
+      const T = state.tracks[state.cur], want = T ? trackKind(T.data) : 'clean';
+      const newest = [...sounds.values()].reverse();
+      for (const k of [want, ...KIND_FALLBACK[want]]) { const s = newest.find(s => s.kind === k); if (s) return s; }
+      return newest[0] || null;
+    }
+
+    function describe() {
+      freeUnused();
+      const S = pick();
+      if (!S) return status('No sound loaded: click "Load sound…" to add one.', true);
+      const auto = !(choice !== 'auto' && sounds.has(choice));
+      const range = S.pitched ? ` · ${S.pitched.length} notes, ${noteName(Math.round(S.pitched[0].midi))}–${noteName(Math.round(S.pitched[S.pitched.length - 1].midi))}` : '';
+      status(`${auto ? 'Auto: ' : ''}${SOUND_KINDS[S.kind]} (${S.name})${range}`);
+    }
+
+    function fillMenu() {
+      const sel = $('#soundSel');
+      sel.innerHTML = `<option value="auto">Auto (match the track)</option>` +
+        [...sounds.values()].map(s => `<option value="${esc(s.name)}">${esc(SOUND_KINDS[s.kind])} · ${esc(s.name)}</option>`).join('');
+      sel.value = sounds.has(choice) ? choice : 'auto';
+      $('#soundDel').hidden = sel.value === 'auto';
+      describe();
+    }
+
+    function setChoice(v) {
+      const was = playing;
+      pause();
+      choice = v;
+      try { localStorage.setItem('tab-viewer-sound', v); } catch { /* storage unavailable */ }
+      fillMenu();
+      if (was) play();
+    }
+
+    // Remember loaded sound files between visits (pages opened from disk cannot fetch files next to them).
     function idb() {
       return new Promise((res, rej) => {
         const r = indexedDB.open('tab-viewer', 1);
@@ -871,60 +1050,82 @@ if (typeof document !== 'undefined') {
         r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
       });
     }
-    async function idbGet(k) { const db = await idb(); return new Promise(res => { const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(null); }); }
     async function idbSet(k, v) { const db = await idb(); return new Promise((res, rej) => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = res; t.onerror = () => rej(t.error); }); }
+    async function idbDel(k) { const db = await idb(); return new Promise((res, rej) => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').delete(k); t.oncomplete = res; t.onerror = () => rej(t.error); }); }
+    async function idbAll() {
+      const db = await idb();
+      return new Promise(res => {
+        const out = [], q = db.transaction('kv').objectStore('kv').openCursor();
+        q.onsuccess = () => { const c = q.result; if (!c) return res(out); out.push([c.key, c.value]); c.continue(); };
+        q.onerror = () => res(out);
+      });
+    }
+
+    // Sound files the page looks for next to itself (in gtr/) when it is served over http(s).
+    const SERVED = ['gtr_clean.mp3', ...['electric_guitar_clean', 'overdriven_guitar', 'distortion_guitar', 'electric_guitar_muted',
+      'electric_guitar_jazz', 'acoustic_guitar_steel', 'acoustic_guitar_nylon'].map(n => `${n}-mp3.js`)];
 
     async function init() {
-      status('Loading sound…');
+      status('Loading sounds…');
+      if (location.protocol.startsWith('http')) {
+        const found = await Promise.all(SERVED.map(async n => {
+          try { const r = await fetch('gtr/' + n); return r.ok ? [n, await r.arrayBuffer()] : null; } catch { return null; }
+        }));
+        for (const f of found) if (f) register(f[1], f[0]);
+      }
       try {
-        const r = await fetch('gtr/gtr_clean.mp3');
-        if (r.ok) return setSound(await r.arrayBuffer(), 'gtr_clean.mp3', false);
-      } catch { /* opened from disk: the browser blocks this, fall through */ }
-      try {
-        const saved = await idbGet('sound');
-        if (saved && saved.data) return setSound(saved.data, saved.name, false);
+        // Oldest first, so that on Auto the newest sound of a kind still wins after a reload.
+        const saved = (await idbAll()).sort((a, b) => ((a[1] && a[1].added) || 0) - ((b[1] && b[1].added) || 0));
+        for (const [key, v] of saved) {
+          if (!v || !v.data || !(key === 'sound' || String(key).startsWith('sound:')) || sounds.has(v.name)) continue;
+          register(v.data, v.name);
+          if (key === 'sound') {                           // saved by an older version of this page, which kept one sound
+            idbSet('sound:' + v.name, v).then(() => idbDel('sound')).catch(() => {});
+          }
+        }
       } catch { /* storage unavailable */ }
-      status('To play, click "Load sound…" and pick gtr/gtr_clean.mp3 (only needed once).', true);
+      fillMenu();
+      refreshButtons();
     }
 
     const nowSong = () => playing ? startSong + (ctx.currentTime - startCtx) * speed : songPos;
     const toCtx = songT => startCtx + (songT - startSong) / speed;
 
-    function nearest(midi) {
-      let best = samples.pitched[0];
-      for (const s of samples.pitched) if (Math.abs(s.midi - midi) < Math.abs(best.midi - midi)) best = s;
+    function nearest(S, midi) {
+      let best = S.pitched[0];
+      for (const s of S.pitched) if (Math.abs(s.midi - midi) < Math.abs(best.midi - midi)) best = s;
       return best;
     }
 
     function playNote(ev, tuning) {
+      const S = active;
       const when = Math.max(ctx.currentTime + 0.005, toCtx(ev.t));
-      const dead = ev.midi == null;
+      const dead = ev.midi == null, pm = ev.palmMute && !dead;
       let smp, rate;
       if (dead) {
-        smp = samples.muted || nearest(tuning[ev.string] + 0);
-        rate = samples.muted ? 1 : 2 ** ((tuning[ev.string] - smp.midi) / 12);
+        smp = S.muted || nearest(S, tuning[ev.string]);
+        rate = S.muted ? 1 : 2 ** ((tuning[ev.string] - smp.midi) / 12);
       } else {
-        smp = nearest(ev.midi);
+        smp = nearest(S, ev.midi);
         rate = 2 ** ((ev.midi - smp.midi) / 12);           // also corrects the sample's own tuning error
       }
       const src = ctx.createBufferSource();
-      src.buffer = buffer;
+      src.buffer = smp.buffer;
       src.playbackRate.value = rate;
       const g = ctx.createGain();
       let out = g;
-      if (dead && !samples.muted) {                         // no muted sample: a short, dull pluck instead
-        const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900;
+      // A dead note with no muted sample, or a palm-muted note: the side of the picking hand rests on the
+      // strings by the bridge, which damps the upper harmonics at once and the whole note soon after.
+      // A low-pass filter does the first; the gain envelope below does the second.
+      if ((dead && !S.muted) || pm) {
+        const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = dead ? 900 : 1300;
         g.connect(lp); out = lp;
       }
       src.connect(g); out.connect(master);
 
-      const peak = 0.42 * ev.vel * (dead ? 0.8 : 1);
-      const release = 0.06;
-      const noteEnd = dead ? when + 0.09 : Math.max(when + 0.05, toCtx(ev.end));
-      g.gain.setValueAtTime(0, when);
-      g.gain.linearRampToValueAtTime(peak, when + 0.004);
-      g.gain.setValueAtTime(peak, noteEnd);
-      g.gain.linearRampToValueAtTime(0, noteEnd + release);
+      const peak = 0.42 * ev.vel * (dead ? 0.8 : 1) * smp.gain;
+      let noteEnd = dead ? when + 0.09 : Math.max(when + 0.05, toCtx(ev.end));
+      if (pm) noteEnd = Math.min(noteEnd, when + 0.6);
 
       let maxRate = rate;
       if (ev.slideTo != null) {                             // glide toward the next note over the second half
@@ -937,11 +1138,22 @@ if (typeof document !== 'undefined') {
         const lfo = ctx.createOscillator(), depth = ctx.createGain();
         lfo.frequency.value = 5.5; depth.gain.value = 28;   // ±28 cents
         lfo.connect(depth).connect(src.detune);
-        lfo.start(when + 0.08); lfo.stop(noteEnd + release);
+        lfo.start(when + 0.08); lfo.stop(noteEnd + 0.06);
       }
-      // Stop before the slice runs into the next recorded note.
-      const sliceLeft = (smp.end - smp.start) / maxRate;
-      const stopAt = Math.min(noteEnd + release + 0.01, when + sliceLeft);
+
+      // A sample is only so long (a slice ends where the next recorded note starts; soundfont notes last
+      // about 3 s). When the note outlasts it, fade out before the end instead of stopping abruptly.
+      const attack = when + 0.004, sliceLeft = (smp.end - smp.start) / maxRate;
+      let release = 0.06;
+      if (noteEnd + release > when + sliceLeft - 0.01) {
+        release = Math.min(0.3, sliceLeft * 0.3);
+        noteEnd = Math.max(attack, when + sliceLeft - release - 0.01);
+      }
+      g.gain.setValueAtTime(0, when);
+      g.gain.linearRampToValueAtTime(peak, attack);
+      if (pm && noteEnd > attack + 0.02) g.gain.setTargetAtTime(peak * 0.05, attack + 0.02, 0.08);
+      g.gain.setTargetAtTime(0, noteEnd, release / 5);    // ends at under 1% of its level when the source stops
+      const stopAt = noteEnd + release + 0.01;
       src.start(when, smp.start);
       src.stop(stopAt);
       voices.push({ src, g, stopAt });
@@ -957,9 +1169,18 @@ if (typeof document !== 'undefined') {
       if (nowSong() > T.duration + 0.3) stop();
     }
 
-    function play() {
-      if (!buffer || !tl()) return;
+    async function play() {
+      const S = pick();
+      if (!S || !tl() || playing || starting) return;
       audio().resume();
+      if (!S.pitched) {                                    // first use of this sound: decode it now
+        starting = true;
+        status(`Preparing ${S.name}…`);
+        try { await prepare(S); } catch (e) { status(`Could not use ${S.name}: ${e.message}`, true); return; } finally { starting = false; }
+        if (playing || pick() !== S) { describe(); return; }   // something changed while it was decoding
+      }
+      active = S;
+      describe();                                          // also replaces any old message with what is playing
       const T = tl();
       if (songPos >= T.duration) songPos = 0;
       startSong = songPos; startCtx = ctx.currentTime + 0.08;
@@ -1048,7 +1269,7 @@ if (typeof document !== 'undefined') {
     }
 
     function refreshButtons() {
-      const ready = !!buffer && state.tracks.length > 0;
+      const ready = sounds.size > 0 && state.tracks.length > 0;
       $('#playBtn').disabled = !ready;
       $('#stopBtn').disabled = !ready;
       $('#playBtn').textContent = playing ? '❚❚ Pause' : '▶ Play';
@@ -1056,7 +1277,7 @@ if (typeof document !== 'undefined') {
     }
 
     return {
-      init, setSound, play, pause, stop, seek, setSpeed, drawCursor, refreshButtons,
+      init, addSound, removeSound, setChoice, describe, play, pause, stop, seek, setSpeed, drawCursor, refreshButtons,
       toggle: () => (playing ? pause() : play()),
       setVolume: v => { if (master) master.gain.value = v; },
       seekToColumn(mi, ci) {
@@ -1108,11 +1329,12 @@ if (typeof document !== 'undefined') {
     errors.textContent = errs.join('\n');
     fillTrackMenu();
     render();
+    player.describe();
   }
 
   $('#openBtn').onclick = () => $('#fileInput').click();
   $('#fileInput').onchange = e => { loadFiles([...e.target.files]); e.target.value = ''; };
-  trackSel.onchange = () => { player.stop(); state.cur = +trackSel.value; render(); window.scrollTo(0, 0); };
+  trackSel.onchange = () => { player.stop(); state.cur = +trackSel.value; render(); player.describe(); window.scrollTo(0, 0); };
   $('#printBtn').onclick = () => window.print();
   $('#svgBtn').onclick = exportSvg;
 
@@ -1120,11 +1342,21 @@ if (typeof document !== 'undefined') {
   $('#stopBtn').onclick = () => { player.stop(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   $('#speedSel').onchange = e => player.setSpeed(+e.target.value);
   $('#volume').oninput = e => player.setVolume(e.target.value / 100);
+  async function loadSounds(files) {
+    if (!files.length) return;
+    player.pause();
+    $('#sndStatus').textContent = 'Loading sounds…';
+    const errs = [];
+    for (const f of files) { const err = await player.addSound(await f.arrayBuffer(), f.name); if (err) errs.push(err); }
+    player.describe();
+    if (errs.length) { $('#sndStatus').textContent = errs.join(' · '); $('#sndStatus').classList.add('warn'); }
+  }
+  const isSoundFile = f => !/\.json$/i.test(f.name) && (f.type.startsWith('audio/') || /\.(mp3|wav|ogg|m4a|js)$/i.test(f.name));
+
   $('#soundBtn').onclick = () => $('#soundInput').click();
-  $('#soundInput').onchange = async e => {
-    const f = e.target.files[0]; e.target.value = '';
-    if (f) { player.stop(); await player.setSound(await f.arrayBuffer(), f.name, true); }
-  };
+  $('#soundInput').onchange = e => { const fs = [...e.target.files]; e.target.value = ''; loadSounds(fs); };
+  $('#soundSel').onchange = e => player.setChoice(e.target.value);
+  $('#soundDel').onclick = () => player.removeSound($('#soundSel').value);
   // Click any beat to move the cursor there (and keep playing from there if playing).
   out.addEventListener('click', e => {
     const hit = e.target.closest('[data-m]');
@@ -1152,8 +1384,7 @@ if (typeof document !== 'undefined') {
     e.preventDefault(); dragDepth = 0; document.body.classList.remove('dragging');
     const all = [...e.dataTransfer.files];
     const files = all.filter(f => /\.json$/i.test(f.name) || f.type === 'application/json');
-    const sound = all.find(f => f.type.startsWith('audio/') || /\.(mp3|wav|ogg|m4a)$/i.test(f.name));
-    if (sound) { player.stop(); sound.arrayBuffer().then(b => player.setSound(b, sound.name, true)); }
+    loadSounds(all.filter(isSoundFile));
     if (files.length) loadFiles(files);
   });
 
@@ -1178,7 +1409,7 @@ if (typeof document !== 'undefined') {
   player.init();
 }
 
-if (typeof module !== 'undefined') module.exports = { prepareTrack, layoutTrack, renderTrack, buildTimeline, sliceSamples };
+if (typeof module !== 'undefined') module.exports = { prepareTrack, layoutTrack, renderTrack, buildTimeline, sliceSamples, parseSoundfont, guitarKind, trackKind };
 </script>
 </body>
 </html>
