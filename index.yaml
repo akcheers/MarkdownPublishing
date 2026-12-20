@@ -3,6 +3,10 @@ site_name: PERSONAL NOTES
 nav:
   Budgeting:
     Budgeting: mds/budgeting/budgeting.md
+  Cooking:
+    Learning Progression: mds/cooking/CookingProgression.md
+    Recipes:
+      Soft Scrambled Eggs on Toast: mds/cooking/Recipes/SoftScrambledEggs.md
   Diet:
     Quick Bowls: mds/diet/QuickBowl.md
     Air Fryer Garnishes: mds/diet/AirFryerGarnishes.md
@@ -17,6 +21,8 @@ nav:
   Guitar:
     Reading Tablature: mds/guitar/init.md
     Chords: mds/guitar/chords.md
+    Daily Warm-Up: mds/guitar/DailyWarmup.md
+    Guitar and Amp Controls: mds/guitar/GearControls.md
     Tabs Index: mds/guitar/Tabs.md
     Song Tabs:
       All the Small Things: mds/guitar/tabs/AllTheSmallThings.md
@@ -46,6 +52,9 @@ nav:
   Professional Development:
     AI:
       Following AI Tooling: mds/professional-developement/ai/FollowingAITooling.md
+      Newsletter:
+        Instructions: mds/professional-developement/ai/newsletter/NewsletterInstructions.md
+        November 2026: mds/professional-developement/ai/newsletter/2026-11.md
   Skincare:
     Skin Profile: mds/skincare/Context.md
     Sunscreen: mds/skincare/Sunscreen.md

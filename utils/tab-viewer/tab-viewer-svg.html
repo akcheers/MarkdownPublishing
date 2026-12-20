@@ -39,7 +39,22 @@
   #empty { border: 2px dashed var(--border); border-radius: 12px; padding: 48px 24px; text-align: center; color: var(--muted); max-width: 640px; margin: 40px auto; }
   #empty strong { color: var(--fg); }
   body.dragging main { outline: 2px dashed var(--chord); outline-offset: -6px; }
-  #out { width: 100%; }
+  #out { width: 100%; position: relative; }
+
+  /* Player */
+  .break { flex-basis: 100%; height: 0; }
+  #player { display: contents; }
+  #playBtn { min-width: 86px; font-weight: 600; }
+  #playBtn.on { background: var(--chord); color: var(--bg); border-color: var(--chord); }
+  #time { font-variant-numeric: tabular-nums; color: var(--muted); min-width: 92px; }
+  #sndStatus { color: var(--muted); }
+  #sndStatus.warn { color: var(--accent); }
+  #cursor {
+    position: absolute; left: 0; top: 0; width: 2px; pointer-events: none; display: none;
+    background: var(--accent); border-radius: 1px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+    will-change: transform;
+  }
+  svg.system [data-m] { cursor: pointer; }
 
   #legend { color: var(--muted); margin-top: 24px; border-top: 1px solid var(--border); padding-top: 12px; display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; }
   #legend span { display: inline-flex; align-items: center; gap: 6px; }
@@ -71,6 +86,9 @@
   .sym  { color: var(--fg); }
   .pick { color: var(--chord); }
   .tup  { fill: var(--muted); font: 600 9px Arial, sans-serif; }
+  .tupB { stroke: var(--muted); fill: none; stroke-width: 1; }
+  .hairpin { stroke: var(--muted); fill: none; stroke-width: 1.1; }
+  .note-text { fill: var(--muted); font: italic 500 11px Georgia, "Times New Roman", serif; }
   .chord { fill: var(--chord); font: 700 12px system-ui, -apple-system, "Segoe UI", sans-serif; }
   .barNo { fill: var(--muted); font: 500 9px system-ui, -apple-system, "Segoe UI", sans-serif; }
   .tag rect { fill: var(--tag); }
@@ -152,6 +170,24 @@
   <span class="grow"></span>
   <button id="svgBtn" type="button" disabled>Download SVG</button>
   <button id="printBtn" type="button" disabled>Print</button>
+  <span class="break"></span>
+  <div id="player">
+    <button id="playBtn" type="button" disabled title="Play / pause (Space)">▶ Play</button>
+    <button id="stopBtn" type="button" disabled title="Stop and go back to the start">■ Stop</button>
+    <span id="time">0:00 / 0:00</span>
+    <label>Speed
+      <select id="speedSel">
+        <option value="0.5">50%</option><option value="0.6">60%</option><option value="0.7">70%</option>
+        <option value="0.75">75%</option><option value="0.8">80%</option><option value="0.9">90%</option>
+        <option value="1" selected>100%</option><option value="1.1">110%</option><option value="1.25">125%</option>
+      </select>
+    </label>
+    <label>Volume <input id="volume" type="range" min="0" max="100" value="80"></label>
+    <label><input id="follow" type="checkbox" checked> Follow</label>
+    <button id="soundBtn" type="button">Load sound…</button>
+    <input id="soundInput" type="file" accept="audio/*,.mp3,.wav,.ogg" hidden>
+    <span id="sndStatus"></span>
+  </div>
 </header>
 
 <main>
@@ -205,7 +241,7 @@ function prepareTrack(track) {
       c.beat = c.beats.find(b => !b.rest) || c.beats[0];
       c.rest = c.notes.length === 0;
     });
-    return { mi, sig: sigChanged ? sig : null, marker: m.marker && m.marker.text, cols: list };
+    return { mi, sig: sigChanged ? sig : null, len: Math.round(UNIT * sig[0] / sig[1]), marker: m.marker && m.marker.text, cols: list };
   });
 
   const next = new WeakMap(), prev = new WeakMap();
@@ -357,19 +393,23 @@ function renderLine(L, P, o, pos, names, isLastLine) {
   const hasChord = o.chords && allCols.some(gc => gc.col.chord);
   const hasPick = o.picks && allCols.some(pickable);
   const hasTech = allCols.some(gc => gc.col.labels.some(l => l.n.hp || l.n.leftHandVibrato || l.n.vibrato));
-  const hasDyn = o.rhythm && allCols.some(gc => gc.col.c.beat.velocity && !gc.col.c.rest);
+  const hasDyn = o.rhythm && allCols.some(gc => (gc.col.c.beat.velocity && !gc.col.c.rest) || gc.col.c.beat.gradualVelocity);
+  const hasText = allCols.some(gc => gc.col.c.beat.text && gc.col.c.beat.text.text);
+  const hasTuplet = o.rhythm && allCols.some(gc => gc.col.c.beat.tuplet);
 
   // Vertical rows, top to bottom; a row takes space only if this line uses it.
   const Y = {};
   let y = 4;
   if (hasMarker) { Y.marker = y; y += 23; }
+  if (hasText) { Y.text = y + 11; y += 16; }
   if (hasChord) { Y.chord = y + 11; y += 17; }
   if (hasPick) { Y.pick = y + 1; y += 14; }
   if (hasTech) { Y.tech = y + 8; y += 12; }
-  y += 10;
+  y += 15;                                   // room for bar numbers, clear of notes on the top string
   Y.top = y; Y.bot = y + (nStr - 1) * S;
   Y.stemTop = Y.bot + 8; Y.stemBot = Y.bot + 30;
   y = o.rhythm ? Y.stemBot + 4 : Y.bot + 8;
+  if (hasTuplet) { Y.tup = y + 3; y += 12; }
   if (hasDyn) { Y.dyn = y + 10; y += 15; }
   const H = Math.ceil(y + 6), W = Math.ceil(L.width + 2);
   const sy = s => Y.top + s * S;
@@ -396,7 +436,7 @@ function renderLine(L, P, o, pos, names, isLastLine) {
     } else {
       staff.push(`<line class="bar" x1="${r1(g.end)}" y1="${Y.top}" x2="${r1(g.end)}" y2="${Y.bot}"/>`);
     }
-    top.push(`<text class="barNo" x="${r1(g.x + 3)}" y="${Y.top - 4}">${M.mi + 1}</text>`);
+    top.push(`<text class="barNo" x="${r1(g.x + 2)}" y="${Y.top - 9}">${M.mi + 1}</text>`);
     if (M.marker) {
       const t = plain(M.marker), tw = textW(t, TAG_FONT) + 12;
       top.push(`<g class="tag"><rect x="${r1(g.x + 2)}" y="${Y.marker}" width="${r1(tw)}" height="18" rx="4"/>` +
@@ -409,10 +449,12 @@ function renderLine(L, P, o, pos, names, isLastLine) {
     }
 
     // Columns: highlight, notes, chord, picking, techniques
-    for (const gc of g.cols) {
+    for (const [ci, gc] of g.cols.entries()) {
       const { col } = gc, c = col.c, b = c.beat, cx = gc.cx;
-      hl.push(`<rect class="hl" x="${r1(gc.x - 2)}" y="${Y.top - 7}" width="${r1(gc.w)}" height="${r1((o.rhythm ? Y.stemBot : Y.bot) - Y.top + 14)}"/>`);
+      const at = `data-m="${M.mi}" data-c="${ci}"`;   // lets a click on this beat start playback here
+      hl.push(`<rect class="hl" ${at} x="${r1(gc.x - 2)}" y="${Y.top - 7}" width="${r1(gc.w)}" height="${r1((o.rhythm ? Y.stemBot : Y.bot) - Y.top + 14)}"/>`);
       if (col.chord) top.push(`<text class="chord" x="${r1(cx - col.lw / 2)}" y="${Y.chord}">${esc(col.chord)}</text>`);
+      if (hasText && b.text && b.text.text) top.push(`<text class="note-text" x="${r1(cx - col.lw / 2)}" y="${Y.text}">${esc(plain(b.text.text))}</text>`);
       if (o.picks && pickable(gc)) {
         top.push(b.pickStroke === 'down' ? use('pick-down', cx - 4.5, Y.pick, 9, 8, 'pick') : use('pick-up', cx - 4, Y.pick, 8, 9, 'pick'));
       }
@@ -422,7 +464,7 @@ function renderLine(L, P, o, pos, names, isLastLine) {
         const midi = (P.track.tuning || [])[s] != null && !l.dead ? P.track.tuning[s] + f : null;
         const title = `${names[s]} string · ` + (l.dead ? 'muted' : `fret ${f}` + (midi != null ? ` · ${NOTE_NAMES[midi % 12]}${Math.floor(midi / 12) - 1}` : '')) +
                       (n.tie ? ' · tied' : '') + (n.hp ? ' · hammer/pull' : '') + (n.slide ? ` · slide (${n.slide})` : '');
-        let el = `<g><title>${esc(title)}</title><rect class="ko" x="${r1(cx - w / 2 - 2)}" y="${r1(yy - 6.5)}" width="${r1(w + 4)}" height="13"/>`;
+        let el = `<g ${at}><title>${esc(title)}</title><rect class="ko" x="${r1(cx - w / 2 - 2)}" y="${r1(yy - 6.5)}" width="${r1(w + 4)}" height="13"/>`;
         el += l.dead ? use('dead-x', cx - 3.5, yy - 3.5, 7, 7, 'dead')
                      : `<text class="fn${n.tie ? ' tie' : ''}${c.grace ? ' grace' : ''}" x="${r1(cx)}" y="${r1(yy + (c.grace ? 3.2 : 4.2))}" text-anchor="middle">${esc(l.text)}</text>`;
         notes.push(el + '</g>');
@@ -467,13 +509,47 @@ function renderLine(L, P, o, pos, names, isLastLine) {
     const staccato = gc => gc.col.labels.some(l => l.n.staccato);
     for (const gc of rc) {
       const b = gc.col.c.beat, t = b.type, cx = gc.cx;
-      if (gc.col.c.rest) { rhy.push(restSymbol(t, cx, yMid)); continue; }
+      if (gc.col.c.rest) {
+        rhy.push(restSymbol(t, cx, yMid));
+        for (let i = 0; i < (b.dots || 0); i++) rhy.push(`<circle class="dot" cx="${r1(cx + 8 + i * 4)}" cy="${r1(yMid - 2)}" r="1.4"/>`);
+        continue;
+      }
       const stemStart = t === 2 ? yMid : Y.stemTop + (staccato(gc) ? 3 : 0);
       if (t >= 2) rhy.push(`<line class="stem" x1="${r1(cx)}" y1="${r1(stemStart)}" x2="${r1(cx)}" y2="${Y.stemBot}"/>`);
       if (staccato(gc)) rhy.push(`<circle class="dot" cx="${r1(cx)}" cy="${Y.bot + 6}" r="1.3"/>`);
       for (let i = 0; i < (b.dots || 0); i++) rhy.push(`<circle class="dot" cx="${r1(cx + 5 + i * 4)}" cy="${Y.stemBot - 9}" r="1.4"/>`);
-      if (b.tuplet) rhy.push(`<text class="tup" x="${r1(cx)}" y="${Y.stemBot + 10}" text-anchor="middle">${esc(b.tuplet)}</text>`);
+      // Tremolo picking: slashes across the stem. A 16th tremolo on an eighth note needs one slash
+      // (the beam already counts as one), on a quarter or half note two.
+      if (b.tremolo && b.tremolo[1]) {
+        const div = b.tremolo[1] / (b.tremolo[0] || 1);
+        const slashes = Math.max(1, beamLevel(div) - beamLevel(t));
+        const y0 = t === 2 ? yMid + 1 : Y.stemTop + 4;   // half notes have the short stem
+        for (let k = 0; k < slashes; k++) {
+          const yy = y0 + k * 4;
+          rhy.push(`<polygon class="beam" points="${r1(cx - 4)},${r1(yy + 2.5)} ${r1(cx + 4)},${r1(yy - 0.5)} ${r1(cx + 4)},${r1(yy + 1.5)} ${r1(cx - 4)},${r1(yy + 4.5)}"/>`);
+        }
+      }
       if (hasDyn && b.velocity) rhy.push(`<text class="dyn" x="${r1(cx)}" y="${Y.dyn}" text-anchor="middle">${esc(b.velocity)}</text>`);
+    }
+
+    // Tuplets: one bracket and number per group (tupletStart … tupletStop), not a number under every note.
+    if (hasTuplet) {
+      let run = null;
+      const flush = () => {
+        if (!run) return;
+        const x1 = run.cols[0].cx - 4, x2 = run.cols[run.cols.length - 1].cx + 4, mid = (x1 + x2) / 2, yb = Y.tup;
+        rhy.push(`<path class="tupB" d="M${r1(x1)},${yb - 3} V${yb} H${r1(mid - 5)} M${r1(mid + 5)},${yb} H${r1(x2)} V${yb - 3}"/>`);
+        rhy.push(`<text class="tup" x="${r1(mid)}" y="${yb + 3.5}" text-anchor="middle">${esc(run.n)}</text>`);
+        run = null;
+      };
+      for (const gc of rc) {
+        const b = gc.col.c.beat;
+        if (!b.tuplet) { flush(); continue; }
+        if (b.tupletStart || !run || run.n !== b.tuplet) { flush(); run = { n: b.tuplet, cols: [] }; }
+        run.cols.push(gc);
+        if (b.tupletStop || run.cols.length >= b.tuplet && !rc.some(x => x.col.c.beat.tupletStart)) flush();
+      }
+      flush();
     }
 
     // Beam groups come from beamStart/beamStop in the data; without them, notes are grouped per quarter-note beat.
@@ -516,19 +592,178 @@ function renderLine(L, P, o, pos, names, isLastLine) {
     }
   });
 
+  // Hairpins: a run of consecutive beats marked crescendo/decrescendo becomes one wedge.
+  if (hasDyn) {
+    let run = null;
+    const flush = () => {
+      if (!run) return;
+      const x1 = run.x1, x2 = Math.max(run.x2, run.x1 + 16), yc = Y.dyn - 4, open = 4;
+      const [a, b] = run.kind === 'crescendo' ? [0, open] : [open, 0];
+      rhy.push(`<path class="hairpin" d="M${r1(x1)},${r1(yc - a)} L${r1(x2)},${r1(yc - b)} M${r1(x1)},${r1(yc + a)} L${r1(x2)},${r1(yc + b)}"/>`);
+      run = null;
+    };
+    for (const gc of allCols) {
+      const kind = gc.col.c.beat.gradualVelocity;
+      if (!kind) { flush(); continue; }
+      if (!run || run.kind !== kind) { flush(); run = { kind, x1: gc.cx - 3, x2: gc.cx }; }
+      run.x2 = gc.x + gc.w - 4;
+    }
+    flush();
+  }
+
   const inner = hl.join('') + staff.join('') + tech.filter(t => t.includes('tieArc')).join('') + notes.join('') +
                 tech.filter(t => !t.includes('tieArc')).join('') + top.join('') + rhy.join('');
-  return { W, H, inner };
+  // cTop/cBot: vertical extent of the playback cursor on this line
+  return { W, H, inner, cTop: Y.top - 9, cBot: (o.rhythm ? Y.stemBot : Y.bot) + 5 };
 }
 
+/* Returns the drawn lines plus, for every column, where it sits (line index, x, end of its bar). */
 function renderTrack(P, o, availW) {
   const lines = layoutTrack(P, o, availW);
-  const pos = new Map();
-  for (const L of lines) for (const g of L.bars) for (const gc of g.cols) for (const l of gc.col.labels) {
-    pos.set(l.n, { li: L.li, x: gc.cx, w: l.w });
+  const pos = new Map(), colPos = new Map();
+  for (const L of lines) for (const g of L.bars) for (const gc of g.cols) {
+    colPos.set(gc.col.c, { li: L.li, x: gc.cx, endX: g.end });
+    for (const l of gc.col.labels) pos.set(l.n, { li: L.li, x: gc.cx, w: l.w });
   }
   const names = stringNames(P.track, P.nStr);
-  return lines.map((L, i) => renderLine(L, P, o, pos, names, i === lines.length - 1));
+  const systems = lines.map((L, i) => renderLine(L, P, o, pos, names, i === lines.length - 1));
+  return { systems, colPos };
+}
+
+/* ======================= Audio: sample slicing and the song timeline ======================= */
+
+/* YIN pitch detector: returns { midi (fractional), ap (aperiodicity, 0 = perfectly periodic) } or null. */
+function yinPitch(x, st, sr) {
+  const W = 2048, maxT = Math.floor(sr / 60), minT = Math.floor(sr / 1500);
+  if (st + W + maxT + 1 > x.length) return null;
+  const d = new Float32Array(maxT + 2);
+  for (let t = 1; t <= maxT + 1; t++) { let s = 0; for (let j = 0; j < W; j++) { const v = x[st + j] - x[st + j + t]; s += v * v; } d[t] = s; }
+  const cm = new Float32Array(maxT + 2); cm[0] = 1;
+  let run = 0;
+  for (let t = 1; t <= maxT + 1; t++) { run += d[t]; cm[t] = run ? d[t] * t / run : 1; }
+  for (let t = minT; t <= maxT; t++) {
+    if (cm[t] < 0.15) {
+      while (t + 1 <= maxT && cm[t + 1] < cm[t]) t++;
+      const a = cm[t - 1], b = cm[t], c = cm[t + 1], den = a - 2 * b + c;
+      const T = t + (den ? (a - c) / (2 * den) : 0);           // parabolic refinement of the period
+      return { midi: 69 + 12 * Math.log2(sr / T / 440), ap: b };
+    }
+  }
+  return null;
+}
+
+/*
+  Splits a recording of single notes into slices. A slice starts where the loudness jumps by more
+  than 6 dB within 50 ms. Each slice's pitch is measured; a slice that has no clear pitch or dies
+  away almost at once is kept as the "muted note" sound.
+*/
+function sliceSamples(audioBuffer) {
+  const x = audioBuffer.getChannelData(0), sr = audioBuffer.sampleRate;
+  const hop = Math.round(sr * 0.005), win = hop * 2;
+  const env = [];
+  for (let i = 0; i + win <= x.length; i += hop) {
+    let s = 0; for (let j = i; j < i + win; j++) s += x[j] * x[j];
+    env.push(10 * Math.log10(s / win + 1e-12));
+  }
+  const peak = Math.max(...env), onsets = [];
+  let lastK = -1e9;
+  for (let k = 1; k < env.length; k++) {
+    let minPrev = Infinity;
+    for (let j = Math.max(0, k - 10); j < k; j++) minPrev = Math.min(minPrev, env[j]);
+    if (env[k] > peak - 30 && env[k] - minPrev > 6 && (k - lastK) * 0.005 > 0.15) {
+      let a = k; while (a > 0 && env[a - 1] < env[a]) a--;      // back up to where the rise began
+      onsets.push(Math.max(0, a * hop - Math.round(sr * 0.002)));
+      lastK = k;
+    }
+  }
+  const level = (i0) => { let s = 0, n = 0; for (let j = i0; j < Math.min(x.length, i0 + win); j++, n++) s += x[j] * x[j]; return 10 * Math.log10(s / Math.max(n, 1) + 1e-12); };
+  const pitched = [], muted = [];
+  onsets.forEach((st, i) => {
+    const end = i + 1 < onsets.length ? onsets[i + 1] : x.length;
+    const p = yinPitch(x, st + Math.round(sr * 0.08), sr);
+    const decay = level(st + Math.round(sr * 0.02)) - level(st + Math.round(sr * 0.25));
+    const seg = { start: st / sr, end: end / sr - 0.005 };
+    if (p && p.ap < 0.3 && decay < 15 && seg.end - seg.start > 0.4) pitched.push({ ...seg, midi: p.midi });
+    else muted.push(seg);
+  });
+  return { pitched, muted: muted[0] || null };
+}
+
+const VELOCITY = { ppp: 0.35, pp: 0.45, p: 0.55, mp: 0.66, mf: 0.78, f: 0.9, ff: 1, fff: 1 };
+
+/*
+  Turns the prepared track into seconds:
+  - cols: every column (including rests), for the cursor and for click-to-play
+  - notes: every plucked note, with its end time (tied notes extend the note they continue),
+    strum offset (chords are spread in the direction of the pick stroke), loudness, slide target and vibrato.
+*/
+function buildTimeline(P) {
+  const tr = P.track, tuning = tr.tuning || [64, 59, 55, 50, 45, 40];
+  const mStart = [];
+  let acc = 0;
+  for (const M of P.measures) { mStart.push(acc); acc += M.len; }
+
+  const tempos = ((tr.automations && tr.automations.tempo) || [])
+    .filter(t => t.bpm > 0)
+    .map(t => ({ tick: (mStart[t.measure] || 0) + Math.round((t.position || 0) * ((P.measures[t.measure] || { len: 0 }).len)),
+                 spt: 60 / t.bpm * (t.type || 4) / UNIT }))           // seconds per tick
+    .sort((a, b) => a.tick - b.tick);
+  if (!tempos.length || tempos[0].tick > 0) tempos.unshift({ tick: 0, spt: (tempos[0] || { spt: 60 / 120 * 4 / UNIT }).spt });
+  tempos.forEach((t, i) => { t.sec = i ? tempos[i - 1].sec + (t.tick - tempos[i - 1].tick) * tempos[i - 1].spt : 0; });
+  const toSec = tick => { let i = tempos.length - 1; while (i > 0 && tempos[i].tick > tick) i--; return tempos[i].sec + (tick - tempos[i].tick) * tempos[i].spt; };
+
+  const cols = [], notes = [], evOf = new Map(), lastStruck = new Array(P.nStr).fill(null);
+  let vel = VELOCITY.mf;
+  P.measures.forEach((M, mi) => M.cols.forEach((c, ci) => {
+    const tick = mStart[mi] + c.t;
+    const t = c.grace ? toSec(tick) - 0.06 : toSec(tick);
+    const end = c.grace ? toSec(tick) : toSec(tick + c.ticks);
+    if (c.beat.velocity && VELOCITY[c.beat.velocity]) vel = VELOCITY[c.beat.velocity];
+    cols.push({ mi, ci, c, t, end });
+    if (c.rest) return;
+
+    for (const n of c.notes) if (n.tie && lastStruck[n.string]) lastStruck[n.string].end = end;   // held over, not re-plucked
+    const struck = c.notes.filter(n => !n.tie);
+    const up = c.beat.pickStroke === 'up';
+    struck.sort((a, b) => up ? a.string - b.string : b.string - a.string);  // down: low string first
+    const gap = struck.length >= 3 ? 0.009 : 0;
+    struck.forEach((n, k) => {
+      const prev = P.prev.get(n);
+      const legato = prev && (prev.hp || prev.slide === 'legato');
+      const ev = {
+        t: t + k * gap, end: Math.max(end, t + k * gap + 0.05), string: n.string,
+        midi: n.dead || n.fret == null ? null : tuning[n.string] + n.fret,
+        vel: vel * (legato ? 0.55 : 1) * (n.ghost ? 0.5 : 1),
+        vibrato: !!(n.leftHandVibrato || n.vibrato), slideTo: null, n,
+      };
+      evOf.set(n, ev);
+      const trem = c.beat.tremolo;
+      if (trem && trem[1] && !c.grace) {
+        // Tremolo picking: re-pick the note every 1/16 (or whatever the tremolo value is) until the beat ends.
+        const iv = toSec(tick + Math.round(UNIT * (trem[0] || 1) / trem[1])) - toSec(tick);
+        let k = 0, rep = ev;
+        while (ev.t + k * iv < end - iv * 0.5) {
+          rep = k === 0 ? ev : { ...ev, t: ev.t + k * iv, vel: ev.vel * (k % 2 ? 0.82 : 0.95) };  // up-picks a little softer
+          rep.end = rep.t + iv * 0.95;
+          notes.push(rep);
+          k++;
+        }
+        rep.final = true;
+        lastStruck[n.string] = rep;
+      } else {
+        ev.final = true;
+        notes.push(ev); lastStruck[n.string] = ev;
+      }
+    });
+  }));
+  for (const ev of notes) {
+    if (ev.final && ['shift', 'legato'].includes(ev.n.slide) && ev.midi != null) {
+      const nx = evOf.get(P.next.get(ev.n));
+      if (nx && nx.midi != null) ev.slideTo = nx.midi;
+    }
+  }
+  notes.sort((a, b) => a.t - b.t);
+  return { cols, notes, duration: toSec(acc) };
 }
 
 function trackSummary(t) {
@@ -558,6 +793,7 @@ if (typeof document !== 'undefined') {
       [sw(vibratoPath(2, 9, 20)), 'vibrato'],
       [sw(use('dead-x', 9, 4, 8, 8, 'dead')), 'muted note'],
       [sw(`<text class="fn tie" x="13" y="12" text-anchor="middle">(5)</text>`), 'tied (held) note'],
+      [sw(`<line class="stem" x1="13" y1="0" x2="13" y2="16"/><polygon class="beam" points="9,8.5 17,5.5 17,7.5 9,10.5"/>`), 'tremolo picking (each slash: twice as fast)'],
     ].map(([icon, label]) => `<span>${icon}${label}</span>`).join('') +
     '<span>Hover a note for its string, fret and pitch.</span>';
   }
@@ -566,18 +802,270 @@ if (typeof document !== 'undefined') {
     const has = state.tracks.length > 0;
     $('#empty').hidden = has; $('#legend').hidden = !has;
     $('#svgBtn').disabled = $('#printBtn').disabled = trackSel.disabled = !has;
-    if (!has) { out.innerHTML = info.innerHTML = ''; return; }
+    if (!has) { out.innerHTML = info.innerHTML = ''; player.refreshButtons(); return; }
 
     const T = state.tracks[state.cur];
     T.prepared = T.prepared || prepareTrack(T.data);
+    T.timeline = T.timeline || buildTimeline(T.prepared);
     const z = opts.zoom / 100;
-    state.systems = renderTrack(T.prepared, opts, out.clientWidth / z);
+    const r = renderTrack(T.prepared, opts, out.clientWidth / z);
+    state.systems = r.systems; state.colPos = r.colPos;
 
     const sum = trackSummary(T.data);
     info.innerHTML = `<h1>${esc(sum.title)}</h1><div class="meta">${esc(sum.meta)} · ${esc(T.name)}</div>`;
     out.innerHTML = state.systems.map(s =>
-      `<svg class="system" viewBox="0 0 ${s.W} ${s.H}" width="${Math.round(s.W * z)}" height="${Math.round(s.H * z)}">${s.inner}</svg>`).join('');
+      `<svg class="system" viewBox="0 0 ${s.W} ${s.H}" width="${Math.round(s.W * z)}" height="${Math.round(s.H * z)}">${s.inner}</svg>`).join('') +
+      '<div id="cursor"></div>';
+    state.svgs = [...out.querySelectorAll('svg.system')];
+    player.refreshButtons();
+    player.drawCursor(true);
   }
+
+  /* ======================= Player ======================= */
+
+  const player = (() => {
+    let ctx = null, master = null, buffer = null, samples = null, soundName = '';
+    let playing = false, songPos = 0, startSong = 0, startCtx = 0, speed = 1, nextNote = 0;
+    let timer = null, raf = null, voices = [], lastLine = -1;
+    const cursorEl = () => $('#cursor');
+    const tl = () => state.tracks.length ? state.tracks[state.cur].timeline : null;
+    const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+    function audio() {
+      if (!ctx) {
+        ctx = new AudioContext();
+        const comp = ctx.createDynamicsCompressor();       // keeps loud chords from clipping
+        comp.threshold.value = -14; comp.ratio.value = 4;
+        master = ctx.createGain();
+        master.gain.value = $('#volume').value / 100;
+        master.connect(comp).connect(ctx.destination);
+      }
+      return ctx;
+    }
+
+    function status(text, warn) { const el = $('#sndStatus'); el.textContent = text; el.classList.toggle('warn', !!warn); }
+
+    async function setSound(arrayBuffer, name, remember) {
+      try {
+        const copy = arrayBuffer.slice(0);                  // decodeAudioData consumes its input
+        buffer = await audio().decodeAudioData(arrayBuffer);
+        samples = sliceSamples(buffer);
+        if (!samples.pitched.length) throw new Error('no pitched notes found in it');
+        soundName = name;
+        const names = samples.pitched.map(s => { const m = Math.round(s.midi); return NOTE_NAMES[m % 12] + (Math.floor(m / 12) - 1); });
+        status(`Sound: ${name} · ${samples.pitched.length} notes (${names.join(' ')})${samples.muted ? ' + muted hit' : ''}`);
+        $('#soundBtn').textContent = 'Change sound…';
+        if (remember) idbSet('sound', { name, data: copy }).catch(() => {});
+      } catch (e) {
+        buffer = samples = null;
+        status(`Could not use ${name}: ${e.message}`, true);
+      }
+      refreshButtons();
+    }
+
+    // Remember the chosen sound file between visits (pages opened from disk cannot fetch files next to them).
+    function idb() {
+      return new Promise((res, rej) => {
+        const r = indexedDB.open('tab-viewer', 1);
+        r.onupgradeneeded = () => r.result.createObjectStore('kv');
+        r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+      });
+    }
+    async function idbGet(k) { const db = await idb(); return new Promise(res => { const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(null); }); }
+    async function idbSet(k, v) { const db = await idb(); return new Promise((res, rej) => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = res; t.onerror = () => rej(t.error); }); }
+
+    async function init() {
+      status('Loading sound…');
+      try {
+        const r = await fetch('gtr/gtr_clean.mp3');
+        if (r.ok) return setSound(await r.arrayBuffer(), 'gtr_clean.mp3', false);
+      } catch { /* opened from disk: the browser blocks this, fall through */ }
+      try {
+        const saved = await idbGet('sound');
+        if (saved && saved.data) return setSound(saved.data, saved.name, false);
+      } catch { /* storage unavailable */ }
+      status('To play, click "Load sound…" and pick gtr/gtr_clean.mp3 (only needed once).', true);
+    }
+
+    const nowSong = () => playing ? startSong + (ctx.currentTime - startCtx) * speed : songPos;
+    const toCtx = songT => startCtx + (songT - startSong) / speed;
+
+    function nearest(midi) {
+      let best = samples.pitched[0];
+      for (const s of samples.pitched) if (Math.abs(s.midi - midi) < Math.abs(best.midi - midi)) best = s;
+      return best;
+    }
+
+    function playNote(ev, tuning) {
+      const when = Math.max(ctx.currentTime + 0.005, toCtx(ev.t));
+      const dead = ev.midi == null;
+      let smp, rate;
+      if (dead) {
+        smp = samples.muted || nearest(tuning[ev.string] + 0);
+        rate = samples.muted ? 1 : 2 ** ((tuning[ev.string] - smp.midi) / 12);
+      } else {
+        smp = nearest(ev.midi);
+        rate = 2 ** ((ev.midi - smp.midi) / 12);           // also corrects the sample's own tuning error
+      }
+      const src = ctx.createBufferSource();
+      src.buffer = buffer;
+      src.playbackRate.value = rate;
+      const g = ctx.createGain();
+      let out = g;
+      if (dead && !samples.muted) {                         // no muted sample: a short, dull pluck instead
+        const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900;
+        g.connect(lp); out = lp;
+      }
+      src.connect(g); out.connect(master);
+
+      const peak = 0.42 * ev.vel * (dead ? 0.8 : 1);
+      const release = 0.06;
+      const noteEnd = dead ? when + 0.09 : Math.max(when + 0.05, toCtx(ev.end));
+      g.gain.setValueAtTime(0, when);
+      g.gain.linearRampToValueAtTime(peak, when + 0.004);
+      g.gain.setValueAtTime(peak, noteEnd);
+      g.gain.linearRampToValueAtTime(0, noteEnd + release);
+
+      let maxRate = rate;
+      if (ev.slideTo != null) {                             // glide toward the next note over the second half
+        const rate2 = 2 ** ((ev.slideTo - smp.midi) / 12);
+        src.playbackRate.setValueAtTime(rate, when + (noteEnd - when) * 0.45);
+        src.playbackRate.exponentialRampToValueAtTime(rate2, noteEnd);
+        maxRate = Math.max(rate, rate2);
+      }
+      if (ev.vibrato) {
+        const lfo = ctx.createOscillator(), depth = ctx.createGain();
+        lfo.frequency.value = 5.5; depth.gain.value = 28;   // ±28 cents
+        lfo.connect(depth).connect(src.detune);
+        lfo.start(when + 0.08); lfo.stop(noteEnd + release);
+      }
+      // Stop before the slice runs into the next recorded note.
+      const sliceLeft = (smp.end - smp.start) / maxRate;
+      const stopAt = Math.min(noteEnd + release + 0.01, when + sliceLeft);
+      src.start(when, smp.start);
+      src.stop(stopAt);
+      voices.push({ src, g, stopAt });
+    }
+
+    function schedule() {
+      const T = tl(); if (!T || !playing) return;
+      const tuning = state.tracks[state.cur].data.tuning || [64, 59, 55, 50, 45, 40];
+      const limit = startSong + (ctx.currentTime + 0.25 - startCtx) * speed;
+      while (nextNote < T.notes.length && T.notes[nextNote].t < limit) playNote(T.notes[nextNote++], tuning);
+      const now = ctx.currentTime;
+      voices = voices.filter(v => v.stopAt > now);
+      if (nowSong() > T.duration + 0.3) stop();
+    }
+
+    function play() {
+      if (!buffer || !tl()) return;
+      audio().resume();
+      const T = tl();
+      if (songPos >= T.duration) songPos = 0;
+      startSong = songPos; startCtx = ctx.currentTime + 0.08;
+      nextNote = 0;
+      while (nextNote < T.notes.length && T.notes[nextNote].t < startSong - 0.001) nextNote++;
+      playing = true;
+      schedule();
+      timer = setInterval(schedule, 25);
+      lastLine = -1;
+      raf = requestAnimationFrame(frame);
+      refreshButtons();
+    }
+
+    function silence() {
+      const now = ctx ? ctx.currentTime : 0;
+      for (const v of voices) {
+        try { v.g.gain.cancelScheduledValues(now); v.g.gain.setTargetAtTime(0, now, 0.012); v.src.stop(now + 0.06); } catch { /* already stopped */ }
+      }
+      voices = [];
+    }
+
+    function pause() {
+      if (!playing) return;
+      songPos = nowSong();
+      playing = false;
+      clearInterval(timer); cancelAnimationFrame(raf);
+      silence();
+      refreshButtons(); drawCursor();
+    }
+
+    function stop() {
+      pause();
+      songPos = 0;
+      refreshButtons(); drawCursor(true);
+    }
+
+    function seek(songT) {
+      const was = playing;
+      pause();
+      songPos = Math.max(0, songT);
+      drawCursor(true);
+      if (was) play();
+    }
+
+    function setSpeed(v) { const was = playing; pause(); speed = v; if (was) play(); }
+
+    function frame() {
+      if (!playing) return;
+      drawCursor();
+      raf = requestAnimationFrame(frame);
+    }
+
+    // Place the cursor between the current column and the next one, in proportion to elapsed time.
+    function drawCursor(forceScroll) {
+      const el = cursorEl(), T = tl();
+      if (!el || !T || !T.cols.length || !state.colPos) { if (el) el.style.display = 'none'; return; }
+      const t = nowSong();
+      $('#time').textContent = `${fmt(Math.min(t, T.duration))} / ${fmt(T.duration)}`;
+      const cols = T.cols;
+      let lo = 0, hi = cols.length - 1;
+      while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (cols[mid].t <= t) lo = mid; else hi = mid - 1; }
+      const a = cols[lo], pa = state.colPos.get(a.c);
+      if (!pa) { el.style.display = 'none'; return; }
+      let x = pa.x;
+      const b = cols[lo + 1];
+      if (t > a.t) {
+        const pb = b && state.colPos.get(b.c);
+        const target = pb && pb.li === pa.li ? pb.x : pa.endX;
+        const span = (b ? b.t : a.end) - a.t;
+        x = pa.x + (target - pa.x) * Math.min(1, Math.max(0, span > 0 ? (t - a.t) / span : 0));
+      }
+      const svg = state.svgs[pa.li], sys = state.systems[pa.li], z = opts.zoom / 100;
+      // SVG elements have no offsetLeft/offsetTop, so measure the line relative to its container.
+      const sr = svg.getBoundingClientRect(), or = out.getBoundingClientRect();
+      el.style.display = 'block';
+      el.style.height = `${(sys.cBot - sys.cTop) * z}px`;
+      el.style.transform = `translate(${sr.left - or.left + x * z - 1}px, ${sr.top - or.top + sys.cTop * z}px)`;
+
+      if ($('#follow').checked && (pa.li !== lastLine || forceScroll) && (playing || forceScroll === 'seek')) {
+        lastLine = pa.li;
+        const r = svg.getBoundingClientRect(), headH = document.querySelector('header').offsetHeight;
+        if (r.top < headH + 8 || r.bottom > innerHeight - 8) {
+          window.scrollTo({ top: scrollY + r.top - headH - 24, behavior: playing ? 'smooth' : 'auto' });
+        }
+      }
+    }
+
+    function refreshButtons() {
+      const ready = !!buffer && state.tracks.length > 0;
+      $('#playBtn').disabled = !ready;
+      $('#stopBtn').disabled = !ready;
+      $('#playBtn').textContent = playing ? '❚❚ Pause' : '▶ Play';
+      $('#playBtn').classList.toggle('on', playing);
+    }
+
+    return {
+      init, setSound, play, pause, stop, seek, setSpeed, drawCursor, refreshButtons,
+      toggle: () => (playing ? pause() : play()),
+      setVolume: v => { if (master) master.gain.value = v; },
+      seekToColumn(mi, ci) {
+        const T = tl(); if (!T) return;
+        const col = T.cols.find(c => c.mi === mi && c.ci === ci);
+        if (col) seek(col.t);
+      },
+    };
+  })();
 
   function exportSvg() {
     const T = state.tracks[state.cur], sum = trackSummary(T.data);
@@ -616,7 +1104,7 @@ if (typeof document !== 'undefined') {
       } catch (e) { errs.push(`${f.name}: ${e.message}`); }
     }
     state.tracks.sort((a, b) => (a.data.partId ?? 1e9) - (b.data.partId ?? 1e9) || a.name.localeCompare(b.name));
-    if (firstNew) state.cur = state.tracks.indexOf(firstNew);
+    if (firstNew) { player.stop(); state.cur = state.tracks.indexOf(firstNew); }
     errors.textContent = errs.join('\n');
     fillTrackMenu();
     render();
@@ -624,9 +1112,29 @@ if (typeof document !== 'undefined') {
 
   $('#openBtn').onclick = () => $('#fileInput').click();
   $('#fileInput').onchange = e => { loadFiles([...e.target.files]); e.target.value = ''; };
-  trackSel.onchange = () => { state.cur = +trackSel.value; render(); window.scrollTo(0, 0); };
+  trackSel.onchange = () => { player.stop(); state.cur = +trackSel.value; render(); window.scrollTo(0, 0); };
   $('#printBtn').onclick = () => window.print();
   $('#svgBtn').onclick = exportSvg;
+
+  $('#playBtn').onclick = () => player.toggle();
+  $('#stopBtn').onclick = () => { player.stop(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  $('#speedSel').onchange = e => player.setSpeed(+e.target.value);
+  $('#volume').oninput = e => player.setVolume(e.target.value / 100);
+  $('#soundBtn').onclick = () => $('#soundInput').click();
+  $('#soundInput').onchange = async e => {
+    const f = e.target.files[0]; e.target.value = '';
+    if (f) { player.stop(); await player.setSound(await f.arrayBuffer(), f.name, true); }
+  };
+  // Click any beat to move the cursor there (and keep playing from there if playing).
+  out.addEventListener('click', e => {
+    const hit = e.target.closest('[data-m]');
+    if (hit) player.seekToColumn(+hit.dataset.m, +hit.dataset.c);
+  });
+  addEventListener('keydown', e => {
+    if (e.code !== 'Space' || e.target.closest('input, select, button, textarea')) return;
+    e.preventDefault();
+    player.toggle();
+  });
 
   document.querySelectorAll('[data-opt]').forEach(el => {
     el.addEventListener('input', () => {
@@ -642,7 +1150,10 @@ if (typeof document !== 'undefined') {
   addEventListener('dragover', e => e.preventDefault());
   addEventListener('drop', e => {
     e.preventDefault(); dragDepth = 0; document.body.classList.remove('dragging');
-    const files = [...e.dataTransfer.files].filter(f => /\.json$/i.test(f.name) || f.type === 'application/json');
+    const all = [...e.dataTransfer.files];
+    const files = all.filter(f => /\.json$/i.test(f.name) || f.type === 'application/json');
+    const sound = all.find(f => f.type.startsWith('audio/') || /\.(mp3|wav|ogg|m4a)$/i.test(f.name));
+    if (sound) { player.stop(); sound.arrayBuffer().then(b => player.setSound(b, sound.name, true)); }
     if (files.length) loadFiles(files);
   });
 
@@ -652,7 +1163,7 @@ if (typeof document !== 'undefined') {
     resizeTimer = setTimeout(() => { if (out.clientWidth !== lastWidth) { lastWidth = out.clientWidth; render(); } }, 150);
   });
 
-  // When served over http(s), ?src=tabs/4.json&src=tabs/1.json loads files directly.
+  // When served over http(s), ?src=tabs/4.json&src=tabs/AmericanIdiotGreenDay.json loads files directly.
   const srcs = new URLSearchParams(location.search).getAll('src');
   if (srcs.length && location.protocol.startsWith('http')) {
     Promise.all(srcs.map(async s => {
@@ -664,9 +1175,10 @@ if (typeof document !== 'undefined') {
 
   legend();
   render();
+  player.init();
 }
 
-if (typeof module !== 'undefined') module.exports = { prepareTrack, layoutTrack, renderTrack };
+if (typeof module !== 'undefined') module.exports = { prepareTrack, layoutTrack, renderTrack, buildTimeline, sliceSamples };
 </script>
 </body>
 </html>
