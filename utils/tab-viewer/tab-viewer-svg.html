@@ -30,6 +30,7 @@
   header button { cursor: pointer; }
   header button:hover:not(:disabled) { border-color: var(--muted); }
   #trackSel { max-width: 380px; }
+  #tabSel { max-width: 260px; }
   .grow { flex: 1; }
 
   main { padding: 18px 20px 60px; }
@@ -150,6 +151,7 @@
 <header>
   <button id="openBtn" type="button">Open JSON…</button>
   <input id="fileInput" type="file" accept=".json,application/json" multiple hidden>
+  <label id="tabPick" hidden>Tab <select id="tabSel" title="Tab files in the tabs folder next to this page"></select></label>
   <label>Track <select id="trackSel" disabled></select></label>
   <label>Spacing
     <select data-opt="spacing">
@@ -200,7 +202,9 @@
   <div id="errors"></div>
   <div id="empty">
     <p><strong>Open or drop one or more guitar track JSON files</strong> (for example <code>tabs/4.json</code>).</p>
-    <p>Each file is one track. When you load several, the track menu switches between them.</p>
+    <p>Each file is one track. When you load several, the track menu switches between them.
+      When this page is served by a local web server, the <strong>Tab</strong> menu lists the files in the <code>tabs</code> folder next to it;
+      a subfolder there counts as one song whose files are its tracks.</p>
     <p class="sounds">To play a track, click <strong>Load sound…</strong> and pick one or more sound files (or drop them here).
       Each file can be a recording of single guitar notes with a gap between them (such as <code>gtr_clean.mp3</code>),
       or a MIDI.js soundfont file, which holds every note already labelled:
@@ -211,7 +215,9 @@
       <a href="https://gleitz.github.io/midi-js-soundfonts/FatBoy/electric_guitar_jazz-mp3.js">jazz</a> ·
       <a href="https://gleitz.github.io/midi-js-soundfonts/FatBoy/acoustic_guitar_steel-mp3.js">acoustic steel</a> ·
       <a href="https://gleitz.github.io/midi-js-soundfonts/FluidR3_GM/acoustic_guitar_nylon-mp3.js">acoustic nylon</a>
-      (save each link, then load the saved files). With the sound menu on <em>Auto</em>, each track plays with the sound that matches its instrument.</p>
+      (save each link, then load the saved files). When this page is served by a local web server (for example
+      <code>python3 -m http.server</code>), it also lists every sound file in the <code>sounds</code> folder next to it, and in that folder's subfolders.
+      With the sound menu on <em>Auto</em>, each track plays with the sound that matches its instrument.</p>
   </div>
   <div id="info"></div>
   <div id="out"></div>
@@ -731,15 +737,17 @@ function parseSoundfont(text, lo = 0, hi = 127) {
 */
 const SOUND_KINDS = {
   clean: 'Clean', jazz: 'Jazz', overdrive: 'Overdrive', distortion: 'Distortion',
-  muted: 'Muted', steel: 'Acoustic steel', nylon: 'Acoustic nylon',
+  muted: 'Muted', steel: 'Acoustic steel', nylon: 'Acoustic nylon', harmonics: 'Harmonics',
 };
 const GM_GUITARS = { 24: 'nylon', 25: 'steel', 26: 'jazz', 27: 'clean', 28: 'muted', 29: 'overdrive', 30: 'distortion' };
 const KIND_FALLBACK = {
   clean: ['jazz', 'overdrive', 'steel'], jazz: ['clean', 'steel'], overdrive: ['distortion', 'clean'],
   distortion: ['overdrive', 'clean'], muted: ['clean', 'jazz'], steel: ['nylon', 'clean'], nylon: ['steel', 'clean'],
 };
+// Harmonics soundfonts sound two octaves above their note names, so they are only used when picked by hand.
 function guitarKind(text) {
   const s = String(text || '').toLowerCase();
+  if (/harmonic/.test(s)) return 'harmonics';
   if (/nylon|classical/.test(s)) return 'nylon';
   if (/distort|hi-?gain/.test(s)) return 'distortion';
   if (/overdriv|drive|crunch|(^|[^a-z])od([^a-z]|$)/.test(s)) return 'overdrive';
@@ -750,7 +758,8 @@ function guitarKind(text) {
   return null;
 }
 function trackKind(track) {
-  return GM_GUITARS[track.instrumentId] || guitarKind(track.instrument) || 'clean';
+  const k = GM_GUITARS[track.instrumentId] || guitarKind(track.instrument);
+  return k && k !== 'harmonics' ? k : 'clean';
 }
 
 const VELOCITY = { ppp: 0.35, pp: 0.45, p: 0.55, mp: 0.66, mf: 0.78, f: 0.9, ff: 1, fff: 1 };
@@ -885,6 +894,28 @@ if (typeof document !== 'undefined') {
     player.drawCursor(true);
   }
 
+  /*
+    Folders next to this page (sounds/, tabs/). A simple local server (python3 -m http.server) answers a
+    folder URL with a page listing its files; this reads that page. Returns { files, dirs } as URLs, or
+    null when the folder cannot be listed (no such folder, a server without listings, or a page opened from disk).
+  */
+  async function listFolder(dir, fileRe) {
+    try {
+      const r = await fetch(dir);
+      if (!r.ok || !/html/.test(r.headers.get('content-type') || '')) return null;
+      const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
+      const files = [], dirs = [];
+      for (const a of doc.querySelectorAll('a[href]')) {
+        const href = a.getAttribute('href');
+        if (/^([a-z][a-z0-9+.-]*:|\/|\.|\?|#)/i.test(href)) continue;       // keep only entries inside this folder
+        if (href.endsWith('/')) dirs.push(dir + href);
+        else if (fileRe.test(decodeURIComponent(href))) files.push(dir + href);
+      }
+      return { files, dirs };
+    } catch { return null; }
+  }
+  const lastPart = url => decodeURIComponent(url).replace(/\/$/, '').split('/').pop();
+
   /* ======================= Player ======================= */
 
   const player = (() => {
@@ -966,25 +997,46 @@ if (typeof document !== 'undefined') {
       return { pitched, muted: sl.muted && { ...sl.muted, buffer: buf, gain: 1 } };
     }
 
-    // Decoding waits until a sound is first needed: a decoded soundfont takes about 40 MB.
+    // A soundfont names its instrument inside the file ("MIDI.Soundfont.distortion_guitar"); otherwise the file name has to do.
+    function kindOf(data, name) {
+      const inner = data && isSoundfont(data, name)
+        ? guitarKind((new TextDecoder().decode(new Uint8Array(data, 0, Math.min(600, data.byteLength))).match(/MIDI\.Soundfont\.(\w+)/) || [])[1])
+        : null;
+      return inner || guitarKind(name) || 'clean';
+    }
+
+    // Files from the sounds folder are downloaded, and every sound is decoded, only when first needed:
+    // a soundfont file is about 3 MB and takes about 40 MB once decoded.
     function prepare(S) {
-      S.ready = S.ready || decodeSound(S.data, S.name).then(r => Object.assign(S, r), e => { S.ready = null; throw e; });
+      S.ready = S.ready || (async () => {
+        if (!S.data) {
+          const r = await fetch(S.url);
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          S.data = await r.arrayBuffer();
+          S.kind = kindOf(S.data, S.name);
+        }
+        Object.assign(S, await decodeSound(S.data, S.name));
+      })().catch(e => { S.ready = null; throw e; });
       return S.ready;
     }
 
-    function register(data, name) {
-      let kind = null;
-      if (isSoundfont(data, name)) kind = guitarKind((new TextDecoder().decode(new Uint8Array(data, 0, Math.min(600, data.byteLength))).match(/MIDI\.Soundfont\.(\w+)/) || [])[1]);
-      const S = { name, kind: kind || guitarKind(name) || 'clean', data };
-      sounds.delete(name);                                 // re-adding a file moves it to the end (newest)
-      sounds.set(name, S);
+    /*
+      A sound: { id, name, kind, group, rank, data or url }. id is the menu value: the file name for a file
+      the person loaded, the path for one found in the sounds folder. On Auto, a higher rank wins:
+      2 = loaded by hand, 1 = top of the sounds folder, 0 = a subfolder (for example sets kept for comparison).
+    */
+    function register(data, name, from = {}) {
+      const S = { id: from.id || name, name, kind: kindOf(data, name), group: from.group || 'Loaded files',
+                  rank: from.rank != null ? from.rank : 2, data: data || null, url: from.url || null };
+      sounds.delete(S.id);                                 // re-adding a file moves it to the end (newest)
+      sounds.set(S.id, S);
       return S;
     }
 
     // Loads a file the person picked; returns an error message, or null when it worked.
     async function addSound(data, name) {
       const S = register(data, name);
-      try { await prepare(S); } catch (e) { sounds.delete(name); fillMenu(); return `Could not use ${name}: ${e.message}`; }
+      try { await prepare(S); } catch (e) { sounds.delete(S.id); fillMenu(); return `Could not use ${name}: ${e.message}`; }
       idbSet('sound:' + name, { name, data, added: Date.now() }).catch(() => {});
       fillMenu();
       refreshButtons();
@@ -997,28 +1049,32 @@ if (typeof document !== 'undefined') {
       for (const S of sounds.values()) if (S !== keep && !(playing && S === active) && S.pitched) { S.pitched = S.muted = S.ready = null; }
     }
 
-    function removeSound(name) {
+    // Only files loaded by hand can be removed here; files in the sounds folder come back on the next visit.
+    function removeSound(id) {
+      const S = sounds.get(id);
+      if (!S || S.url) return;
       pause();
-      sounds.delete(name);
-      idbDel('sound:' + name).catch(() => {});
-      if (choice === name) setChoice('auto');
+      sounds.delete(id);
+      idbDel('sound:' + S.name).catch(() => {});
+      if (choice === id) setChoice('auto');
       fillMenu(); refreshButtons();
     }
 
-    // The sound to play the current track with: the one picked in the menu, or on Auto the newest sound
-    // of the track's kind (or the nearest kind loaded).
+    // The sound to play the current track with: the one picked in the menu, or on Auto the sound of the
+    // track's kind (or the nearest kind available) with the highest rank, the newest among equals.
     function pick() {
       if (choice !== 'auto' && sounds.has(choice)) return sounds.get(choice);
       const T = state.tracks[state.cur], want = T ? trackKind(T.data) : 'clean';
-      const newest = [...sounds.values()].reverse();
-      for (const k of [want, ...KIND_FALLBACK[want]]) { const s = newest.find(s => s.kind === k); if (s) return s; }
-      return newest[0] || null;
+      const best = list => list.reduce((b, s) => (!b || s.rank >= b.rank ? s : b), null);
+      const all = [...sounds.values()];
+      for (const k of [want, ...KIND_FALLBACK[want]]) { const s = best(all.filter(s => s.kind === k)); if (s) return s; }
+      return best(all.filter(s => s.kind !== 'harmonics')) || best(all);
     }
 
     function describe() {
       freeUnused();
       const S = pick();
-      if (!S) return status('No sound loaded: click "Load sound…" to add one.', true);
+      if (!S) return status('No sound loaded: click "Load sound…" to add one, or put sound files in the sounds folder next to this page.', true);
       const auto = !(choice !== 'auto' && sounds.has(choice));
       const range = S.pitched ? ` · ${S.pitched.length} notes, ${noteName(Math.round(S.pitched[0].midi))}–${noteName(Math.round(S.pitched[S.pitched.length - 1].midi))}` : '';
       status(`${auto ? 'Auto: ' : ''}${SOUND_KINDS[S.kind]} (${S.name})${range}`);
@@ -1026,10 +1082,14 @@ if (typeof document !== 'undefined') {
 
     function fillMenu() {
       const sel = $('#soundSel');
-      sel.innerHTML = `<option value="auto">Auto (match the track)</option>` +
-        [...sounds.values()].map(s => `<option value="${esc(s.name)}">${esc(SOUND_KINDS[s.kind])} · ${esc(s.name)}</option>`).join('');
+      const groups = new Map();
+      for (const S of sounds.values()) { if (!groups.has(S.group)) groups.set(S.group, []); groups.get(S.group).push(S); }
+      sel.innerHTML = `<option value="auto">Auto (match the track)</option>` + [...groups].map(([g, list]) =>
+        `<optgroup label="${esc(g)}">` +
+        list.map(S => `<option value="${esc(S.id)}">${esc(SOUND_KINDS[S.kind])} · ${esc(S.name)}</option>`).join('') + '</optgroup>').join('');
       sel.value = sounds.has(choice) ? choice : 'auto';
-      $('#soundDel').hidden = sel.value === 'auto';
+      const S = sounds.get(sel.value);
+      $('#soundDel').hidden = !S || !!S.url;
       describe();
     }
 
@@ -1061,23 +1121,42 @@ if (typeof document !== 'undefined') {
       });
     }
 
-    // Sound files the page looks for next to itself (in gtr/) when it is served over http(s).
-    const SERVED = ['gtr_clean.mp3', ...['electric_guitar_clean', 'overdriven_guitar', 'distortion_guitar', 'electric_guitar_muted',
+    // The sounds folder next to this page, one level of subfolders included. A server that gives no
+    // folder listing is asked for the usual file names instead.
+    const SOUNDS_DIR = 'sounds/';
+    const SOUND_FILE = /\.(mp3|wav|ogg|m4a|flac|js)$/i;
+    const KNOWN = ['gtr_clean.mp3', ...['electric_guitar_clean', 'overdriven_guitar', 'distortion_guitar', 'electric_guitar_muted',
       'electric_guitar_jazz', 'acoustic_guitar_steel', 'acoustic_guitar_nylon'].map(n => `${n}-mp3.js`)];
+
+    async function findFolderSounds() {
+      const add = (url, rank) => {
+        const parts = decodeURIComponent(url).split('/'), name = parts.pop();
+        register(null, name, { id: url, url, rank, group: parts.join('/') + '/' });
+      };
+      const top = await listFolder(SOUNDS_DIR, SOUND_FILE);
+      if (!top) {
+        const found = await Promise.all(KNOWN.map(async n => {
+          try { return (await fetch(SOUNDS_DIR + n, { method: 'HEAD' })).ok ? n : null; } catch { return null; }
+        }));
+        found.filter(Boolean).forEach(n => add(SOUNDS_DIR + n, 1));
+        return;
+      }
+      top.files.forEach(u => add(u, 1));
+      const subs = await Promise.all(top.dirs.map(d => listFolder(d, SOUND_FILE)));
+      subs.forEach(sub => sub && sub.files.forEach(u => add(u, 0)));
+    }
 
     async function init() {
       status('Loading sounds…');
-      if (location.protocol.startsWith('http')) {
-        const found = await Promise.all(SERVED.map(async n => {
-          try { const r = await fetch('gtr/' + n); return r.ok ? [n, await r.arrayBuffer()] : null; } catch { return null; }
-        }));
-        for (const f of found) if (f) register(f[1], f[0]);
-      }
+      if (location.protocol.startsWith('http')) await findFolderSounds();
+      // A saved file that is also in the sounds folder is shown once, as the folder's copy.
+      const inFolder = new Map([...sounds.values()].map(S => [S.name, S.id]));
       try {
         // Oldest first, so that on Auto the newest sound of a kind still wins after a reload.
         const saved = (await idbAll()).sort((a, b) => ((a[1] && a[1].added) || 0) - ((b[1] && b[1].added) || 0));
         for (const [key, v] of saved) {
           if (!v || !v.data || !(key === 'sound' || String(key).startsWith('sound:')) || sounds.has(v.name)) continue;
+          if (inFolder.has(v.name)) { if (choice === v.name) choice = inFolder.get(v.name); continue; }
           register(v.data, v.name);
           if (key === 'sound') {                           // saved by an older version of this page, which kept one sound
             idbSet('sound:' + v.name, v).then(() => idbDel('sound')).catch(() => {});
@@ -1325,7 +1404,7 @@ if (typeof document !== 'undefined') {
       } catch (e) { errs.push(`${f.name}: ${e.message}`); }
     }
     state.tracks.sort((a, b) => (a.data.partId ?? 1e9) - (b.data.partId ?? 1e9) || a.name.localeCompare(b.name));
-    if (firstNew) { player.stop(); state.cur = state.tracks.indexOf(firstNew); }
+    if (firstNew) { state.cur = state.tracks.indexOf(firstNew); player.stop(); }   // set the track first: stop() redraws the cursor for it
     errors.textContent = errs.join('\n');
     fillTrackMenu();
     render();
@@ -1333,7 +1412,11 @@ if (typeof document !== 'undefined') {
   }
 
   $('#openBtn').onclick = () => $('#fileInput').click();
-  $('#fileInput').onchange = e => { loadFiles([...e.target.files]); e.target.value = ''; };
+  function forgetTab() {                     // files opened by hand: the Tab menu and the address no longer name the song shown
+    $('#tabSel').value = '';
+    if (location.search) history.replaceState(null, '', location.pathname);
+  }
+  $('#fileInput').onchange = e => { forgetTab(); loadFiles([...e.target.files]); e.target.value = ''; };
   trackSel.onchange = () => { player.stop(); state.cur = +trackSel.value; render(); player.describe(); window.scrollTo(0, 0); };
   $('#printBtn').onclick = () => window.print();
   $('#svgBtn').onclick = exportSvg;
@@ -1385,7 +1468,7 @@ if (typeof document !== 'undefined') {
     const all = [...e.dataTransfer.files];
     const files = all.filter(f => /\.json$/i.test(f.name) || f.type === 'application/json');
     loadSounds(all.filter(isSoundFile));
-    if (files.length) loadFiles(files);
+    if (files.length) { forgetTab(); loadFiles(files); }
   });
 
   let resizeTimer, lastWidth = out.clientWidth;
@@ -1394,19 +1477,79 @@ if (typeof document !== 'undefined') {
     resizeTimer = setTimeout(() => { if (out.clientWidth !== lastWidth) { lastWidth = out.clientWidth; render(); } }, 150);
   });
 
-  // When served over http(s), ?src=tabs/4.json&src=tabs/AmericanIdiotGreenDay.json loads files directly.
-  const srcs = new URLSearchParams(location.search).getAll('src');
-  if (srcs.length && location.protocol.startsWith('http')) {
-    Promise.all(srcs.map(async s => {
-      const r = await fetch(s);
-      if (!r.ok) throw new Error(`${s}: HTTP ${r.status}`);
-      return new File([await r.text()], s.split('/').pop(), { type: 'application/json' });
-    })).then(loadFiles).catch(e => { errors.textContent = e.message; });
+  /* ---- The tabs folder ---- */
+
+  const TABS_DIR = 'tabs/';
+  let tabEntries = [];                     // { id, label, files: [url] }: one per song
+  // "AmericanIdiotGreenDay.json" → "American Idiot Green Day"
+  const prettyName = s => s.replace(/\.json$/i, '').replace(/[_-]+/g, ' ').replace(/([a-z])([A-Z0-9])/g, '$1 $2').trim();
+
+  async function fetchTrack(url) {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(`${lastPart(url)}: HTTP ${r.status}`);
+    return new File([await r.text()], lastPart(url), { type: 'application/json' });
+  }
+
+  // Each JSON file at the top of tabs/ is a song with one track; each subfolder is a song whose JSON files are its tracks.
+  async function findTabs() {
+    const top = await listFolder(TABS_DIR, /\.json$/i);
+    if (!top) return [];
+    const entries = top.files.map(u => ({ id: u, label: prettyName(lastPart(u)), files: [u] }));
+    const subs = await Promise.all(top.dirs.map(d => listFolder(d, /\.json$/i)));
+    top.dirs.forEach((d, i) => {
+      const n = subs[i] ? subs[i].files.length : 0;
+      if (n) entries.push({ id: d, label: `${prettyName(lastPart(d))} (${n} tracks)`, files: subs[i].files });
+    });
+    return entries.sort((a, b) => a.label.localeCompare(b.label));
+  }
+
+  // A song opens at its first track in the track menu, not at the first file listed.
+  function showFirstTrack() {
+    if (state.cur === 0 || !state.tracks.length) return;
+    state.cur = 0; trackSel.value = 0; render(); player.describe();
+  }
+
+  // Replaces the open tracks with the chosen song's, and puts it in the address (?src=…) so a reload or bookmark reopens it.
+  async function openTab(id) {
+    const e = tabEntries.find(x => x.id === id);
+    if (!e) return;
+    $('#tabSel').value = id;
+    try {
+      const files = await Promise.all(e.files.map(fetchTrack));
+      player.stop();
+      state.tracks = []; state.cur = 0;
+      await loadFiles(files);
+      showFirstTrack();
+      try { localStorage.setItem('tab-viewer-tab', id); } catch { /* storage unavailable */ }
+      history.replaceState(null, '', '?' + e.files.map(f => 'src=' + f).join('&'));   // listing URLs are already %-encoded
+      window.scrollTo(0, 0);
+    } catch (err) { errors.textContent = err.message; }
+  }
+  $('#tabSel').onchange = e => { if (e.target.value) openTab(e.target.value); };
+
+  async function start() {
+    if (!location.protocol.startsWith('http')) return;
+    const srcs = new URLSearchParams(location.search).getAll('src');
+    tabEntries = await findTabs();
+    $('#tabPick').hidden = !tabEntries.length;
+    $('#tabSel').innerHTML = '<option value="">Choose a tab…</option>' +
+      tabEntries.map(e => `<option value="${esc(e.id)}">${esc(e.label)}</option>`).join('');
+    // ?src=tabs/4.json&src=tabs/AmericanIdiotGreenDay.json opens those files; otherwise reopen the last tab picked.
+    if (srcs.length) {
+      const same = tabEntries.find(e => e.files.length === srcs.length && e.files.every((f, i) => decodeURIComponent(f) === srcs[i]));
+      $('#tabSel').value = same ? same.id : '';
+      try { await loadFiles(await Promise.all(srcs.map(fetchTrack))); showFirstTrack(); } catch (e) { errors.textContent = e.message; }
+    } else {
+      let last = null;
+      try { last = localStorage.getItem('tab-viewer-tab'); } catch { /* storage unavailable */ }
+      if (last && tabEntries.some(e => e.id === last)) openTab(last);
+    }
   }
 
   legend();
   render();
   player.init();
+  start();
 }
 
 if (typeof module !== 'undefined') module.exports = { prepareTrack, layoutTrack, renderTrack, buildTimeline, sliceSamples, parseSoundfont, guitarKind, trackKind };
