@@ -4,7 +4,9 @@ icon: shield
 
 # How Insurance Works in India
 
-> **Context:** This note explains what insurance is, why it is priced the way it is, and how the common types work in India. Term life and health insurance get the most detail because they protect against the largest financial risks most households face. Figures and rules are as of late 2026; check the current IRDAI rules and tax law before acting on any number here.
+<callout type="info" title="Context">
+This note explains what insurance is, why it is priced the way it is, and how the common types work in India. Term life and health insurance get the most detail because they protect against the largest financial risks most households face. Figures and rules are as of late 2026; check the current IRDAI rules and tax law before acting on any number here.
+</callout>
 
 ## What insurance is
 

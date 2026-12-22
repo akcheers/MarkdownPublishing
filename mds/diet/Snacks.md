@@ -4,7 +4,9 @@ icon: apple
 
 # Healthy Snacks
 
-> **Context:** Snacks between meals made from whole foods. Calories are fine; the aim is to avoid trans fat, ultra-processed food and high sodium. No fish. Equipment: pan, pressure cooker, air fryer. All ingredients are on Bigbasket, Zepto and Blinkit.
+<callout type="info" title="Context">
+Snacks between meals made from whole foods. Calories are fine; the aim is to avoid trans fat, ultra-processed food and high sodium. No fish. Equipment: pan, pressure cooker, air fryer. All ingredients are on Bigbasket, Zepto and Blinkit.
+</callout>
 
 Calories are approximate, for the portion given.
 

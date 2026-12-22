@@ -4,7 +4,9 @@ icon: soup
 
 # Quick Bowl Recipes
 
-> **Context:** Quick meal-prep recipes built from precut veggies stored in fridge containers, combined with protein (chicken, eggs, fish, etc.) and spices from [Meal Prep Ingredients](QuickBowlIngredients.md). Hands-on time is kept under 10 minutes; cook time can be longer. Equipment: stove with tawa and pans, plus an air fryer (no oven). Palate: Western, with some oriental and Indian-style options.
+<callout type="info" title="Context">
+Quick meal-prep recipes built from precut veggies stored in fridge containers, combined with protein (chicken, eggs, fish, etc.) and spices from [Meal Prep Ingredients](QuickBowlIngredients.md). Hands-on time is kept under 10 minutes; cook time can be longer. Equipment: stove with tawa and pans, plus an air fryer (no oven). Palate: Western, with some oriental and Indian-style options.
+</callout>
 
 **Tags:** <pill orange>Air fryer</pill> air fryer, <pill blue>Pan</pill> pan or skillet, <pill purple>Tawa</pill> tawa, <pill green>No cook</pill> no cooking required.
 

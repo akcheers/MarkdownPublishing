@@ -53,23 +53,29 @@ start -> mirror : flaky
 
 ## Topics
 
-<cards columns="2">
-<card title="Cooking">
+<features columns="2">
+<feature icon="chef-hat" title="Cooking">
 A [progression of dishes](../cooking/CookingProgression.md) from scrambled eggs to Beef Wellington, and recipes that explain why each step is there.
-</card>
-<card title="Diet">
+</feature>
+<feature icon="salad" title="Diet">
 [Bowls](../diet/QuickBowl.md), [pulses](../diet/PulseBowls.md) and [snacks](../diet/Snacks.md), most of them on good terms with an air fryer.
-</card>
-<card title="Guitar">
+</feature>
+<feature icon="guitar" title="Guitar">
 [Tablature](../guitar/init.md), [chord shapes](../guitar/chords.md) and what every [knob](../guitar/GearControls.md) does.
-</card>
-<card title="Money">
+</feature>
+<feature icon="dumbbell" title="Fitness">
+The [eleven muscle groups and two kinds of cardio](../fitness/MuscleGroups.md) a complete regimen has to cover.
+</feature>
+<feature icon="wallet" title="Money">
 [Payslips](../personal-finance/PayslipComponents.md), [insurance](../personal-finance/Insurance.md) and the [Union Budget](../economics/NationalBudget.md).
-</card>
-<card title="Hair and skin">
-An oily scalp, dry skin, and the [shampoo](../haircare/ShampooSelection.md) and [sunscreen](../skincare/Sunscreen.md) comparisons that followed.
-</card>
-<card title="AI tooling">
+</feature>
+<feature icon="droplets" title="Hair">
+An oily scalp, and the [shampoo comparison](../haircare/ShampooSelection.md) that followed.
+</feature>
+<feature icon="sun" title="Skin">
+Dry skin, and the [sunscreen comparison](../skincare/Sunscreen.md) that followed.
+</feature>
+<feature icon="bot" title="AI tooling">
 [Where to follow new tools](../professional-developement/ai/FollowingAITooling.md), and the [November 2026 newsletter](../professional-developement/ai/newsletter/2026-11.md).
-</card>
-</cards>
+</feature>
+</features>

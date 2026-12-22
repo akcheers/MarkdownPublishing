@@ -29,7 +29,9 @@ Three facts about this hair drive every choice below:
 - Twice a week is enough to keep the yeast down. Daily use can leave hair rough, which fine hair shows quickly.
 - The 3–5 minute wait matters because the ingredient only acts while it is on the scalp. Rinsing it off quickly is the most common reason a medicated shampoo appears not to work.
 
-**Caveat:** some Indian pharmacy sites list 2% ketoconazole as prescription-only. If a pharmacy asks for a prescription, a general physician or dermatologist can write one.
+<callout type="warning" title="Caveat">
+Some Indian pharmacy sites list 2% ketoconazole as prescription-only. If a pharmacy asks for a prescription, a general physician or dermatologist can write one.
+</callout>
 
 ### 2. Everyday Shampoo: Minimalist Anti-Dandruff 3.5%
 

@@ -4,7 +4,9 @@ icon: salad
 
 # Quick Bowls with Air Fryer Garnishes
 
-> **Context:** A refined set of air fryer bowls built around the 10 garnishes (marinades and glazes) in [Air Fryer Marinades and Garnishes](AirFryerGarnishes.md). Each one lists what pairs well and what to keep out so the flavour stays clean. Proteins: chicken, paneer, eggs, and chickpeas (see [Pulse and Legume Bowls](PulseBowls.md)). No fish. Veg and spice lists come from [Meal Prep Ingredients](research/QuickBowlIngredients.md).
+<callout type="info" title="Context">
+A refined set of air fryer bowls built around the 10 garnishes (marinades and glazes) in [Air Fryer Marinades and Garnishes](AirFryerGarnishes.md). Each one lists what pairs well and what to keep out so the flavour stays clean. Proteins: chicken, paneer, eggs, and chickpeas (see [Pulse and Legume Bowls](PulseBowls.md)). No fish. Veg and spice lists come from [Meal Prep Ingredients](research/QuickBowlIngredients.md).
+</callout>
 
 ## How to use a garnish
 
@@ -21,7 +23,9 @@ icon: salad
 | Quick veg (capsicum, onion, zucchini, mushroom) | 190°C | 8-10 min | Add to the basket for the last part if cooking with chicken. |
 | Chickpeas (cooked, dried well) | 190°C | 10-12 min | Crisps further as it cools. |
 
-> **Sugary glazes** (honey soy, teriyaki, sweet chilli): coat lightly at the start, then toss with the rest in the last 3-4 min so the sugar doesn't burn.
+<callout type="tip" title="Sugary glazes (honey soy, teriyaki, sweet chilli)">
+Coat lightly at the start, then toss with the rest in the last 3-4 min so the sugar doesn't burn.
+</callout>
 
 ## Garnish at a glance
 

@@ -4,7 +4,9 @@ icon: receipt
 
 # How to Read a Payslip
 
-> **Context:** This guide covers a typical Indian salaried payslip: what each line means and where the money goes between your CTC and what reaches your bank account.
+<callout type="info" title="Context">
+This guide covers a typical Indian salaried payslip: what each line means and where the money goes between your CTC and what reaches your bank account.
+</callout>
 
 ## The three numbers that matter
 
@@ -73,7 +75,11 @@ CTC of ₹12,00,000 a year, new tax regime, PF capped at ₹15,000.
 | Special allowance | 25,795 | | Income tax (TDS) | 0 |
 | **Gross** | **95,795** | | **Total deductions** | **2,000** |
 
-> **Net pay = 95,795 − 2,000 = ₹93,795**
+<stats>
+<stat value="₹95,795" label="Gross" />
+<stat value="₹2,000" label="Total deductions" />
+<stat value="₹93,795" label="Net pay" note="95,795 − 2,000" />
+</stats>
 
 Where the rest of the CTC goes (yearly):
 

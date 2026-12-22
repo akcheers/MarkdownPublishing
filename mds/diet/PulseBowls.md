@@ -4,7 +4,9 @@ icon: bean
 
 # Pulse and Legume Bowls
 
-> **Context:** Western-style bowls built on pulses cooked from dry (no canned). No fish. Equipment: pan, pressure cooker, air fryer. All ingredients are on Bigbasket, Zepto and Blinkit.
+<callout type="info" title="Context">
+Western-style bowls built on pulses cooked from dry (no canned). No fish. Equipment: pan, pressure cooker, air fryer. All ingredients are on Bigbasket, Zepto and Blinkit.
+</callout>
 
 ## Soaking and cooking planner
 
@@ -26,9 +28,13 @@ Soak in 3 cups of water per 1 cup of pulses. Drain and rinse, then cook in fresh
 | Black chickpeas (kala chana) | 8-10 hr | 5-6 whistles | 60-70 min | 2.5 cups |
 | Rajma | 8-10 hr | 5-6 whistles | 50-60 min hard boil | 2.5 cups |
 
-> **Forgot to soak chickpeas or rajma?** Cover with boiling water, add a pinch of baking soda, and leave for 1 hour. Then cook as normal.
+<callout type="tip" title="Forgot to soak chickpeas or rajma?">
+Cover with boiling water, add a pinch of baking soda, and leave for 1 hour. Then cook as normal.
+</callout>
 
-> **Rajma must be boiled until completely soft.** Never eat it raw or half cooked.
+<callout type="danger" title="Rajma must be boiled until completely soft">
+Never eat it raw or half cooked.
+</callout>
 
 **Batch plan:** Saturday night soak 1 cup chickpeas and 1 cup rajma. Sunday pressure cook both, plus a pot of red lentils. This gives 10-12 bowl portions. Fridge 4-5 days, freezer up to 3 months.
 

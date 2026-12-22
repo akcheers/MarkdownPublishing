@@ -419,7 +419,9 @@ Shape: **index finger** on the low E string at the fret of your root note, **rin
 E5 : 0 2 2 x x x       A5 : x 0 2 2 x x       D5 : x x 0 2 3 x
 ```
 
-> **Tip:** Mute the strings you aren't playing by lightly touching them with the fleshy part of your fingers, or the side of your picking hand.
+<callout type="tip" title="Tip">
+Mute the strings you aren't playing by lightly touching them with the fleshy part of your fingers, or the side of your picking hand.
+</callout>
 
 ## 5. Barre Chords
 

@@ -4,7 +4,9 @@ icon: sandwich
 
 # Variety Meal Ideas
 
-> **Context:** Alternatives to the quick bowls in [Quick Bowl Recipes](QuickBowlRecipes.md), for when bowls get boring. Ranges from ready-made and no-cook options to meals that take up to 20 minutes. No fish. Chicken, eggs and paneer are fine. Everything is available on Bigbasket, Zepto and Blinkit. Equipment: stove, tawa, pans, air fryer (no oven).
+<callout type="info" title="Context">
+Alternatives to the quick bowls in [Quick Bowl Recipes](QuickBowlRecipes.md), for when bowls get boring. Ranges from ready-made and no-cook options to meals that take up to 20 minutes. No fish. Chicken, eggs and paneer are fine. Everything is available on Bigbasket, Zepto and Blinkit. Equipment: stove, tawa, pans, air fryer (no oven).
+</callout>
 
 <cards columns="3">
 <card title="Effort key">

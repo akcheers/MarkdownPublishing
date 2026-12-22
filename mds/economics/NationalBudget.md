@@ -4,7 +4,9 @@ icon: landmark
 
 # The Union Budget: What It Means for a Salaried Person
 
-> **About the numbers:** tax rates and figures below are from **Budget 2025-26** unless stated. Check the latest budget at **indiabudget.gov.in** before using them for decisions. The next budget is due on **1 February 2027**. Use the checklist in Part 3 that day.
+<callout type="info" title="About the numbers">
+Tax rates and figures below are from **Budget 2025-26** unless stated. Check the latest budget at **indiabudget.gov.in** before using them for decisions. The next budget is due on **1 February 2027**. Use the checklist in Part 3 that day.
+</callout>
 
 ## Part 1: The budget in 5 minutes
 
@@ -22,23 +24,26 @@ Shares of the Centre's total receipts and spending, Budget 2025-26 (approx.). Th
 
 #### Sources
 
+<chart type="hbar" title="Where each ₹100 comes from" caption="Budget 2025-26, approximate shares." height="320">
 | Source | Share |
 |---|---|
 | Borrowing | 24% |
-| **Income tax** | 22% |
+| Income tax | 22% |
 | GST & other taxes | 18% |
 | Corporation tax | 17% |
 | Non-tax revenue (RBI/PSU dividends) | 9% |
 | Excise (mainly fuel) | 5% |
 | Customs | 4% |
 | Disinvestment etc. | 1% |
+</chart>
 
 #### Expenditure
 
+<chart type="hbar" title="Where each ₹100 goes" caption="Budget 2025-26, approximate shares." height="340">
 | Item | Share |
 |---|---|
 | States' share of taxes | 22% |
-| **Interest on past loans** | 20% |
+| Interest on past loans | 20% |
 | Central schemes | 16% |
 | Centrally sponsored schemes | 8% |
 | Finance Commission transfers | 8% |
@@ -46,6 +51,7 @@ Shares of the Centre's total receipts and spending, Budget 2025-26 (approx.). Th
 | Subsidies (food, fertiliser, LPG) | 6% |
 | Pensions | 4% |
 | Others | 8% |
+</chart>
 
 **Two things to notice:**
 - Individuals now pay **more income tax than companies pay corporation tax**. Salaried people, whose tax is deducted at source (TDS), are the most reliable part of that.
@@ -62,12 +68,14 @@ Borrowing for capex is like a home loan. Borrowing for revenue spending is like 
 
 **Fiscal deficit** = what the government spends − what it earns (excluding borrowing). In other words, **how much it must borrow this year**. It is quoted as a **% of GDP**:
 
+<chart type="bar" title="Fiscal deficit, % of GDP" caption="Figures are approximate, except the 2025-26 target. 2021-22 and 2022-23 are not shown." height="260">
 | Year | Fiscal deficit |
 |---|---|
-| 2020-21 | ~9.2% (COVID) |
-| 2023-24 | ~5.6% |
-| 2024-25 | ~4.8% |
+| 2020-21 (COVID) | 9.2% |
+| 2023-24 | 5.6% |
+| 2024-25 | 4.8% |
 | 2025-26 (target) | 4.4% |
+</chart>
 
 From 2026-27, the government targets **debt-to-GDP** instead (about 50% by March 2031).
 
@@ -120,7 +128,9 @@ Plus:
 
 The old regime has higher rates but allows deductions: **80C** (₹1.5 lakh: EPF, PPF, ELSS, life insurance), **80D** (health insurance), **HRA**, **home-loan interest** (up to ₹2 lakh). Recent budgets have improved only the new regime, so the old one now only wins if you have **large deductions** (typically home loan + HRA + full 80C).
 
-> The **Income-tax Act, 2025** replaced the 1961 Act from 1 April 2026. Section numbers like "80C" are being renamed, but the ideas are the same.
+<callout type="note" title="New Act, same ideas">
+The **Income-tax Act, 2025** replaced the 1961 Act from 1 April 2026. Section numbers like "80C" are being renamed, but the ideas are the same.
+</callout>
 
 #### Watch out for
 

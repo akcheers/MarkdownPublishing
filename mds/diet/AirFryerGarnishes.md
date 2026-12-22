@@ -4,7 +4,9 @@ icon: flame
 
 # Air Fryer Marinades and Garnishes
 
-> **Context:** Ten flavor bases for air-fried chicken and paneer.
+<callout type="info" title="Context">
+Ten flavor bases for air-fried chicken and paneer.
+</callout>
 
 ## 1. Garlic Butter Herb Paste
 

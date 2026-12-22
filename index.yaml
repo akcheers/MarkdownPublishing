@@ -2,6 +2,8 @@ site_name: PERSONAL NOTES
 icon: notebook-pen
 theme: default
 accent: indigo
+change-theme: true
+search: false
 
 nav:
   Home: mds/home/Home.md
@@ -24,6 +26,8 @@ nav:
       Variety Meal Ideas: mds/diet/research/VarietyMealIdeas.md
   Economics:
     National Budget: mds/economics/NationalBudget.md
+  Fitness:
+    Muscle Groups and Cardio: mds/fitness/MuscleGroups.md
   Guitar:
     Reading Tablature: mds/guitar/init.md
     Chords: mds/guitar/chords.md

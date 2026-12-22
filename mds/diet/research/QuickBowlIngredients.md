@@ -4,7 +4,9 @@ icon: carrot
 
 # Meal Prep Ingredients
 
-> **Context:** Meal prep plan built around precut veggies stored in fridge containers, combined with protein (meat, eggs, etc.) and spices. Meals are served directly in a bowl or with minimal prep (bread, oats). Everything is available on Bigbasket, Zepto and Blinkit across India. Palate: Western.
+<callout type="info" title="Context">
+Meal prep plan built around precut veggies stored in fridge containers, combined with protein (meat, eggs, etc.) and spices. Meals are served directly in a bowl or with minimal prep (bread, oats). Everything is available on Bigbasket, Zepto and Blinkit across India. Palate: Western.
+</callout>
 
 ## Part 1: Veggies
 
