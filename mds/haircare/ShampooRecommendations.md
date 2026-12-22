@@ -1,3 +1,7 @@
+---
+icon: droplets
+---
+
 # Shampoo Recommendations
 
 This note gives the final shampoo choices for the hair described in [Hair Profile](Context.md), with the reasoning for each choice. The market comparison and the evidence behind these choices are in [Choosing a Shampoo](ShampooSelection.md).
@@ -14,9 +18,9 @@ Three facts about this hair drive every choice below:
 
 ### 1. Main Treatment: Ketoconazole 2% Shampoo
 
-**Product:** Nizoral 2%, or any generic with the same ingredient (Nizol, Ketocip, Ketodac). Buy by ingredient and strength, not by brand.
-**Use:** 2 washes a week. Leave it on the scalp for 3–5 minutes before rinsing.
-**Cost:** about ₹100 per 100 ml.
+- **Product:** Nizoral 2%, or any generic with the same ingredient (Nizol, Ketocip, Ketodac). Buy by ingredient and strength, not by brand.
+- **Use:** 2 washes a week. Leave it on the scalp for 3–5 minutes before rinsing.
+- **Cost:** about ₹100 per 100 ml.
 
 **Why:**
 - Ketoconazole has the strongest clinical evidence of any anti-dandruff ingredient. It beats placebo in randomised trials and caused fewer side effects than selenium sulfide.
@@ -29,8 +33,8 @@ Three facts about this hair drive every choice below:
 
 ### 2. Everyday Shampoo: Minimalist Anti-Dandruff 3.5%
 
-**Use:** on the wash days between ketoconazole washes, and after workouts.
-**Cost:** about ₹200 per 100 ml.
+- **Use:** on the wash days between ketoconazole washes, and after workouts.
+- **Cost:** about ₹200 per 100 ml.
 
 **Why:**
 - It contains two antifungals that work differently from ketoconazole: piroctone olamine and climbazole. This keeps the yeast under control on the days ketoconazole isn't used.
@@ -40,8 +44,8 @@ Three facts about this hair drive every choice below:
 
 ### 3. Salon Alternative: Kérastase Symbiose Bain Pureté
 
-**Use:** in place of Minimalist, if you prefer a salon shampoo.
-**Cost:** about ₹1,040 per 100 ml, roughly five times the price of Minimalist.
+- **Use:** in place of Minimalist, if you prefer a salon shampoo.
+- **Cost:** about ₹1,040 per 100 ml, roughly five times the price of Minimalist.
 
 **Why it is the salon pick:** it is the only salon shampoo in the comparison designed for this exact profile, an oily scalp prone to dandruff. Its actives (piroctone olamine and salicylic acid) are close to Minimalist's, and it is silicone-free.
 
@@ -49,7 +53,7 @@ Three facts about this hair drive every choice below:
 
 ### 4. Fallback: Plain Head & Shoulders
 
-**Use:** when travelling, or when the other two shampoos are unavailable.
+- **Use:** when travelling, or when the other two shampoos are unavailable.
 
 **Why:** zinc pyrithione, its antifungal, is weaker than ketoconazole but still targets the yeast. It is available everywhere.
 

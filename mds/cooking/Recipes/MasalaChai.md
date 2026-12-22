@@ -1,8 +1,12 @@
+---
+icon: coffee
+---
+
 # Indian Masala Chai
 
 *Chai* is the Hindi word for tea. In India it usually means black tea boiled with milk, sugar and often spices; the spiced version is *masala chai*. Unlike Western tea, which is steeped in water just off the boil and has milk added in the cup, chai is boiled together with everything in a pan. The method below is the common North Indian household style, adjusted so each ingredient goes in at the point where it works best.
 
-**Serves:** 2 cups (about 150 ml each)  **Time:** about 10 minutes
+**Serves:** 2 cups (about 150 ml each) · **Time:** about 10 minutes
 
 ## Ingredients
 
@@ -50,12 +54,26 @@ Chai is traditionally brought to a rolling boil, allowed to rise in the pan, tak
 
 ## Method
 
-1. **Crush the aromatics.** Lightly crush the cardamom pods until they split, along with the cloves, cinnamon and peppercorns if using. Grate or crush the ginger.
-2. **Boil the spices.** Put the water in the saucepan with the ginger and crushed spices. Bring to a boil on medium-high heat and let it boil for 1–2 minutes, until the water is pale yellow and smells strongly of ginger and cardamom.
-3. **Add the tea and sugar.** Add the tea leaves and sugar and boil for 1 minute. The water should turn a deep reddish brown. Sugar goes in at this stage so it dissolves completely in the boiling water.
-4. **Add the milk.** Pour in the milk. The temperature drops; keep the heat at medium-high and bring it back to the boil.
-5. **Let it rise two or three times.** When the chai foams up towards the rim, lower the heat or lift the pan until it settles, then let it rise again. Do this two or three times, about 2–3 minutes in total. The colour should be a light caramel brown.
-6. **Strain and serve.** Pour through the strainer into cups. Press the leaves lightly with a spoon to release the last of the liquid, but don't squeeze hard, since that pushes out bitter tannins.
+<steps>
+<step title="Crush the aromatics">
+Lightly crush the cardamom pods until they split, along with the cloves, cinnamon and peppercorns if using. Grate or crush the ginger.
+</step>
+<step title="Boil the spices">
+Put the water in the saucepan with the ginger and crushed spices. Bring to a boil on medium-high heat and let it boil for 1–2 minutes, until the water is pale yellow and smells strongly of ginger and cardamom.
+</step>
+<step title="Add the tea and sugar">
+Add the tea leaves and sugar and boil for 1 minute. The water should turn a deep reddish brown. Sugar goes in at this stage so it dissolves completely in the boiling water.
+</step>
+<step title="Add the milk">
+Pour in the milk. The temperature drops; keep the heat at medium-high and bring it back to the boil.
+</step>
+<step title="Let it rise two or three times">
+When the chai foams up towards the rim, lower the heat or lift the pan until it settles, then let it rise again. Do this two or three times, about 2–3 minutes in total. The colour should be a light caramel brown.
+</step>
+<step title="Strain and serve">
+Pour through the strainer into cups. Press the leaves lightly with a spoon to release the last of the liquid, but don't squeeze hard, since that pushes out bitter tannins.
+</step>
+</steps>
 
 ## Adjusting strength and colour
 

@@ -1,3 +1,7 @@
+---
+icon: chef-hat
+---
+
 # A Progression of Dishes for Learning to Cook
 
 This note is a training plan: a list of dishes from Western, Indian, Chinese and Korean cooking, ordered by difficulty. Each dish is chosen because it teaches a specific technique. The harder dishes are mostly combinations of techniques from the easier ones, so cooking the list in order builds the skills that "gourmet" cooking relies on.
@@ -27,7 +31,7 @@ Two chemical processes come up throughout:
 - **Move to the next level** when you can cook most dishes from the current level without reading the recipe during cooking, and can fix seasoning by taste.
 - A reasonable pace is two sessions a week: one new dish and one repeat.
 
-## Level 1: Easy
+## Level 1 <pill green>Easy</pill>
 
 Goal: knife basics, heat control, seasoning, and cooking rice, pasta and eggs reliably. Most of these are one-pan or one-pot meals.
 
@@ -59,7 +63,7 @@ Goal: knife basics, heat control, seasoning, and cooking rice, pasta and eggs re
 | Bibim guksu (spicy cold noodles) | Korean | Rinsing noodles in cold water to stop cooking and remove surface starch; a sweet, sour and spicy dressing. |
 | Gyeran bap with braised tofu (dubu jorim) | Korean | A quick rice bowl, and *jorim*: simmering in a soy-based sauce until it reduces and coats the food. |
 
-## Level 2: Medium
+## Level 2 <pill yellow>Medium</pill>
 
 Goal: sauces, braises, marinades, base gravies, breading and simple doughs. Dishes now have several stages.
 
@@ -101,7 +105,7 @@ Goal: sauces, braises, marinades, base gravies, breading and simple doughs. Dish
 | Jjajangmyeon | Korean-Chinese | Frying *chunjang* (black bean paste) in oil to remove its raw bitterness before building the sauce. |
 | Haemul pajeon (seafood pancake) | Korean | A thin, cold batter and enough oil for crisp edges; flipping a large pancake. |
 
-## Level 3: Hard
+## Level 3 <pill red>Hard</pill>
 
 Goal: precision, timing across many components, delicate emulsions, ferments and thin or hand-made doughs. These are the dishes usually meant by "gourmet".
 
@@ -144,10 +148,20 @@ Goal: precision, timing across many components, delicate emulsions, ferments and
 
 Having these on hand removes most of the friction from trying a new dish.
 
-- **Western:** olive oil, butter, garlic, onions, lemons, stock, dried pasta, arborio rice, parmesan, fresh herbs, wine for cooking.
-- **Indian:** ghee, cumin, mustard seeds, turmeric, Kashmiri chilli, coriander powder, garam masala, ginger–garlic, basmati rice, lentils (toor, masoor, urad), paneer, yogurt.
-- **Chinese:** light and dark soy sauce, Shaoxing wine, Chinkiang (black) vinegar, toasted sesame oil, cornstarch, doubanjiang, Sichuan peppercorns, oyster sauce.
-- **Korean:** gochujang (chilli paste), doenjang (soybean paste), gochugaru, toasted sesame oil and seeds, short-grain rice, kimchi, spring onions.
+<cards columns="2">
+<card title="Western">
+Olive oil, butter, garlic, onions, lemons, stock, dried pasta, arborio rice, parmesan, fresh herbs, wine for cooking.
+</card>
+<card title="Indian">
+Ghee, cumin, mustard seeds, turmeric, Kashmiri chilli, coriander powder, garam masala, ginger–garlic, basmati rice, lentils (toor, masoor, urad), paneer, yogurt.
+</card>
+<card title="Chinese">
+Light and dark soy sauce, Shaoxing wine, Chinkiang (black) vinegar, toasted sesame oil, cornstarch, doubanjiang, Sichuan peppercorns, oyster sauce.
+</card>
+<card title="Korean">
+Gochujang (chilli paste), doenjang (soybean paste), gochugaru, toasted sesame oil and seeds, short-grain rice, kimchi, spring onions.
+</card>
+</cards>
 
 ## Equipment
 

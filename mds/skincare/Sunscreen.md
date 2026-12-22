@@ -1,3 +1,7 @@
+---
+icon: sun
+---
+
 # Choosing a Sunscreen for Dry, Oil-Averse Skin
 
 *Updated Dec 12, 2026. A living reference; items marked "to confirm" get filled in as I check labels.*
@@ -10,9 +14,9 @@ My skin is short on **water**, not oil. It feels tight when bare, never flakes, 
 
 | | Product | Why |
 | --- | --- | --- |
-| Works | Joy Hydra Refresh gel, HA serum | Light, water-based, no oil phase |
-| In use | Niacinamide mist, Dot & Key ceramide cream (thin layer) | Cream's exact version and oil content *to confirm* |
-| Doesn't work | Nivea cocoa-butter-style creams | Heavy, clogging |
+| <pill green>Works</pill> | Joy Hydra Refresh gel, HA serum | Light, water-based, no oil phase |
+| <pill blue>In use</pill> | Niacinamide mist, Dot & Key ceramide cream (thin layer) | Cream's exact version and oil content *to confirm* |
+| <pill red>Doesn't work</pill> | Nivea cocoa-butter-style creams | Heavy, clogging |
 
 **Current routine:** HA serum → niacinamide mist → thick Joy gel → thin ceramide cream.
 

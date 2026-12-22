@@ -1,12 +1,14 @@
+---
+icon: landmark
+---
+
 # The Union Budget: What It Means for a Salaried Person
 
 > **About the numbers:** tax rates and figures below are from **Budget 2025-26** unless stated. Check the latest budget at **indiabudget.gov.in** before using them for decisions. The next budget is due on **1 February 2027**. Use the checklist in Part 3 that day.
 
----
+## Part 1: The budget in 5 minutes
 
-# Part 1: The budget in 5 minutes
-
-## What it is
+### What it is
 
 The Union Budget is the central government's yearly plan of **how much it will earn, how much it will spend, and how much it will borrow to cover the gap**. The Finance Minister presents it in Parliament on **1 February**, and it covers the financial year **1 April to 31 March**.
 
@@ -14,11 +16,11 @@ It does two things that matter to you:
 1. **Changes the rules**: income tax, capital gains tax, customs duties. These hit your pocket directly, usually from 1 April.
 2. **Decides spending and borrowing**: these affect interest rates, prices, and jobs over months and years.
 
-## Where the money comes from and goes
+### Where the money comes from and goes
 
 Shares of the Centre's total receipts and spending, Budget 2025-26 (approx.). The totals include the tax collected on behalf of the states (about ₹65 lakh crore in all).
 
-### Sources
+#### Sources
 
 | Source | Share |
 |---|---|
@@ -31,7 +33,7 @@ Shares of the Centre's total receipts and spending, Budget 2025-26 (approx.). Th
 | Customs | 4% |
 | Disinvestment etc. | 1% |
 
-### Expenditure
+#### Expenditure
 
 | Item | Share |
 |---|---|
@@ -49,14 +51,14 @@ Shares of the Centre's total receipts and spending, Budget 2025-26 (approx.). Th
 - Individuals now pay **more income tax than companies pay corporation tax**. Salaried people, whose tax is deducted at source (TDS), are the most reliable part of that.
 - **About a quarter of the money is borrowed, and a fifth of spending goes to interest.** That is why the deficit matters.
 
-## Revenue vs capital spending
+### Revenue vs capital spending
 
 - **Revenue spending**: day-to-day costs such as salaries, pensions, interest and subsidies. Gone once spent.
 - **Capital spending (capex)**: building roads, railways, ports. Creates assets and jobs.
 
 Borrowing for capex is like a home loan. Borrowing for revenue spending is like putting groceries on a credit card.
 
-## The deficit
+### The deficit
 
 **Fiscal deficit** = what the government spends − what it earns (excluding borrowing). In other words, **how much it must borrow this year**. It is quoted as a **% of GDP**:
 
@@ -69,7 +71,7 @@ Borrowing for capex is like a home loan. Borrowing for revenue spending is like 
 
 From 2026-27, the government targets **debt-to-GDP** instead (about 50% by March 2031).
 
-## Five terms you'll hear
+### Five terms you'll hear
 
 | Term | Meaning |
 |---|---|
@@ -79,15 +81,13 @@ From 2026-27, the government targets **debt-to-GDP** instead (about 50% by March
 | **Finance Bill** | The legal text of tax changes. The fine print lives here, not in the speech |
 | **GST Council** | Sets GST rates. **The budget does not change GST** |
 
----
+## Part 2: How it affects you
 
-# Part 2: How it affects you
-
-## 1. Your take-home pay (income tax)
+### 1. Your take-home pay (income tax)
 
 This is the most direct effect. Every budget can change slabs, rebates and deductions.
 
-### New regime (default), from FY 2025-26
+#### New regime (default), from FY 2025-26
 
 | Taxable income | Rate |
 |---|---|
@@ -106,7 +106,7 @@ Plus:
 - **4% cess** on top of the tax.
 - **Employer's NPS contribution** (up to 14% of basic) is deductible even in the new regime.
 
-### Worked examples (new regime, FY 2025-26)
+#### Worked examples (new regime, FY 2025-26)
 
 | Annual salary (CTC taxable part) | Taxable income | Tax + cess | Monthly tax |
 |---|---|---|---|
@@ -116,18 +116,19 @@ Plus:
 
 **How a budget change shows up:** under the previous year's slabs, ₹15 lakh salary paid ~₹1,30,000. Budget 2025-26 cut that to ₹97,500, about **₹2,700 more in hand every month**. Do this comparison every budget. It's the single most useful thing you can calculate.
 
-### Old regime vs new regime
+#### Old regime vs new regime
 
 The old regime has higher rates but allows deductions: **80C** (₹1.5 lakh: EPF, PPF, ELSS, life insurance), **80D** (health insurance), **HRA**, **home-loan interest** (up to ₹2 lakh). Recent budgets have improved only the new regime, so the old one now only wins if you have **large deductions** (typically home loan + HRA + full 80C).
 
 > The **Income-tax Act, 2025** replaced the 1961 Act from 1 April 2026. Section numbers like "80C" are being renamed, but the ideas are the same.
 
-### Watch out for
+#### Watch out for
+
 - "Tax-free up to ₹12 lakh" does **not** cover capital gains taxed at special rates. The rebate doesn't apply to them.
 - High earners pay a **surcharge** above ₹50 lakh.
 - Speech announcements become law only when the **Finance Bill** passes. Details can differ.
 
-## 2. Your savings and investments
+### 2. Your savings and investments
 
 | Item | Current rule | Why it matters |
 |---|---|---|
@@ -140,18 +141,26 @@ The old regime has higher rates but allows deductions: **80C** (₹1.5 lakh: EPF
 
 Capital gains changes can apply **from budget day itself** (the 2024 changes applied from 23 July 2024), not from 1 April.
 
-## 3. Your EMIs and FD rates
+### 3. Your EMIs and FD rates
 
 The chain works like this:
 
-```
-Bigger deficit → more government borrowing → bond yields rise
-→ banks' cost of money rises → home/car loan rates and FD rates rise
-```
+<flowchart spacing="compact" title="How the deficit reaches loan and deposit rates">
+<node-1 title="Bigger deficit" icon="landmark" color="red"></node-1>
+<node-2 title="More government borrowing" icon="hand-coins" color="orange"></node-2>
+<node-3 title="Bond yields rise" icon="trending-up" color="orange"></node-3>
+<node-4 title="Banks' cost of money rises" icon="banknote" color="orange"></node-4>
+<node-5 title="Home and car loan rates rise" icon="house" color="blue"></node-5>
+<node-6 title="FD rates rise" icon="piggy-bank" color="green"></node-6>
+<arrows>
+1 -> 2 -> 3 -> 4
+4 -> 5, 6
+</arrows>
+</flowchart>
 
 The **RBI's repo rate** is the bigger driver of your EMI. But a budget that borrows less makes it easier for the RBI and banks to keep rates low. A **lower deficit is mildly good for borrowers**; a higher one is mildly good for FD holders.
 
-## 4. What things cost
+### 4. What things cost
 
 - **Customs duty** changes make imported goods cheaper or costlier: phones, electronics, gold, silver.
 - **Excise duty** on petrol and diesel is set by the Centre (states add VAT).
@@ -159,7 +168,7 @@ The **RBI's repo rate** is the bigger driver of your EMI. But a budget that borr
 
 These are usually the "what got cheaper / costlier" lists in news coverage. They matter only if you buy those things.
 
-## 5. Your job and salary growth
+### 5. Your job and salary growth
 
 - **Capex** (roads, railways, power) supports construction, cement, steel, manufacturing and the services around them.
 - **Sector incentives** (PLI schemes, startup or MSME support, defence or electronics manufacturing) show where hiring may grow.
@@ -167,17 +176,15 @@ These are usually the "what got cheaper / costlier" lists in news coverage. They
 
 If your industry is named in the speech with money attached, that's a positive signal. A mention without money is just words.
 
-## 6. Things you don't pay for directly
+### 6. Things you don't pay for directly
 
 Free ration, Ayushman Bharat health cover, PM-KISAN, and money sent to your state for schools, hospitals and police. Spending on these is funded partly by your income tax. Comparing **BE vs RE** tells you whether it was actually spent.
 
----
-
-# Part 3: Budget-day checklist for a salaried person
+## Part 3: Budget-day checklist for a salaried person
 
 On 1 February, ignore most of the headlines and note these numbers. Fill in last year's value next to this year's.
 
-## A. Numbers that change your pocket directly
+### A. Numbers that change your pocket directly
 
 | # | Number to check | Current value (FY 25-26) | What to do with it |
 |---|---|---|---|
@@ -190,7 +197,7 @@ On 1 February, ignore most of the headlines and note these numbers. Fill in last
 | 7 | **TDS / TCS thresholds** | FD interest, rent, foreign remittance (LRS) | Affects cash flow, not final tax |
 | 8 | **Customs duty on things you plan to buy** | Varies | Timing a big purchase (phone, gold) |
 
-## B. Numbers that affect you indirectly
+### B. Numbers that affect you indirectly
 
 | # | Number to check | Ballpark (BE 2025-26) | What it tells you |
 |---|---|---|---|
@@ -205,7 +212,7 @@ On 1 February, ignore most of the headlines and note these numbers. Fill in last
 
 Where to find them: **Budget at a Glance** (items 9–15), the **Budget Speech, Part B** (items 1–8), and the **Memorandum to the Finance Bill** for exact tax details.
 
-## C. After the budget: what to actually do
+### C. After the budget: what to actually do
 
 1. **Recalculate your tax** under both regimes with the new numbers.
 2. **Tell your employer your regime choice** at the start of the financial year (April). It decides your monthly TDS. You can switch again when filing your return.
@@ -214,7 +221,7 @@ Where to find them: **Budget at a Glance** (items 9–15), the **Budget Speech, 
 5. **Wait for the Finance Bill** (passed in March) before acting on fine print.
 6. **Revisit in a year**: compare this budget's BE with next year's RE to see what really happened.
 
-## D. Template to copy each year
+### D. Template to copy each year
 
 | Item | Last year | This year | Effect on me (₹/year) |
 |---|---|---|---|
@@ -227,8 +234,6 @@ Where to find them: **Budget at a Glance** (items 9–15), the **Budget Speech, 
 | Gross borrowing | | | |
 | Capex | | | |
 | My sector's allocation | | | |
-
----
 
 ## Next topics to explore
 

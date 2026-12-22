@@ -1,1 +1,5 @@
-# Habits to 
+---
+icon: repeat
+---
+
+# Habits

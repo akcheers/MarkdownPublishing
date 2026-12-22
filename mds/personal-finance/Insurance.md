@@ -1,8 +1,10 @@
+---
+icon: shield
+---
+
 # How Insurance Works in India
 
-Context: This note explains what insurance is, why it is priced the way it is, and how the common types work in India. Term life and health insurance get the most detail because they protect against the largest financial risks most households face. Figures and rules are as of late 2026; check the current IRDAI rules and tax law before acting on any number here.
-
----
+> **Context:** This note explains what insurance is, why it is priced the way it is, and how the common types work in India. Term life and health insurance get the most detail because they protect against the largest financial risks most households face. Figures and rules are as of late 2026; check the current IRDAI rules and tax law before acting on any number here.
 
 ## What insurance is
 
@@ -15,8 +17,6 @@ In India, insurance is regulated by **IRDAI** (Insurance Regulatory and Developm
 - **Life insurers** sell policies that pay on death (and some savings-linked products).
 - **General insurers** sell health, motor, home, travel and other non-life policies.
 - **Standalone health insurers** sell only health policies.
-
----
 
 ## Core terms
 
@@ -43,8 +43,6 @@ Two problems shape most policy rules:
 - **Moral hazard:** once insured, people have less reason to limit costs. A patient who pays nothing out of pocket has little reason to choose a cheaper room. **Co-payments, deductibles and room-rent limits** exist to make the insured share part of the cost.
 
 Seeing restrictions this way helps you judge a policy: the question is not whether a policy has them, but whether they are reasonable for what you are paying.
-
----
 
 ## Term life insurance
 
@@ -104,8 +102,6 @@ Avoid **return-of-premium** term plans, which refund your premiums if you surviv
 
 Many employers provide group life cover, often 2–3 times annual CTC. It is useful but should not be your only cover: it ends when you leave the job, the amount is usually too low, and if you develop a health problem in the meantime, buying individual cover later becomes expensive or impossible.
 
----
-
 ## Why insurance and investment should be kept separate
 
 Many policies sold in India combine life cover with savings:
@@ -127,8 +123,6 @@ ULIPs have lower charges than they once did and a 5-year lock-in, but still comb
 The usual recommendation, **"buy term and invest the rest"**, follows from this: buy pure term insurance for protection, and invest separately in instruments chosen for returns (PPF, EPF, mutual funds). Each part can then be judged and changed on its own.
 
 If you already hold an endowment policy, surrendering it is not automatically right. Compare its surrender value with its paid-up value (what it pays at maturity if you stop paying premiums), and consider how much of the high-cost early period you have already passed.
-
----
 
 ## Health insurance
 
@@ -218,8 +212,6 @@ Some insurers allow you to **port** a group policy to an individual one on leavi
 
 Since 2024, IRDAI has removed the maximum entry age of 65, so insurers must offer policies to buyers of any age. Older buyers still face higher premiums, mandatory medical tests and often co-payment.
 
----
-
 ## Critical illness insurance
 
 Critical illness (CI) insurance pays a **lump sum on diagnosis** of a listed serious illness, such as cancer of specified severity, heart attack, stroke, kidney failure, or major organ transplant. It is a benefit policy, so the amount does not depend on hospital bills.
@@ -234,8 +226,6 @@ Points to check:
 
 CI cover is a supplement to health insurance, not a replacement. It is most useful for people whose income would stop during a long illness.
 
----
-
 ## Personal accident insurance
 
 Personal accident (PA) insurance pays a fixed sum if an accident causes:
@@ -246,8 +236,6 @@ Personal accident (PA) insurance pays a fixed sum if an accident causes:
 - **Temporary total disability:** a weekly payment while you cannot work, in some policies.
 
 Term insurance pays on accidental death but not on disability. Disability can be financially worse than death, because you lose income and still have living and care costs. A PA policy is cheap, because accidents are rare and underwriting is mostly based on occupation, and it covers this gap. Sum insured is often set at 5–10 times annual income.
-
----
 
 ## Motor insurance
 
@@ -281,8 +269,6 @@ The law requires only TP, but for any vehicle whose repair or replacement would 
 - **Roadside assistance:** towing, flat tyre, battery jump-start.
 - **Personal accident cover for owner-driver:** mandatory unless you already have a PA policy of at least ₹15 lakh.
 
----
-
 ## Other common types
 
 - **Home insurance:** covers the structure (for owners) and contents (for owners and tenants) against fire, flood, earthquake, theft and similar events. Cheap relative to the value protected. Home loan lenders often require structure cover.
@@ -299,8 +285,6 @@ The law requires only TP, but for any vehicle whose repair or replacement would 
 
 PMJJBY and PMSBY are inexpensive supplements; their cover is too small to replace a personal term or PA policy.
 
----
-
 ## Tax treatment
 
 Section numbers below are from the Income-tax Act, 1961. The Income-tax Act, 2025 replaced it from April 2026 and renumbers sections; the substance of these rules was largely carried over, but confirm current provisions before filing.
@@ -313,8 +297,6 @@ Section numbers below are from the Income-tax Act, 1961. The Income-tax Act, 202
 
 The new tax regime, now the default, gives no deduction for insurance premiums. This removes a reason people used to buy savings-linked insurance, and is one more reason to choose insurance only for protection.
 
----
-
 ## Making a claim go smoothly
 
 Most claim rejections come from a few avoidable causes:
@@ -326,8 +308,6 @@ Most claim rejections come from a few avoidable causes:
 5. **Missing documents.** Keep original bills, discharge summaries, prescriptions and reports.
 
 If a claim is rejected unfairly, the escalation path is: the insurer's grievance cell, then **IRDAI's Bima Bharosa** grievance portal, then the **Insurance Ombudsman**, which handles disputes up to ₹50 lakh at no cost to you, then the consumer court.
-
----
 
 ## Order of priority
 

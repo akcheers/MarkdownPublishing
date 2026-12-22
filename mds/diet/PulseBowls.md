@@ -1,8 +1,10 @@
+---
+icon: bean
+---
+
 # Pulse and Legume Bowls
 
-Context: Western-style bowls built on pulses cooked from dry (no canned). No fish. Equipment: pan, pressure cooker, air fryer. All ingredients are on Bigbasket, Zepto and Blinkit.
-
----
+> **Context:** Western-style bowls built on pulses cooked from dry (no canned). No fish. Equipment: pan, pressure cooker, air fryer. All ingredients are on Bigbasket, Zepto and Blinkit.
 
 ## Soaking and cooking planner
 
@@ -24,13 +26,11 @@ Soak in 3 cups of water per 1 cup of pulses. Drain and rinse, then cook in fresh
 | Black chickpeas (kala chana) | 8-10 hr | 5-6 whistles | 60-70 min | 2.5 cups |
 | Rajma | 8-10 hr | 5-6 whistles | 50-60 min hard boil | 2.5 cups |
 
-**Forgot to soak chickpeas or rajma?** Cover with boiling water, add a pinch of baking soda, and leave for 1 hour. Then cook as normal.
+> **Forgot to soak chickpeas or rajma?** Cover with boiling water, add a pinch of baking soda, and leave for 1 hour. Then cook as normal.
 
-**Rajma must be boiled until completely soft.** Never eat it raw or half cooked.
+> **Rajma must be boiled until completely soft.** Never eat it raw or half cooked.
 
 **Batch plan:** Saturday night soak 1 cup chickpeas and 1 cup rajma. Sunday pressure cook both, plus a pot of red lentils. This gives 10-12 bowl portions. Fridge 4-5 days, freezer up to 3 months.
-
----
 
 ## Basic methods
 
@@ -42,66 +42,76 @@ Soak in 3 cups of water per 1 cup of pulses. Drain and rinse, then cook in fresh
 
 **Quick hummus:** Mash 1 cup cooked chickpeas with 2 tbsp curd or tahini, 1 garlic clove, lemon juice, 1 tbsp olive oil and salt. Thin with cooking water.
 
----
-
 ## Recipes
 
-**Soak?** = whether the pulse needs soaking the night before.
+<pill yellow>Soak</pill> means the pulse needs soaking the night before; <pill grey>No soak</pill> means it does not.
 
-### 1. Chickpea Greek salad bowl [No cook] (soak: yes)
+### 1. Chickpea Greek salad bowl <pill green>No cook</pill> <pill yellow>Soak</pill>
+
 - 1 cup cooked chickpeas, cucumber, tomato, red onion, olives, feta or paneer
 - Olive oil, lemon, oregano, salt and pepper
 - 7 min. Cold.
 
-### 2. Smoky air fried chickpea and rice bowl [AF] (soak: yes)
+### 2. Smoky air fried chickpea and rice bowl <pill orange>Air fryer</pill> <pill yellow>Soak</pill>
+
 - Air fried chickpeas with smoked paprika, rice, cucumber, tomato, a spoon of curd or hummus
 - 15 min. Warm.
 
-### 3. Red lentil tomato soup [Pan] (soak: no)
+### 3. Red lentil tomato soup <pill blue>Pan</pill> <pill grey>No soak</pill>
+
 - 1 cup red lentils, onion, garlic, tomato, carrot, cumin, pepper
 - Simmer 20 min, blend if you like, finish with lemon and curd. Eat with toast or a boiled egg.
 - 25 min. Hot.
 
-### 4. Lentil bolognese over pasta [Pan] (soak: no)
+### 4. Lentil bolognese over pasta <pill blue>Pan</pill> <pill grey>No soak</pill>
+
 - 1 cup red lentils, onion, garlic, tomato puree, oregano, chilli flakes, mushroom or carrot
 - Simmer in tomato puree and water for 20 min, serve over whole wheat pasta with grated cheese.
 - 25 min. Hot. Freezes well.
 
-### 5. Rajma burrito bowl [Pan] (soak: yes)
+### 5. Rajma burrito bowl <pill blue>Pan</pill> <pill yellow>Soak</pill>
+
 - 1 cup cooked rajma, rice, sweet corn, capsicum, onion, tomato, lime, curd
 - Warm the rajma with cumin and chilli powder for 4 min, then assemble.
 - 12 min. Hot or cold.
 
-### 6. Chickpea salad wrap [No cook] (soak: yes)
+### 6. Chickpea salad wrap <pill green>No cook</pill> <pill yellow>Soak</pill>
+
 - 1 cup cooked chickpeas mashed with hung curd or mayo, onion, cucumber, mustard, salt and pepper
 - Serve in a wrap or sandwich with lettuce.
 - 8 min. Cold.
 
-### 7. Chickpea shakshuka [Pan] (soak: yes)
+### 7. Chickpea shakshuka <pill blue>Pan</pill> <pill yellow>Soak</pill>
+
 - 1 cup cooked chickpeas, onion, garlic, tomato puree, cumin, paprika, 2 eggs
 - Cook the sauce for 8 min, crack the eggs on top, cover for 4 min. Eat with toast.
 - 15 min. Hot.
 
-### 8. Rajma and chicken chilli [Pan] (soak: yes)
+### 8. Rajma and chicken chilli <pill blue>Pan</pill> <pill yellow>Soak</pill>
+
 - 1 cup cooked rajma, chicken cubes or mince, onion, garlic, tomato puree, chilli powder, cumin, sweet corn
 - Brown the chicken, add the sauce and rajma, simmer for 12 min. Serve over rice or in a wrap.
 - 20 min. Hot.
 
-### 9. Warm lentil salad [Pan] (soak: no)
+### 9. Warm lentil salad <pill blue>Pan</pill> <pill grey>No soak</pill>
+
 - 1 cup brown whole masoor boiled until soft but firm, cucumber, tomato, red onion, coriander, feta or paneer
 - Olive oil, lemon, mustard, salt and pepper.
 - 30 min, or use a cooked batch. Warm or cold.
 
-### 10. Split moong porridge bowl [Pan] (soak: no)
+### 10. Split moong porridge bowl <pill blue>Pan</pill> <pill grey>No soak</pill>
+
 - 1 cup split yellow moong, spinach, carrot, garlic, ginger, pepper
 - Cook like red lentils. Top with a fried egg, olive oil and chilli flakes.
 - 20 min. Hot.
 
-### 11. Hummus roasted veg bowl [AF] (soak: yes)
+### 11. Hummus roasted veg bowl <pill orange>Air fryer</pill> <pill yellow>Soak</pill>
+
 - Homemade hummus, air fried cauliflower, capsicum and onion (190°C, 12-15 min), rice or toast, cucumber
 - 20 min. Warm.
 
-### 12. Sprouts and edamame salad [No cook] (soak: no)
+### 12. Sprouts and edamame salad <pill green>No cook</pill> <pill grey>No soak</pill>
+
 - Sprouts, frozen edamame (boiled 5 min), cucumber, tomato, onion, lemon, olive oil, chilli
 - 10 min. Cold.
 

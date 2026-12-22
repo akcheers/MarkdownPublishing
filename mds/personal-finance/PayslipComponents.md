@@ -1,8 +1,10 @@
+---
+icon: receipt
+---
+
 # How to Read a Payslip
 
-Context: This guide covers a typical Indian salaried payslip: what each line means and where the money goes between your CTC and what reaches your bank account.
-
----
+> **Context:** This guide covers a typical Indian salaried payslip: what each line means and where the money goes between your CTC and what reaches your bank account.
 
 ## The three numbers that matter
 
@@ -12,10 +14,8 @@ Context: This guide covers a typical Indian salaried payslip: what each line mea
 | **Gross salary** | All earnings for the month, before deductions | Payslip, "Total Earnings" |
 | **Net pay (take-home)** | Gross minus deductions. This is what reaches your bank account | Payslip, bottom line |
 
-**CTC → Gross:** subtract employer-only costs (employer PF, gratuity, insurance premiums, annual bonus).
-**Gross → Net:** subtract your deductions (your PF, professional tax, income tax).
-
----
+- **CTC → Gross:** subtract employer-only costs (employer PF, gratuity, insurance premiums, annual bonus).
+- **Gross → Net:** subtract your deductions (your PF, professional tax, income tax).
 
 ## Header details
 
@@ -27,8 +27,6 @@ Check these every month. Errors here cause problems later with tax filing and PF
 - **Bank account:** where net pay is credited.
 - **Pay period:** the month being paid.
 - **Paid days / LOP (Loss of Pay) days:** days you are paid for. Unpaid leave shows up as LOP and reduces every earning proportionally.
-
----
 
 ## Earnings (money added)
 
@@ -43,8 +41,6 @@ Check these every month. Errors here cause problems later with tax filing and PF
 | **Reimbursements** (fuel, phone, internet, meals) | Paid against bills you submit | Tax-free up to the bill amount, if the regime and company policy allow it |
 | **Arrears** | Back pay, for example a raise applied from an earlier month | Taxable |
 
----
-
 ## Deductions (money taken out)
 
 | Component | What it is | Typical amount |
@@ -57,8 +53,6 @@ Check these every month. Errors here cause problems later with tax filing and PF
 | **NPS (employee)** | Optional pension contribution | Optional |
 | **Other** | Loan recovery, canteen, insurance top-ups, notice-period recovery | Varies |
 
----
-
 ## Employer contributions (part of CTC, not your pay)
 
 These are counted in your CTC but never appear in your monthly bank credit. Some payslips list them in a separate section.
@@ -67,8 +61,6 @@ These are counted in your CTC but never appear in your monthly bank credit. Some
 - **Gratuity:** about 4.81% of Basic, set aside each year. Paid out only when you leave after about 5 years of service.
 - **Group health / term insurance premium:** paid by the company on your behalf.
 - **Employer NPS:** optional, and tax-efficient if offered.
-
----
 
 ## Worked example
 
@@ -81,7 +73,7 @@ CTC of ₹12,00,000 a year, new tax regime, PF capped at ₹15,000.
 | Special allowance | 25,795 | | Income tax (TDS) | 0 |
 | **Gross** | **95,795** | | **Total deductions** | **2,000** |
 
-**Net pay = 95,795 − 2,000 = ₹93,795**
+> **Net pay = 95,795 − 2,000 = ₹93,795**
 
 Where the rest of the CTC goes (yearly):
 
@@ -94,15 +86,11 @@ Where the rest of the CTC goes (yearly):
 
 TDS is zero here because, under the new regime, taxable income of ₹11,49,540 − ₹75,000 standard deduction = ₹10,74,540 falls under the ₹12 lakh rebate limit.
 
----
-
 ## The YTD column
 
 Most payslips show **YTD (Year-to-Date)** figures alongside the monthly ones. These are cumulative totals since April, when the financial year starts. Use them to:
 - Check total tax deducted so far against what you expect for the year.
 - Match against your annual tax statement (Form 26AS / AIS) when filing your return.
-
----
 
 ## Monthly checklist
 

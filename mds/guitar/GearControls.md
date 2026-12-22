@@ -1,17 +1,35 @@
+---
+icon: sliders-horizontal
+---
+
 # Controls on the Pacifica 012 Guitar and GA15II Amplifier
 
 This note explains every control on a Yamaha Pacifica 012 electric guitar and a Yamaha GA15II practice amplifier: what each one does, why it changes the sound the way it does, and how to set them together. The last sections give starting settings and a routine for plugging in safely.
-
----
 
 ## How the Sound Gets from String to Speaker
 
 An electric guitar makes almost no sound on its own. The sound is produced in a chain, and every control acts on one link of it:
 
-```text
-string vibrates -> pickup -> guitar volume & tone -> cable -> amp input
-  -> preamp (gain, channel) -> EQ (bass, middle, treble) -> power amp -> speaker
-```
+<flowchart direction="horizontal" title="Signal chain from string to speaker">
+<node-guitar title="Guitar" icon="guitar" color="blue">
+1. String vibrates
+2. Pickup
+3. Guitar volume and tone
+</node-guitar>
+<node-amp title="Amplifier" icon="sliders-horizontal" color="purple">
+1. Input
+2. Preamp (gain, channel)
+3. EQ (bass, middle, treble)
+4. Power amp
+</node-amp>
+<node-speaker title="Speaker" icon="volume-2" color="green">
+Turns the signal back into sound.
+</node-speaker>
+<arrows>
+guitar -> amp : cable
+amp -> speaker
+</arrows>
+</flowchart>
 
 Each link is explained below, starting with the guitar's.
 
@@ -21,8 +39,6 @@ Each link is explained below, starting with the guitar's.
 - The **power amp** raises that signal again, strongly enough to move the speaker cone.
 
 When a sound is wrong, it helps to ask which link is responsible. **Muddiness** is a blurred, boomy sound in which individual notes are hard to pick out. It can come from the guitar's tone knob or from the amp's bass. Too much distortion can come from the amp's gain or from the guitar's volume being high.
-
----
 
 ## The Guitar: Yamaha Pacifica 012
 
@@ -129,8 +145,6 @@ The **output jack** is the socket where the cable plugs into the guitar. It take
 
 The two **strap buttons** are metal pegs on the body that hold a guitar strap. Loop the cable under the strap near the jack, so that a tug on the cable pulls on the strap instead of the jack.
 
----
-
 ## The Amplifier: Yamaha GA15II
 
 The GA15II is a 15-watt practice amplifier with a single 16 cm (about 6.5-inch) speaker. It has two **channels**, which are separate preamp paths with different sounds: a **clean** channel and a **drive** (distorted) channel.
@@ -200,8 +214,6 @@ Yamaha's specifications list an **AUX IN** input, for playing music from another
 
 The power switch turns the amp on and off. The order of switching matters, and is covered in the next section.
 
----
-
 ## Plugging In and Switching On
 
 The GA15II manual instructs setting the volume to 0 before connecting cables or switching the power on or off. The reason is that plugging, unplugging and switching the amp on or off produce sudden voltage changes. At high volume, the speaker reproduces these as a loud pop, which is unpleasant and can strain both the speaker and your ears.
@@ -215,8 +227,6 @@ The GA15II manual instructs setting the volume to 0 before connecting cables or 
 5. Strum and raise the amp's volume to the level you want.
 
 **To finish:** Turn the amp's volumes to 0, switch the amp off, and then unplug the cable.
-
----
 
 ## Starting Settings
 

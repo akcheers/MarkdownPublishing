@@ -1,3 +1,7 @@
+---
+icon: flask-conical
+---
+
 # Choosing a Shampoo for an Oily, Dandruff-Prone Scalp
 
 This note compares shampoos on the Indian market for the hair described in [Hair Profile](Context.md): fine, straight, low-porosity hair on an oily scalp that develops dandruff after about two days. It covers pharmacy (medicated) shampoos, mass-market brands, Indian direct-to-consumer brands and salon brands.
@@ -95,7 +99,7 @@ The final choices, a weekly routine and the reasons for each choice are in [Sham
 
 ## Sources
 
-**Ingredient evidence**
+<reveal label="Ingredient evidence">
 - [Topical ketoconazole for the treatment of androgenetic alopecia: a systematic review (2020)](https://pubmed.ncbi.nlm.nih.gov/31858672/)
 - [Ketoconazole shampoo: effect of long-term use in androgenic alopecia (1998)](https://pubmed.ncbi.nlm.nih.gov/9669136/)
 - [Comparison of ketoconazole, piroctone olamine and zinc pyrithione in men with dandruff (2002)](https://pubmed.ncbi.nlm.nih.gov/12476017/)
@@ -104,8 +108,9 @@ The final choices, a weekly routine and the reasons for each choice are in [Sham
 - [Zinc pyrithione: a topical antimicrobial with complex pharmaceutics](https://pubmed.ncbi.nlm.nih.gov/26885780/)
 - [Follicular penetration of caffeine via a shampoo formulation (2007)](https://pubmed.ncbi.nlm.nih.gov/17396054/)
 - [Does caffeine shampoo work for hair loss? (Patient.info)](https://patient.info/features/skin-conditions/does-caffeine-shampoo-work-for-hair-loss)
+</reveal>
 
-**Product information and prices**
+<reveal label="Product information and prices">
 - [Kérastase India: Symbiose Bain Pureté](https://www.kerastase.in/shop/collections/symbiose/symbiose-bain-purete-anti-dandruff-shampoo/KER_00225.html)
 - [Kérastase: Bain Pureté product page](https://www.kerastase.com/products/symbiose/bain-purete)
 - [Redken: Scalp Relief Dandruff Control Shampoo](https://www.redken.com/products/hair-care/scalp-relief-dandruff-control-shampoo)
@@ -122,3 +127,4 @@ The final choices, a weekly routine and the reasons for each choice are in [Sham
 - [Nykaa: Be Bodywise 1% Ketoconazole](https://www.nykaa.com/be-bodywise-1percent-ketoconazole-dandruff-shampoo/p/6651392)
 - [Flipkart: Minimalist Anti-Dandruff Shampoo 3.5%](https://www.flipkart.com/minimalist-anti-dandruff-shampoo-3-5-100-ml/p/itmcdfbf13c2542a)
 - [The Derma Co: Triple Actives Anti-Dandruff Shampoo](https://thedermaco.com/product/triple-actives-anti-dandruff-shampoo-200ml)
+</reveal>

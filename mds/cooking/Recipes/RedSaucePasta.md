@@ -1,8 +1,12 @@
+---
+icon: utensils
+---
+
 # Red Sauce Pasta
 
 *Red sauce* is a general name for a tomato sauce built on garlic, onion and olive oil. This version teaches the same techniques as penne all'arrabbiata, a Level 1 (Easy) dish in the [cooking progression](../CookingProgression.md): **reducing tomatoes** to concentrate their flavour, and **finishing pasta in the sauce** so the two bind together. Arrabbiata is a close relative that leaves out the onion and uses more chilli.
 
-**Serves:** 2  **Time:** about 35 minutes
+**Serves:** 2 · **Time:** about 35 minutes
 
 ## Ingredients
 
@@ -41,15 +45,35 @@ The pasta water is **salted** because seasoning has to enter the pasta as it abs
 
 ## Method
 
-1. **Prepare the tomatoes.** Crush whole tinned tomatoes by hand or with a fork. If using fresh tomatoes, chop them finely; the skins can stay on for a more rustic sauce.
-2. **Soften the onion.** Heat the 2 tablespoons of oil in the wide pan on medium-low heat. Add the onion and a pinch of salt, which draws out water and helps it soften. Cook for 6–8 minutes, until translucent but not brown.
-3. **Add the garlic and chilli.** Stir for about 1 minute, until the garlic smells fragrant and is barely golden.
-4. **Fry the tomato paste.** Add the paste and stir for 1–2 minutes, until it darkens slightly and the oil turns red.
-5. **Simmer the sauce.** Add the tomatoes, oregano and ¼ teaspoon of salt. Simmer uncovered on medium-low heat for 15–20 minutes, stirring occasionally. Fresh tomatoes hold more water and may need 5–10 minutes longer. The sauce is ready when a spoon drawn across the pan leaves a trail that closes slowly.
-6. **Cook the pasta.** While the sauce simmers, bring 2 litres of water to a boil with about 20 g (1 tablespoon) of salt. Cook the pasta for 2 minutes less than the packet time. Save a mugful of the water before draining.
-7. **Finish in the sauce.** Add the pasta and about 80 ml of the saved water to the sauce. Raise the heat to medium-high and toss for 1–2 minutes, until the sauce coats the pasta. Add more water a splash at a time if it looks dry.
-8. **Add the cheese off the heat.** Take the pan off the heat, wait a few seconds, then stir in the parmesan, basil and remaining teaspoon of oil. Cheese added over high heat can clump, because its proteins tighten and squeeze out fat.
-9. **Taste and serve.** Adjust the salt last, since the pasta water and parmesan are both salty. If the sauce tastes sharp, add the pinch of sugar.
+<steps>
+<step title="Prepare the tomatoes">
+Crush whole tinned tomatoes by hand or with a fork. If using fresh tomatoes, chop them finely; the skins can stay on for a more rustic sauce.
+</step>
+<step title="Soften the onion">
+Heat the 2 tablespoons of oil in the wide pan on medium-low heat. Add the onion and a pinch of salt, which draws out water and helps it soften. Cook for 6–8 minutes, until translucent but not brown.
+</step>
+<step title="Add the garlic and chilli">
+Stir for about 1 minute, until the garlic smells fragrant and is barely golden.
+</step>
+<step title="Fry the tomato paste">
+Add the paste and stir for 1–2 minutes, until it darkens slightly and the oil turns red.
+</step>
+<step title="Simmer the sauce">
+Add the tomatoes, oregano and ¼ teaspoon of salt. Simmer uncovered on medium-low heat for 15–20 minutes, stirring occasionally. Fresh tomatoes hold more water and may need 5–10 minutes longer. The sauce is ready when a spoon drawn across the pan leaves a trail that closes slowly.
+</step>
+<step title="Cook the pasta">
+While the sauce simmers, bring 2 litres of water to a boil with about 20 g (1 tablespoon) of salt. Cook the pasta for 2 minutes less than the packet time. Save a mugful of the water before draining.
+</step>
+<step title="Finish in the sauce">
+Add the pasta and about 80 ml of the saved water to the sauce. Raise the heat to medium-high and toss for 1–2 minutes, until the sauce coats the pasta. Add more water a splash at a time if it looks dry.
+</step>
+<step title="Add the cheese off the heat">
+Take the pan off the heat, wait a few seconds, then stir in the parmesan, basil and remaining teaspoon of oil. Cheese added over high heat can clump, because its proteins tighten and squeeze out fat.
+</step>
+<step title="Taste and serve">
+Adjust the salt last, since the pasta water and parmesan are both salty. If the sauce tastes sharp, add the pinch of sugar.
+</step>
+</steps>
 
 ## Common problems
 

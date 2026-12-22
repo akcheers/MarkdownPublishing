@@ -1,14 +1,16 @@
+---
+icon: guitar
+---
+
 # Guitar Chords: Open, Seventh, Power and Barre Shapes
 
 The chord shapes used in most rock and pop songs, what each type of chord is made of, and how the shapes relate to each other. Applies to electric and acoustic guitar.
-
----
 
 ## How to Read the Diagrams
 
 Each chord is shown as a tab, with the strings from thickest to thinnest going top to bottom in standard tuning:
 
-```
+```text
 e|  <- thinnest string (1st, high E)
 B|
 G|
@@ -21,15 +23,15 @@ E|  <- thickest string (6th, low E)
 - **Fingers:** 1 = index, 2 = middle, 3 = ring, 4 = pinky
 - Strum **all strings except the ones marked `x`**
 
----
-
 ## 1. The Essential Open Chords
 
 **Open chords** use one or more unfretted (open) strings. A **major** or **minor** chord is built from three notes: the **root** (the note it is named after), the **third** and the **fifth**. The third decides the character: a **major third** (four semitones above the root) sounds bright, a **minor third** (three semitones) sounds darker. Several pairs below (E and Em, A and Am, D and Dm) differ by only that one note, which is why their shapes differ by one finger.
 
 ### Em (E minor)
 
-```
+<cards columns="2">
+<card title="Tab">
+```text
 e|--0--
 B|--0--
 G|--0--
@@ -37,14 +39,19 @@ D|--2--   (finger 3)
 A|--2--   (finger 2)
 E|--0--
 ```
-
-<img src="https://chordbank.com/cb4dg/earthy_clo_1_750.png" alt="Chord diagram for Em" width="200" />
+</card>
+<card title="Diagram">
+![Chord diagram for Em](https://chordbank.com/cb4dg/earthy_clo_1_750.png)
+</card>
+</cards>
 
 Strum: all 6 strings.
 
 ### Am (A minor)
 
-```
+<cards columns="2">
+<card title="Tab">
+```text
 e|--0--
 B|--1--   (finger 1)
 G|--2--   (finger 3)
@@ -52,14 +59,19 @@ D|--2--   (finger 2)
 A|--0--
 E|--x--
 ```
-
-<img src="https://chordbank.com/cb4dg/artful_luigi_1_750.png" alt="Chord diagram for Am" width="200" />
+</card>
+<card title="Diagram">
+![Chord diagram for Am](https://chordbank.com/cb4dg/artful_luigi_1_750.png)
+</card>
+</cards>
 
 Strum: 5 strings (skip low E).
 
 ### E (E major)
 
-```
+<cards columns="2">
+<card title="Tab">
+```text
 e|--0--
 B|--0--
 G|--1--   (finger 1)
@@ -67,14 +79,19 @@ D|--2--   (finger 3)
 A|--2--   (finger 2)
 E|--0--
 ```
-
-<img src="https://chordbank.com/cb4dg/earthy_ian_1_750.png" alt="Chord diagram for E" width="200" />
+</card>
+<card title="Diagram">
+![Chord diagram for E](https://chordbank.com/cb4dg/earthy_ian_1_750.png)
+</card>
+</cards>
 
 Strum: all 6 strings. It's the Em shape plus one finger on the G string, 1st fret. That finger raises the open G (the minor third) to G# (the major third).
 
 ### A (A major)
 
-```
+<cards columns="2">
+<card title="Tab">
+```text
 e|--0--
 B|--2--   (finger 3)
 G|--2--   (finger 2)
@@ -82,14 +99,19 @@ D|--2--   (finger 1)
 A|--0--
 E|--x--
 ```
-
-<img src="https://chordbank.com/cb4dg/artful_mae_1_750.png" alt="Chord diagram for A" width="200" />
+</card>
+<card title="Diagram">
+![Chord diagram for A](https://chordbank.com/cb4dg/artful_mae_1_750.png)
+</card>
+</cards>
 
 Strum: 5 strings (skip low E). The three fingers sit side by side on the 2nd fret.
 
 ### D (D major)
 
-```
+<cards columns="2">
+<card title="Tab">
+```text
 e|--2--   (finger 2)
 B|--3--   (finger 3)
 G|--2--   (finger 1)
@@ -97,14 +119,19 @@ D|--0--
 A|--x--
 E|--x--
 ```
-
-<img src="https://chordbank.com/cb4dg/acidic_mel_1_750.png" alt="Chord diagram for D" width="200" />
+</card>
+<card title="Diagram">
+![Chord diagram for D](https://chordbank.com/cb4dg/acidic_mel_1_750.png)
+</card>
+</cards>
 
 Strum: 4 strings (skip low E and A).
 
 ### Dm (D minor)
 
-```
+<cards columns="2">
+<card title="Tab">
+```text
 e|--1--   (finger 1)
 B|--3--   (finger 3)
 G|--2--   (finger 2)
@@ -112,14 +139,19 @@ D|--0--
 A|--x--
 E|--x--
 ```
-
-<img src="https://chordbank.com/cb4dg/acidic_mei_1_750.png" alt="Chord diagram for Dm" width="200" />
+</card>
+<card title="Diagram">
+![Chord diagram for Dm](https://chordbank.com/cb4dg/acidic_mei_1_750.png)
+</card>
+</cards>
 
 Strum: 4 strings.
 
 ### C (C major)
 
-```
+<cards columns="2">
+<card title="Tab">
+```text
 e|--0--
 B|--1--   (finger 1)
 G|--0--
@@ -127,14 +159,19 @@ D|--2--   (finger 2)
 A|--3--   (finger 3)
 E|--x--
 ```
-
-<img src="https://chordbank.com/cb4dg/cagey_dani_1_750.png" alt="Chord diagram for C" width="200" />
+</card>
+<card title="Diagram">
+![Chord diagram for C](https://chordbank.com/cb4dg/cagey_dani_1_750.png)
+</card>
+</cards>
 
 Strum: 5 strings (skip low E). The fingers span three frets across three strings, which is the widest stretch of the open chords. It is usually the slowest one to learn.
 
 ### G (G major)
 
-```
+<cards columns="2">
+<card title="Tab">
+```text
 e|--3--   (finger 3)
 B|--0--
 G|--0--
@@ -142,12 +179,13 @@ D|--0--
 A|--2--   (finger 1)
 E|--3--   (finger 2)
 ```
-
-<img src="https://chordbank.com/cb4dg/notable_cora_1_750.png" alt="Chord diagram for G" width="200" />
+</card>
+<card title="Diagram">
+![Chord diagram for G](https://chordbank.com/cb4dg/notable_cora_1_750.png)
+</card>
+</cards>
 
 Strum: all 6 strings. Some players use fingers 2, 1, 3 and some use 3, 2, 4. Pick whichever makes switching to C and D easier.
-
----
 
 ## 2. Dominant 7th Chords (Bluesy and Rock Flavor)
 
@@ -155,7 +193,9 @@ A **dominant 7th** is a major chord plus a fourth note, the **minor seventh** (t
 
 ### E7
 
-```
+<cards columns="2">
+<card title="Tab">
+```text
 e|--0--
 B|--0--
 G|--1--   (finger 1)
@@ -163,12 +203,17 @@ D|--0--
 A|--2--   (finger 2)
 E|--0--
 ```
-
-<img src="https://chordbank.com/cb4dg/dynamic_ian_1_750.png" alt="Chord diagram for E7" width="200" />
+</card>
+<card title="Diagram">
+![Chord diagram for E7](https://chordbank.com/cb4dg/dynamic_ian_1_750.png)
+</card>
+</cards>
 
 ### A7
 
-```
+<cards columns="2">
+<card title="Tab">
+```text
 e|--0--
 B|--2--   (finger 2)
 G|--0--
@@ -176,12 +221,17 @@ D|--2--   (finger 1)
 A|--0--
 E|--x--
 ```
-
-<img src="https://chordbank.com/cb4dg/artful_dix_1_750.png" alt="Chord diagram for A7" width="200" />
+</card>
+<card title="Diagram">
+![Chord diagram for A7](https://chordbank.com/cb4dg/artful_dix_1_750.png)
+</card>
+</cards>
 
 ### D7
 
-```
+<cards columns="2">
+<card title="Tab">
+```text
 e|--2--   (finger 3)
 B|--1--   (finger 1)
 G|--2--   (finger 2)
@@ -189,12 +239,17 @@ D|--0--
 A|--x--
 E|--x--
 ```
-
-<img src="https://chordbank.com/cb4dg/acidic_luna_1_750.png" alt="Chord diagram for D7" width="200" />
+</card>
+<card title="Diagram">
+![Chord diagram for D7](https://chordbank.com/cb4dg/acidic_luna_1_750.png)
+</card>
+</cards>
 
 ### G7
 
-```
+<cards columns="2">
+<card title="Tab">
+```text
 e|--1--   (finger 1)
 B|--0--
 G|--0--
@@ -202,12 +257,17 @@ D|--0--
 A|--2--   (finger 2)
 E|--3--   (finger 3)
 ```
-
-<img src="https://chordbank.com/cb4dg/notable_cob_1_750.png" alt="Chord diagram for G7" width="200" />
+</card>
+<card title="Diagram">
+![Chord diagram for G7](https://chordbank.com/cb4dg/notable_cob_1_750.png)
+</card>
+</cards>
 
 ### B7
 
-```
+<cards columns="2">
+<card title="Tab">
+```text
 e|--2--   (finger 4)
 B|--0--
 G|--2--   (finger 3)
@@ -215,10 +275,11 @@ D|--1--   (finger 1)
 A|--2--   (finger 2)
 E|--x--
 ```
-
-<img src="https://chordbank.com/cb4dg/bouncy_lois_1_750.png" alt="Chord diagram for B7" width="200" />
-
----
+</card>
+<card title="Diagram">
+![Chord diagram for B7](https://chordbank.com/cb4dg/bouncy_lois_1_750.png)
+</card>
+</cards>
 
 ## 3. Added-Note and Suspended Chords
 
@@ -226,7 +287,9 @@ A **sus** (suspended) chord replaces the third with the **second** (sus2) or the
 
 ### Cadd9: a substitute for C
 
-```
+<cards columns="2">
+<card title="Tab">
+```text
 e|--3--   (finger 4)
 B|--3--   (finger 3)
 G|--0--
@@ -234,14 +297,19 @@ D|--2--   (finger 2)
 A|--3--   (finger 3)
 E|--x--
 ```
-
-<img src="https://chordbank.com/cb4dg/cagey_eli_1_750.png" alt="Chord diagram for Cadd9" width="200" />
+</card>
+<card title="Diagram">
+![Chord diagram for Cadd9](https://chordbank.com/cb4dg/cagey_eli_1_750.png)
+</card>
+</cards>
 
 Written as `x32033`. It contains C, E and G plus D, so it can replace C in most songs. Switching from G is fast because the ring and pinky fingers stay on the 3rd fret of the B and high E strings in both shapes.
 
 ### Asus2
 
-```
+<cards columns="2">
+<card title="Tab">
+```text
 e|--0--
 B|--0--
 G|--2--   (finger 2)
@@ -249,12 +317,17 @@ D|--2--   (finger 3)
 A|--0--
 E|--x--
 ```
-
-<img src="https://chordbank.com/cb4dg/artful_liz_1_750.png" alt="Chord diagram for Asus2" width="200" />
+</card>
+<card title="Diagram">
+![Chord diagram for Asus2](https://chordbank.com/cb4dg/artful_liz_1_750.png)
+</card>
+</cards>
 
 ### Asus4
 
-```
+<cards columns="2">
+<card title="Tab">
+```text
 e|--0--
 B|--3--   (finger 4)
 G|--2--   (finger 2)
@@ -262,12 +335,17 @@ D|--2--   (finger 1)
 A|--0--
 E|--x--
 ```
-
-<img src="https://chordbank.com/cb4dg/artful_meg_1_750.png" alt="Chord diagram for Asus4" width="200" />
+</card>
+<card title="Diagram">
+![Chord diagram for Asus4](https://chordbank.com/cb4dg/artful_meg_1_750.png)
+</card>
+</cards>
 
 ### Dsus2
 
-```
+<cards columns="2">
+<card title="Tab">
+```text
 e|--0--
 B|--3--   (finger 3)
 G|--2--   (finger 1)
@@ -275,12 +353,17 @@ D|--0--
 A|--x--
 E|--x--
 ```
-
-<img src="https://chordbank.com/cb4dg/acidic_meg_1_750.png" alt="Chord diagram for Dsus2" width="200" />
+</card>
+<card title="Diagram">
+![Chord diagram for Dsus2](https://chordbank.com/cb4dg/acidic_meg_1_750.png)
+</card>
+</cards>
 
 ### Dsus4
 
-```
+<cards columns="2">
+<card title="Tab">
+```text
 e|--3--   (finger 4)
 B|--3--   (finger 3)
 G|--2--   (finger 1)
@@ -288,10 +371,11 @@ D|--0--
 A|--x--
 E|--x--
 ```
-
-<img src="https://chordbank.com/cb4dg/acidic_mia_1_750.png" alt="Chord diagram for Dsus4" width="200" />
-
----
+</card>
+<card title="Diagram">
+![Chord diagram for Dsus4](https://chordbank.com/cb4dg/acidic_mia_1_750.png)
+</card>
+</cards>
 
 ## 4. Power Chords: The Heart of Rock and Metal
 
@@ -299,7 +383,9 @@ A **power chord** (written with a 5, as in A5) contains only the root and the fi
 
 ### The movable shape
 
-```
+<cards columns="2">
+<card title="Tab">
+```text
 e|--x--
 B|--x--
 G|--x--
@@ -307,8 +393,11 @@ D|--x--   (finger 4 – optional, adds the octave)
 A|--x--   (finger 3)
 E|--x--   (finger 1 – this is the root)
 ```
-
-<img src="https://chordbank.com/cb4dg/grumpy_ace_5_750.png" alt="Chord diagram for A5 power chord (movable shape, root on 5th fret)" width="200" />
+</card>
+<card title="Diagram">
+![Chord diagram for A5 power chord (movable shape, root on 5th fret)](https://chordbank.com/cb4dg/grumpy_ace_5_750.png)
+</card>
+</cards>
 
 Shape: **index finger** on the low E string at the fret of your root note, **ring finger** two frets higher on the A string, and optionally **pinky** on the D string, also two frets higher.
 
@@ -326,13 +415,11 @@ Shape: **index finger** on the low E string at the fret of your root note, **rin
 
 ### Open power chords
 
-```
+```text
 E5 : 0 2 2 x x x       A5 : x 0 2 2 x x       D5 : x x 0 2 3 x
 ```
 
-**Tip:** Mute the strings you aren't playing by lightly touching them with the fleshy part of your fingers, or the side of your picking hand.
-
----
+> **Tip:** Mute the strings you aren't playing by lightly touching them with the fleshy part of your fingers, or the side of your picking hand.
 
 ## 5. Barre Chords
 
@@ -340,7 +427,9 @@ In a **barre chord** the index finger presses across several strings at one fret
 
 ### F major (mini version)
 
-```
+<cards columns="2">
+<card title="Tab">
+```text
 e|--1--   (finger 1, barre across top two strings)
 B|--1--   (finger 1)
 G|--2--   (finger 2)
@@ -348,14 +437,19 @@ D|--3--   (finger 3)
 A|--x--
 E|--x--
 ```
-
-<img src="https://chordbank.com/cb4dg/agile_lulu_1_750.png" alt="Chord diagram for F (mini)" width="200" />
+</card>
+<card title="Diagram">
+![Chord diagram for F (mini)](https://chordbank.com/cb4dg/agile_lulu_1_750.png)
+</card>
+</cards>
 
 Strum: 4 strings. The index finger barres only the B and high E strings, which takes far less pressure than a full barre and builds the same technique.
 
 ### F major (full barre, E-shape)
 
-```
+<cards columns="2">
+<card title="Tab">
+```text
 e|--1--   (finger 1 barre)
 B|--1--   (finger 1 barre)
 G|--2--   (finger 2)
@@ -363,8 +457,11 @@ D|--3--   (finger 4)
 A|--3--   (finger 3)
 E|--1--   (finger 1 barre)
 ```
-
-<img src="https://chordbank.com/cb4dg/grumpy_lulu_1_750.png" alt="Chord diagram for F (full barre)" width="200" />
+</card>
+<card title="Diagram">
+![Chord diagram for F (full barre)](https://chordbank.com/cb4dg/grumpy_lulu_1_750.png)
+</card>
+</cards>
 
 This is the **E major shape** moved up the neck. Slide it to any fret to get any major chord:
 
@@ -379,7 +476,9 @@ This is the **E major shape** moved up the neck. Slide it to any fret to get any
 
 ### Bm (B minor, A-shape barre)
 
-```
+<cards columns="2">
+<card title="Tab">
+```text
 e|--2--   (finger 1 barre)
 B|--3--   (finger 2)
 G|--4--   (finger 4)
@@ -387,8 +486,11 @@ D|--4--   (finger 3)
 A|--2--   (finger 1 barre)
 E|--x--
 ```
-
-<img src="https://chordbank.com/cb4dg/bestial_sam_2_750.png" alt="Chord diagram for Bm" width="200" />
+</card>
+<card title="Diagram">
+![Chord diagram for Bm](https://chordbank.com/cb4dg/bestial_sam_2_750.png)
+</card>
+</cards>
 
 Written as `x24432`. This is the **Am shape** moved up two frets.
 
@@ -396,9 +498,7 @@ Written as `x24432`. This is the **Am shape** moved up two frets.
 
 Simplified: `x24442`. This is the **A major shape** moved up two frets.
 
-<img src="https://chordbank.com/cb4dg/bestial_skip_2_750.png" alt="Chord diagram for B" width="200" />
-
----
+![Chord diagram for B](https://chordbank.com/cb4dg/bestial_skip_2_750.png)
 
 ## 6. Common Chord Progressions to Practice
 
@@ -416,8 +516,6 @@ Practice switching with these progressions. Use steady downstrokes first, then t
 | **Two-chord** | G – D | Smooth switching |
 | **Power chord riff** | E5 – G5 – A5 – G5 | Classic rock |
 
----
-
 ## 7. Tips for Learning Chords Faster
 
 1. **Start with Em, Am, E, A, D.** Those five alone unlock many songs.
@@ -430,8 +528,6 @@ Practice switching with these progressions. Use steady downstrokes first, then t
 8. **Sore fingertips are normal** for the first 1–2 weeks. Pressing steel strings repeatedly makes the skin form calluses, after which fretting stops hurting.
 9. **Use a metronome** (or a free app) set to 50–60 BPM and change chords on the beat.
 10. **On electric guitar,** try playing clean first before adding distortion. Distortion hides mistakes less than you'd think, and muted strings sound messy.
-
----
 
 ## 8. Suggested Learning Order
 

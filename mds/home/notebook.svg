@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="200" viewBox="0 0 240 200" role="img" aria-label="A smiling notebook surrounded by an egg, a guitar pick, a coin and a droplet">
+  <style>
+    .bob { animation: bob 4s ease-in-out infinite; }
+    .b2 { animation-delay: -1s; }
+    .b3 { animation-delay: -2s; }
+    .b4 { animation-delay: -3s; }
+    .eyes { transform-origin: 120px 92px; animation: blink 5s infinite; }
+    @keyframes bob { 50% { transform: translateY(-9px); } }
+    @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+    @media (prefers-reduced-motion: reduce) { .bob, .eyes { animation: none; } }
+  </style>
+  <ellipse cx="120" cy="184" rx="52" ry="6" fill="#64748b" opacity=".25"/>
+  <!-- notebook -->
+  <rect x="72" y="34" width="98" height="138" rx="12" fill="#4338ca"/>
+  <rect x="82" y="34" width="88" height="132" rx="10" fill="#6366f1"/>
+  <g fill="#e0e7ff"><rect x="64" y="54" width="20" height="7" rx="3.5"/><rect x="64" y="84" width="20" height="7" rx="3.5"/><rect x="64" y="114" width="20" height="7" rx="3.5"/><rect x="64" y="144" width="20" height="7" rx="3.5"/></g>
+  <path d="M146 34h14v34l-7-7-7 7z" fill="#fbbf24"/>
+  <g class="eyes" fill="#fff"><circle cx="109" cy="92" r="6"/><circle cx="139" cy="92" r="6"/></g>
+  <path d="M109 111q15 16 30 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <!-- fried egg -->
+  <g class="bob"><path d="M14 58c-4-16 12-26 24-21 12-9 28 3 23 17 5 13-9 22-21 17-11 7-24 0-26-13z" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><circle cx="37" cy="54" r="9" fill="#f59e0b"/></g>
+  <!-- guitar pick -->
+  <g class="bob b2"><path d="M188 38c12-7 30-7 40 0 5 4-10 38-20 38s-25-34-20-38z" fill="#ec4899"/><path d="M203 48v12m0-12 9-2v11" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="201" cy="60" r="3" fill="#fff"/><circle cx="210" cy="57" r="3" fill="#fff"/></g>
+  <!-- rupee coin -->
+  <g class="bob b3"><circle cx="34" cy="134" r="19" fill="#f59e0b"/><circle cx="34" cy="134" r="14" fill="#fcd34d"/><path d="M28 127h12M28 132h12M29 127c10 0 10 9 0 9l8 7" fill="none" stroke="#92400e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <!-- droplet -->
+  <g class="bob b4"><path d="M206 108c9 13 15 20 15 29a15 15 0 0 1-30 0c0-9 6-16 15-29z" fill="#38bdf8"/><path d="M199 138a8 8 0 0 0 6 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+</svg>

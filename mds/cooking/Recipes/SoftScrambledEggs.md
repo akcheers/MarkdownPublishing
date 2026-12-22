@@ -1,8 +1,12 @@
+---
+icon: egg-fried
+---
+
 # Soft Scrambled Eggs on Toast
 
 Level 1 (Easy) in the [cooking progression](../CookingProgression.md). The technique being learned is **heat control**: keeping eggs below the temperature at which their proteins tighten and squeeze out water.
 
-**Serves:** 1  **Time:** about 10 minutes
+**Serves:** 1 · **Time:** about 10 minutes
 
 ## Ingredients
 
@@ -30,13 +34,29 @@ Soft scrambled eggs keep the whole mixture in the lower part of that range:
 
 ## Method
 
-1. **Start the toast.** Toast the bread so it is ready when the eggs are; the eggs wait for nothing. Butter it as soon as it comes out.
-2. **Beat the eggs.** Crack the eggs into a bowl, add a pinch of salt (about ¼ teaspoon) and the milk or cream if using. Beat with a fork until the yolks and whites are fully combined and no streaks of white remain. Unmixed white sets faster than the rest and leaves rubbery bits.
-3. **Heat the pan gently.** Put the pan on low to medium-low heat with half the butter. The butter should melt and foam slightly but not sizzle or brown. If it browns, the pan is too hot: take it off the heat for a moment.
-4. **Add the eggs and stir.** Pour in the eggs. Stir continuously with the spatula, sweeping the bottom and sides of the pan, so set egg is pulled into the liquid.
-5. **Manage the heat.** After 1–2 minutes the eggs will start to thicken into small curds. If they set quickly or stick to the bottom, lift the pan off the heat for 10–15 seconds while stirring, then return it. Moving the pan on and off the heat is the main way of controlling the temperature.
-6. **Finish with butter.** When the eggs are mostly set but still glossy and slightly runny, like a thick custard, take the pan off the heat and stir in the remaining cold butter. This takes about 3–5 minutes in total.
-7. **Serve immediately.** Spoon the eggs onto the toast, add pepper and the chives, and taste for salt. The eggs firm up within a minute from carryover cooking, so they should be plated as soon as they come off the heat.
+<steps>
+<step title="Start the toast">
+Toast the bread so it is ready when the eggs are; the eggs wait for nothing. Butter it as soon as it comes out.
+</step>
+<step title="Beat the eggs">
+Crack the eggs into a bowl, add a pinch of salt (about ¼ teaspoon) and the milk or cream if using. Beat with a fork until the yolks and whites are fully combined and no streaks of white remain. Unmixed white sets faster than the rest and leaves rubbery bits.
+</step>
+<step title="Heat the pan gently">
+Put the pan on low to medium-low heat with half the butter. The butter should melt and foam slightly but not sizzle or brown. If it browns, the pan is too hot: take it off the heat for a moment.
+</step>
+<step title="Add the eggs and stir">
+Pour in the eggs. Stir continuously with the spatula, sweeping the bottom and sides of the pan, so set egg is pulled into the liquid.
+</step>
+<step title="Manage the heat">
+After 1–2 minutes the eggs will start to thicken into small curds. If they set quickly or stick to the bottom, lift the pan off the heat for 10–15 seconds while stirring, then return it. Moving the pan on and off the heat is the main way of controlling the temperature.
+</step>
+<step title="Finish with butter">
+When the eggs are mostly set but still glossy and slightly runny, like a thick custard, take the pan off the heat and stir in the remaining cold butter. This takes about 3–5 minutes in total.
+</step>
+<step title="Serve immediately">
+Spoon the eggs onto the toast, add pepper and the chives, and taste for salt. The eggs firm up within a minute from carryover cooking, so they should be plated as soon as they come off the heat.
+</step>
+</steps>
 
 ## Doneness
 

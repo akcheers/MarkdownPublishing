@@ -1,3 +1,7 @@
+---
+icon: rss
+---
+
 # Following Practical AI Tooling for Developers
 
 This note covers where concrete, usable AI tools and techniques for software work first become visible, how to filter that stream, and how to turn awareness into working skill. It deliberately excludes research theory and corporate announcements; the focus is the layer of tools, workflows and patterns an engineer can adopt this week.
@@ -6,10 +10,20 @@ This note covers where concrete, usable AI tools and techniques for software wor
 
 A new developer tool typically moves through a predictable sequence:
 
-1. **Release.** The author pushes a repository, posts a changelog entry, or writes a short announcement on their own blog or social account.
-2. **Practitioner trial.** Engineers who try things early write about what worked, what broke and how they used it on real tasks.
-3. **Aggregation.** Link sites, forums and curated newsletters pick up the practitioner write-ups.
-4. **Mainstream coverage.** Tech press, general newsletters and conference keynotes mention it, usually weeks or months later and with less detail.
+<steps>
+<step title="Release">
+The author pushes a repository, posts a changelog entry, or writes a short announcement on their own blog or social account.
+</step>
+<step title="Practitioner trial">
+Engineers who try things early write about what worked, what broke and how they used it on real tasks.
+</step>
+<step title="Aggregation">
+Link sites, forums and curated newsletters pick up the practitioner write-ups.
+</step>
+<step title="Mainstream coverage">
+Tech press, general newsletters and conference keynotes mention it, usually weeks or months later and with less detail.
+</step>
+</steps>
 
 Most people who feel "behind" are reading at stage 4. The useful position is stages 2–3: early enough to matter, but after someone has done the first round of filtering. Stage 1 on its own is too noisy, because most releases are demos that never become usable.
 

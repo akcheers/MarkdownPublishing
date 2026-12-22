@@ -1,8 +1,10 @@
+---
+icon: music
+---
+
 # How to Read Guitar Tablature (Tabs)
 
 Guitar tablature (tabs) is a visual notation system that shows you **where** to place your fingers on the fretboard rather than which musical notes to play.
-
----
 
 ## 1. The Lines (Strings)
 
@@ -18,10 +20,7 @@ G |-------------------------------|  <-- 3rd string
 D |-------------------------------|  <-- 4th string
 A |-------------------------------|  <-- 5th string
 E |-------------------------------|  <-- 6th string (Thickest / Low E)
-
 ```
-
----
 
 ## 2. The Numbers (Frets)
 
@@ -44,10 +43,7 @@ E |-3---------------3---|
     ^   ^   ^   ^   ^
     Play single notes   Strum together
     one by one          (Chord)
-
 ```
-
----
 
 ## 3. Common Technique Symbols
 
@@ -74,10 +70,7 @@ G |---5h7---7p5---5/7\5---7b9r7---7~~~--|
 D |-------------------------------------|
 A |-------------------------------------|
 E |-------------------------------------|
-
 ```
-
----
 
 ## 4. Limitations of Tabs
 

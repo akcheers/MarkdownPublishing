@@ -1,3 +1,7 @@
+---
+icon: clipboard-list
+---
+
 # Monthly AI Tooling Newsletter: Instructions for Agents
 
 This file tells an agent how to produce the monthly newsletter when asked ("create the monthly newsletter", "make the newsletter for November", and similar). Follow it step by step. The goal is a single Markdown issue that collects every post from the tracked sources in one calendar month that is useful to a working engineer in the areas below, with each post distilled into a summary readable in about two minutes and a link to the original.
@@ -121,6 +125,10 @@ Each entry is a **two-minute read: about 250–400 words**. A short source post 
 ### Structure of the issue
 
 ```markdown
+---
+icon: newspaper
+---
+
 # AI Tooling for Engineers: <Month YYYY>
 
 <One paragraph: the period covered, number of entries, and the two or three
@@ -153,7 +161,7 @@ architectures.>
 <Takeaway: what an engineer could do or evaluate differently, and under what
 conditions it applies. Include limitations the author notes.>
 
-**Read the full post:** [<Post title>](<url>)
+**Read the full post:** [<Post title>](<url>)  
 **Also:** [<Discussion or related post>](<url>)   (optional)
 
 ## Backend, microservices and APIs

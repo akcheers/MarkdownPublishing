@@ -1,3 +1,7 @@
+---
+icon: clipboard-list
+---
+
 # Hair Profile
 
 This note records my hair type and the evidence for it. Later haircare notes build on it, so each conclusion below explains its reasoning. If my hair or routine changes, I can then check whether a conclusion still holds.
@@ -6,12 +10,12 @@ This note records my hair type and the evidence for it. Later haircare notes bui
 
 | Property | Classification | Confidence |
 |---|---|---|
-| Curl pattern | Straight (Type 1A) | High |
-| Strand thickness | Fine | High |
-| Density | Medium to high | Medium |
-| Porosity | Low (probably) | Medium |
-| Scalp | Oily, prone to dandruff | High |
-| Condition of lengths | Healthy, slightly dry in places | High |
+| Curl pattern | Straight (Type 1A) | <pill green>High</pill> |
+| Strand thickness | Fine | <pill green>High</pill> |
+| Density | Medium to high | <pill yellow>Medium</pill> |
+| Porosity | Low (probably) | <pill yellow>Medium</pill> |
+| Scalp | Oily, prone to dandruff | <pill green>High</pill> |
+| Condition of lengths | Healthy, slightly dry in places | <pill green>High</pill> |
 | Chemical history | Occasional black root dye (ammonia-free) | — |
 
 Put briefly: **fine, straight hair with low porosity on an oily scalp that is prone to dandruff.** The scalp, rather than the lengths, sets most of the routine.

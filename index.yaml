@@ -1,6 +1,10 @@
 site_name: PERSONAL NOTES
+icon: notebook-pen
+theme: default
+accent: indigo
 
 nav:
+  Home: mds/home/Home.md
   Budgeting:
     Budgeting: mds/budgeting/budgeting.md
   Cooking:
