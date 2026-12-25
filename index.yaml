@@ -29,6 +29,19 @@ nav:
     National Budget: mds/economics/NationalBudget.md
   Fitness:
     Muscle Groups and Cardio: mds/fitness/MuscleGroups.md
+    Muscles Used in Distance Running: mds/fitness/RunningMuscleGroups.md
+    Strength Exercises for Distance Runners: mds/fitness/RunningStrengthExercises.md
+    Exercises for Preventing Running Injuries: mds/fitness/RunningInjuryPrevention.md
+    Exercises:
+      Gym Exercises for Full-Body Strength: mds/fitness/exercises/FullBodyGymExercises.md
+      Full-Body Strength (Illustrated): mds/fitness/exercises/FullBodyGymExercisesIllustrated.md
+      Gym Exercises for Distance Running: mds/fitness/exercises/RunningGymExercises.md
+      Distance Running (Illustrated): mds/fitness/exercises/RunningGymExercisesIllustrated.md
+    Research:
+      Choosing Strength Exercises: mds/fitness/research/StrengthExerciseResearch.md
+      Running Muscles: mds/fitness/research/RunningMuscleResearch.md
+      Strength Training and Running Performance: mds/fitness/research/RunningStrengthResearch.md
+      Running Injuries: mds/fitness/research/RunningInjuryResearch.md
   Guitar:
     Reading Tablature: mds/guitar/init.md
     Chords: mds/guitar/chords.md
