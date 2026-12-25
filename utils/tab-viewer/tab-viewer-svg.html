@@ -2,79 +2,240 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tab Viewer (SVG)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tab Viewer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6e5b'/%3E%3Cpath d='M5 10h22M5 16h22M5 22h22' stroke='%23fff' stroke-opacity='.55' stroke-width='1.6'/%3E%3Ccircle cx='12' cy='16' r='4' fill='%23fff'/%3E%3Ccircle cx='21' cy='10' r='4' fill='%23fff'/%3E%3C/svg%3E">
 <style>
   :root {
-    --bg: #fbfaf7; --panel: #ffffff; --border: #e3e0d8;
-    --fg: #1d1d1f; --muted: #86868b; --line: #9c988f; --staff: #c4c0b7;
-    --accent: #b4432b; --chord: #2a5d9f; --tag: #ece6d8; --hl: rgba(42, 93, 159, .08);
+    color-scheme: light;
+    --bg: #ffffff; --chrome: #f3f6f5; --raised: #ffffff; --border: #d9e0dd; --hover: #e6ecea;
+    --fg: #15201c; --muted: #586660; --line: #84918c; --staff: #c0cac6;
+    --accent: #0b6e5b; --on-accent: #ffffff; --accent-soft: #dcefe9;
+    --tech: #b8432a; --track: #c9d2ce; --danger: #a8321c;
+    --shadow: 0 1px 2px rgb(15 35 28 / .08), 0 12px 32px rgb(15 35 28 / .16);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #161616; --panel: #1e1e1e; --border: #333;
-      --fg: #ece9e4; --muted: #8d8b86; --line: #77746e; --staff: #4a4844;
-      --accent: #ff8a6b; --chord: #8ab4f8; --tag: #2c2a26; --hl: rgba(138, 180, 248, .10);
+      color-scheme: dark;
+      --bg: #121715; --chrome: #1a211e; --raised: #222a27; --border: #313c38; --hover: #2b3531;
+      --fg: #e7edea; --muted: #9aa8a2; --line: #6f7d77; --staff: #3d4945;
+      --accent: #62d0b4; --on-accent: #06231c; --accent-soft: #1d3a33;
+      --tech: #ff9b80; --track: #3a4642; --danger: #ff9b80;
+      --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 12px 32px rgb(0 0 0 / .5);
     }
   }
+
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
-
-  header {
-    position: sticky; top: 0; z-index: 2;
-    background: var(--panel); border-bottom: 1px solid var(--border);
-    padding: 10px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px;
+  [hidden] { display: none !important; }
+  html { scrollbar-gutter: stable; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 14px/1.45 "Segoe UI Variable Text", system-ui, -apple-system, "Segoe UI", sans-serif;
   }
-  header label { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); white-space: nowrap; }
-  header select, header button { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; }
-  header button { cursor: pointer; }
-  header button:hover:not(:disabled) { border-color: var(--muted); }
-  #trackSel { max-width: 380px; }
-  #tabSel { max-width: 260px; }
-  .grow { flex: 1; }
+  button, input { font: inherit; color: inherit; }
+  button { background: none; border: 0; padding: 0; cursor: pointer; border-radius: 8px; touch-action: manipulation; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ico { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .chev { width: 16px; height: 16px; color: var(--muted); }
+  code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .93em; }
 
-  main { padding: 18px 20px 60px; }
-  #info h1 { font-size: 20px; margin: 0 0 4px; font-weight: 650; }
-  #info .meta { color: var(--muted); margin-bottom: 14px; }
-  #errors { color: var(--accent); white-space: pre-wrap; margin-bottom: 12px; }
-  #empty { border: 2px dashed var(--border); border-radius: 12px; padding: 48px 24px; text-align: center; color: var(--muted); max-width: 640px; margin: 40px auto; }
-  #empty strong { color: var(--fg); }
-  #empty .sounds { font-size: 13px; text-align: left; margin-top: 22px; }
-  #empty a { color: var(--chord); }
-  #soundSel { max-width: 300px; }
-  #soundDel { padding: 4px 7px; }
-  body.dragging main { outline: 2px dashed var(--chord); outline-offset: -6px; }
-  #out { width: 100%; position: relative; }
+  /* ---- Top bar ---- */
+  #bar {
+    position: sticky; top: 0; z-index: 3; height: 56px; padding: 0 16px;
+    display: flex; align-items: center; gap: 4px;
+    background: var(--chrome); border-bottom: 1px solid var(--border);
+  }
+  #bar h1 { margin: 0; flex: 0 1 auto; min-width: 0; font-size: 17px; font-weight: 650; letter-spacing: -.01em; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 10px; min-width: 0; white-space: nowrap; }
+  .btn:hover, .btn[aria-expanded="true"] { background: var(--hover); }
+  .btn:disabled { background: none; cursor: default; }
+  .btn:disabled .chev { display: none; }
+  .btn > span { overflow: hidden; text-overflow: ellipsis; }
+  #songBtn { max-width: 100%; }
+  #trackBtn { flex: 0 1 auto; }
+  #facts #trackBtn { height: 32px; margin-left: -10px; color: var(--fg); font-weight: 600; max-width: calc(100% + 10px); }
+  .spacer { flex: 1; }
 
-  /* Player */
-  .break { flex-basis: 100%; height: 0; }
-  #player { display: contents; }
-  #playBtn { min-width: 86px; font-weight: 600; }
-  #playBtn.on { background: var(--chord); color: var(--bg); border-color: var(--chord); }
-  #time { font-variant-numeric: tabular-nums; color: var(--muted); min-width: 92px; }
-  #sndStatus { color: var(--muted); }
-  #sndStatus.warn { color: var(--accent); }
+  /* ---- Sheet ---- */
+  main { max-width: 1680px; margin: 0 auto; padding: 20px 24px 180px; }
+  #facts { margin: 0 0 18px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 2px 20px; align-items: center; }
+  #factList { display: contents; }
+  #facts strong { color: var(--fg); font-weight: 600; }
+  #printTitle { display: none; }
+  #out { position: relative; isolation: isolate; }
+
+  /* The playhead sits behind the drawing, so fret numbers stay readable as it passes them. */
   #cursor {
-    position: absolute; left: 0; top: 0; width: 2px; pointer-events: none; display: none;
-    background: var(--accent); border-radius: 1px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
-    will-change: transform;
+    position: absolute; z-index: -1; left: 0; top: 0; width: 3px; border-radius: 2px;
+    background: var(--accent); pointer-events: none; display: none; will-change: transform;
   }
+  #cursor::before { content: ""; position: absolute; left: -3px; top: -4px; width: 9px; height: 9px; border-radius: 50%; background: inherit; }
+
+  /* ---- First screen: no song open ---- */
+  #home { max-width: 520px; margin: 6vh auto 0; }
+  #home h2 { font-size: 24px; line-height: 1.25; letter-spacing: -.015em; font-weight: 650; margin: 0 0 6px; }
+  #home p { margin: 0 0 20px; color: var(--muted); }
+  #home ul { border: 1px solid var(--border); border-radius: 12px; padding: 6px; margin-bottom: 20px; }
+  .solid { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; background: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .solid.quiet { background: none; color: var(--fg); border: 1px solid var(--border); }
+  .solid.quiet:hover { background: var(--hover); }
+  .solid:hover { background: color-mix(in srgb, var(--accent) 88%, var(--fg)); }
+
+  /* ---- Player dock ---- */
+  #dock {
+    position: fixed; z-index: 3; left: 0; right: 0; bottom: 0;
+    padding: 10px 20px calc(10px + env(safe-area-inset-bottom));
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 24px;
+    background: var(--chrome); border-top: 1px solid var(--border);
+  }
+  .group { display: flex; align-items: center; gap: 6px; }
+  .icon-btn { width: 40px; height: 40px; display: inline-grid; place-items: center; }
+  .icon-btn:hover:not(:disabled) { background: var(--hover); }
+  .icon-btn:disabled { opacity: .4; cursor: default; }
+  #playBtn { width: 48px; height: 48px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; }
+  #playBtn:hover { background: color-mix(in srgb, var(--accent) 88%, var(--fg)); }
+  #playBtn .ico { width: 24px; height: 24px; fill: currentColor; stroke: none; }
+  #playBtn .spin { display: none; width: 22px; height: 22px; border-radius: 50%; border: 2.5px solid currentColor; border-right-color: transparent; animation: spin .8s linear infinite; }
+  #playBtn .pause, #playBtn.on .play, #playBtn.busy .ico { display: none; }
+  #playBtn.on .pause, #playBtn.busy .spin { display: block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .now-row { display: flex; align-items: center; gap: 12px; height: 28px; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  #loopBtn { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 8px; flex: none; }
+  #loopBtn .ico { width: 16px; height: 16px; }
+  #loopBtn:hover { background: var(--hover); }
+  #loopBtn[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  #sectionBtn { height: 28px; padding: 0 6px; margin-left: -6px; gap: 4px; color: var(--fg); font-weight: 600; }
+  #time { margin-left: auto; }
+  #time b { color: var(--fg); font-weight: 600; }
+
+  #seek { position: relative; height: 24px; cursor: pointer; touch-action: none; border-radius: 6px; }
+  #seek > * { --mid: calc(50% - 3px); }
+  #seekLoop { position: absolute; top: calc(50% - 9px); height: 18px; border-radius: 5px; background: color-mix(in srgb, var(--accent) 28%, transparent); }
+  #seekTrack { position: absolute; left: 0; right: 0; top: var(--mid); height: 6px; border-radius: 3px; overflow: hidden; background: var(--track); }
+  #seekFill { position: absolute; inset: 0; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
+  #seekTrack i { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--chrome); }
+  #seekThumb { position: absolute; top: calc(50% - 7px); left: 0; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--accent); border: 2px solid var(--chrome); }
+  #seekTip {
+    position: absolute; bottom: 30px; left: 0; transform: translateX(-50%); padding: 4px 8px; border-radius: 6px;
+    background: var(--fg); color: var(--bg); font-size: 12px; white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums;
+  }
+
+  .stepper { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 10px; background: var(--raised); }
+  .stepper button { height: 38px; }
+  .stepper .icon-btn { width: 36px; }
+  .stepper .icon-btn .ico { width: 16px; height: 16px; }
+  #speedVal { line-height: 1.15; }
+  #speedVal small { display: block; font-size: 11px; font-weight: 400; color: var(--muted); }
+  .stepper .val { min-width: 56px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+  button.val:hover { background: var(--hover); }
+  #soundBtn { max-width: 170px; }
+
+  input[type="range"] { appearance: none; width: 96px; height: 24px; margin: 0; background: none; cursor: pointer; --v: 80%; }
+  input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--accent) var(--v), var(--track) var(--v)); }
+  input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--accent) var(--v), var(--track) var(--v)); }
+  input[type="range"]::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: var(--accent); border: 2px solid var(--chrome); }
+  input[type="range"]::-moz-range-thumb { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); border: 2px solid var(--chrome); }
+
+  /* Messages and the way back to the playhead, stacked just above the dock */
+  #float {
+    position: fixed; z-index: 5; left: 16px; right: 16px; bottom: calc(var(--dock-h, 0px) + 16px);
+    display: flex; flex-direction: column; align-items: center; gap: 10px; pointer-events: none;
+  }
+  #float > * { pointer-events: auto; }
+  #backBtn { height: 40px; padding: 0 16px; border-radius: 20px; background: var(--accent); color: var(--on-accent); font-weight: 600; box-shadow: var(--shadow); }
+
+  /* ---- Menus and panels ---- */
+  [popover] {
+    position: fixed; inset: auto; margin: 0; padding: 6px; border: 1px solid var(--border); border-radius: 12px;
+    background: var(--raised); color: var(--fg); box-shadow: var(--shadow);
+    min-width: 200px; max-width: min(400px, calc(100vw - 16px)); max-height: min(520px, calc(100dvh - 160px)); overflow: auto; overscroll-behavior: contain;
+  }
+  ul.menu { list-style: none; margin: 0; padding: 0; }
+  ul.menu li { display: flex; align-items: center; }
+  ul.menu .item { flex: 1; min-width: 0; min-height: 38px; padding: 6px 10px; display: flex; align-items: center; gap: 10px; text-align: left; }
+  ul.menu .item:hover { background: var(--hover); }
+  ul.menu .item[aria-current="true"] { background: var(--accent-soft); font-weight: 600; }
+  ul.menu .lbl { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  ul.menu .det { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+  .foot { border-top: 1px solid var(--border); margin: 6px -6px 0; padding: 6px 6px 0; }
+  .foot .btn { width: 100%; }
+  .panel { padding: 16px; width: 320px; }
+  .panel h2 { font-size: 14px; font-weight: 650; margin: 0 0 10px; }
+  .panel h2:not(:first-child) { margin-top: 20px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 40px; }
+  .row + .row { margin-top: 10px; }
+  .row small { display: block; color: var(--muted); font-size: 12.5px; }
+  .switch { appearance: none; flex: none; width: 40px; height: 24px; margin: 0; border-radius: 12px; background: var(--line); position: relative; cursor: pointer; transition: background .15s; }
+  .switch::before { content: ""; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .15s; }
+  .switch:checked { background: var(--accent); }
+  .switch:checked::before { transform: translateX(16px); }
+  .symbols, .keys { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; align-items: center; margin: 0; }
+  .symbols dt, .keys dt { display: flex; gap: 4px; }
+  .symbols dd, .keys dd { margin: 0; }
+  .symbols svg { display: block; overflow: visible; }
+  kbd { font-family: inherit; font-weight: 600; font-size: 12px; line-height: 1; min-width: 24px; padding: 5px 7px; text-align: center; border: 1px solid var(--border); border-radius: 6px; background: var(--chrome); }
+  .help { padding: 10px; color: var(--muted); max-width: 340px; }
+  .help p { margin: 0 0 8px; }
+  .help a { color: var(--accent); }
+
+  /* ---- Messages, drag and drop ---- */
+  #toast {
+    max-width: 560px; padding: 6px 6px 6px 16px; display: flex; align-items: center; gap: 10px;
+    background: var(--raised); border: 1px solid var(--danger); border-radius: 12px; box-shadow: var(--shadow); white-space: pre-line;
+  }
+  #toast.info { border-color: var(--border); }
+  #drop { position: fixed; inset: 0; z-index: 6; display: none; place-items: center; background: color-mix(in srgb, var(--bg) 88%, transparent); pointer-events: none; }
+  #drop div { padding: 32px 48px; border: 2px dashed var(--accent); border-radius: 16px; font-size: 18px; font-weight: 600; }
+  body.dragging #drop { display: grid; }
+
+  @media (max-width: 1000px) {
+    #volBox input { display: none; }
+    #dock { gap: 16px; }
+  }
+  @media (max-width: 760px) {
+    #bar { padding: 0 6px; }
+    #bar .right span { display: none; }
+    #bar .right .btn { width: 44px; justify-content: center; }
+    main { padding: 14px 12px 190px; }
+    #dock { grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; padding: 6px 12px calc(8px + env(safe-area-inset-bottom)); }
+    #now { grid-column: 1 / -1; order: -1; }
+    #tools { justify-content: flex-end; }
+    #volBox { display: none; }
+    #loopBtn span, #barAll { display: none; }
+    [popover] { left: 8px !important; right: 8px !important; width: auto; max-width: none; }
+  }
+  /* Touch screens of any size: larger targets, and nothing about keyboards or dropping files */
+  @media (pointer: coarse) {
+    #toStart, .stepper button, .btn { height: 44px; }
+    #toStart, .stepper .icon-btn, #muteBtn, #toastClose { width: 44px; }
+    .stepper .val { min-width: 48px; }
+    .now-row, #sectionBtn, #loopBtn { height: 40px; }
+    #loopBtn { min-width: 40px; justify-content: center; }
+    #seek { height: 36px; margin-top: -6px; }
+    #seekTip { bottom: 40px; }
+    #facts #trackBtn { height: 44px; }
+    ul.menu .item { min-height: 44px; }
+    .mouse { display: none !important; }
+  }
+  /* Short windows, such as a phone on its side: give the height to the music */
+  @media (max-height: 480px) {
+    #bar { position: static; height: 48px; }
+    main { padding-top: 8px; padding-bottom: 90px; }
+    #facts { margin-bottom: 8px; }
+    #dock { padding-top: 2px; padding-bottom: calc(2px + env(safe-area-inset-bottom)); }
+    #playBtn { width: 44px; height: 44px; }
+    .now-row, #sectionBtn, #loopBtn { height: 28px; }
+    #seek { height: 28px; margin-top: 0; }
+    [popover] { max-height: calc(100dvh - 80px); }
+  }
+  @media (max-width: 359px) { #barNo { display: none; } #soundName { display: none; } #tools { gap: 2px; } }
+  @media (prefers-reduced-motion: reduce) { *, ::before { transition: none !important; } #playBtn .spin { animation-duration: 2s; } }
+
+  /* ---- The drawing ---- */
+  /* Lines outside the window are not painted, which keeps playback smooth. This also clips anything drawn outside a line's box. */
+  svg.system { display: block; margin: 0 0 8px; content-visibility: auto; }
   svg.system [data-m] { cursor: pointer; }
-
-  #legend { color: var(--muted); margin-top: 24px; border-top: 1px solid var(--border); padding-top: 12px; display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; }
-  #legend span { display: inline-flex; align-items: center; gap: 6px; }
-  #legend svg { overflow: visible; }
-
-  @media print {
-    header, #legend, #empty { display: none !important; }
-    main { padding: 0; }
-    svg.system { break-inside: avoid; }
-  }
-</style>
-
-<!-- Styles for the drawing itself. Kept separate so "Download SVG" can embed them in the file. -->
-<style id="svgStyle">
-  svg.system { display: block; margin: 0 0 4px; overflow: visible; }
   .st   { stroke: var(--staff); stroke-width: 1; }
   .bar  { stroke: var(--line); stroke-width: 1.2; }
   .barT { fill: var(--line); }
@@ -83,27 +244,44 @@
   .fn.tie   { fill: var(--muted); }
   .fn.grace { font-size: 9px; }
   .dead { color: var(--fg); }
-  .tech { stroke: var(--accent); fill: none; stroke-width: 1.2; stroke-linecap: round; }
-  .techT { fill: var(--accent); font: 700 8.5px Arial, sans-serif; }
+  .now .ko { fill: var(--accent); rx: 3px; }
+  .now .fn { fill: var(--on-accent); }
+  .now .dead { color: var(--on-accent); }
+  .tech { stroke: var(--tech); fill: none; stroke-width: 1.2; stroke-linecap: round; }
+  .techT { fill: var(--tech); font: 700 10px Arial, sans-serif; }
   .tieArc { stroke: var(--muted); fill: none; stroke-width: 1; }
   .stem { stroke: var(--fg); stroke-width: 1.1; }
   .beam, .dot { fill: var(--fg); }
   .sym  { color: var(--fg); }
-  .pick { color: var(--chord); }
+  .pick { color: var(--muted); }
   .tup  { fill: var(--muted); font: 600 9px Arial, sans-serif; }
   .tupB { stroke: var(--muted); fill: none; stroke-width: 1; }
   .hairpin { stroke: var(--muted); fill: none; stroke-width: 1.1; }
-  .note-text { fill: var(--muted); font: italic 500 11px Georgia, "Times New Roman", serif; }
-  .chord { fill: var(--chord); font: 700 12px system-ui, -apple-system, "Segoe UI", sans-serif; }
-  .barNo { fill: var(--muted); font: 500 9px system-ui, -apple-system, "Segoe UI", sans-serif; }
-  .tag rect { fill: var(--tag); }
-  .tag text { fill: var(--fg); font: 700 11px system-ui, -apple-system, "Segoe UI", sans-serif; }
-  .clef { fill: var(--fg); font-family: Georgia, "Times New Roman", serif; font-weight: 700; opacity: .8; }
-  .tun  { fill: var(--muted); font: 600 9px system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .note-text { fill: var(--muted); font: italic 400 11px system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .chord { fill: var(--accent); font: 700 12px system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .barNo { fill: var(--muted); font: 500 10.5px system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .tag rect { fill: var(--fg); }
+  .tag text { fill: var(--bg); font: 700 11px system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .clef { fill: var(--muted); font-family: Georgia, "Times New Roman", serif; font-weight: 700; }
+  .tun  { fill: var(--muted); font: 600 10px system-ui, -apple-system, "Segoe UI", sans-serif; }
   .sig  { fill: var(--fg); font: 800 19px Georgia, "Times New Roman", serif; }
   .dyn  { fill: var(--muted); font: italic 700 11px Georgia, "Times New Roman", serif; }
   .hl { fill: transparent; }
-  .hl:hover { fill: var(--hl); }
+  @media (hover: hover) { .hl:hover { fill: color-mix(in srgb, var(--accent) 12%, transparent); } }
+
+  @media print {
+    :root {
+      color-scheme: light;
+      --bg: #fff; --fg: #000; --muted: #555; --line: #777; --staff: #bbb; --accent: #0b6e5b; --tech: #b8432a;
+    }
+    #bar, #dock, #home, #cursor, #float, [popover] { display: none !important; }
+    main { padding: 0; max-width: none; }
+    #printTitle { display: block; font-size: 20px; margin: 0 0 4px; }
+    svg.system { break-inside: avoid; max-width: 100%; height: auto; content-visibility: visible; }
+    .now .ko { fill: var(--bg); }
+    .now .fn { fill: var(--fg); }
+    .now .dead { color: var(--fg); }
+  }
 </style>
 </head>
 <body>
@@ -145,84 +323,135 @@
 
     <!-- Dead (muted) note -->
     <symbol id="dead-x" viewBox="0 0 8 8"><path d="M1,1 L7,7 M7,1 L1,7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <!-- Interface icons -->
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4.2" height="14" rx="1"/><rect x="13.8" y="5" width="4.2" height="14" rx="1"/></symbol>
+    <symbol id="i-start" viewBox="0 0 24 24"><path d="M6 5v14M19 6v12l-9-6z"/></symbol>
+    <symbol id="i-loop" viewBox="0 0 24 24"><path d="M17 3l3 3-3 3M20 6H8a4 4 0 0 0-4 4v1M7 21l-3-3 3-3M4 18h12a4 4 0 0 0 4-4v-1"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-view" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.5 2.6c-.8.4-1.1.9-1.1 1.7M12 16.8v.1"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M3 18V6a1 1 0 0 1 1-1h5l2 2.5h8a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/></symbol>
+    <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 12h2M7.500 8v8M12 4.500v15M16.500 8v8M19 12h2"/></symbol>
   </defs>
 </svg>
 
-<header>
-  <button id="openBtn" type="button">Open JSON…</button>
-  <input id="fileInput" type="file" accept=".json,application/json" multiple hidden>
-  <label id="tabPick" hidden>Tab <select id="tabSel" title="Tab files in the tabs folder next to this page"></select></label>
-  <label>Track <select id="trackSel" disabled></select></label>
-  <label>Spacing
-    <select data-opt="spacing">
-      <option value="rhythmic" selected>By rhythm</option>
-      <option value="compact">Compact</option>
-      <option value="proportional">Proportional</option>
-    </select>
-  </label>
-  <label>Bars per line
-    <select data-opt="perLine">
-      <option value="0" selected>Fit width</option>
-      <option value="2">2</option><option value="3">3</option><option value="4">4</option>
-      <option value="5">5</option><option value="6">6</option>
-    </select>
-  </label>
-  <label><input type="checkbox" data-opt="chords" checked> Chords</label>
-  <label><input type="checkbox" data-opt="rhythm" checked> Rhythm</label>
-  <label><input type="checkbox" data-opt="picks" checked> Picking</label>
-  <label><input type="checkbox" data-opt="ties" checked> Tied notes</label>
-  <label><input type="checkbox" data-opt="breakAtSections" checked> New line per section</label>
-  <label>Zoom <input type="range" data-opt="zoom" min="70" max="200" step="5" value="110"></label>
-  <span class="grow"></span>
-  <button id="svgBtn" type="button" disabled>Download SVG</button>
-  <button id="printBtn" type="button" disabled>Print</button>
-  <span class="break"></span>
-  <div id="player">
-    <button id="playBtn" type="button" disabled title="Play / pause (Space)">▶ Play</button>
-    <button id="stopBtn" type="button" disabled title="Stop and go back to the start">■ Stop</button>
-    <span id="time">0:00 / 0:00</span>
-    <label>Speed
-      <select id="speedSel">
-        <option value="0.5">50%</option><option value="0.6">60%</option><option value="0.7">70%</option>
-        <option value="0.75">75%</option><option value="0.8">80%</option><option value="0.9">90%</option>
-        <option value="1" selected>100%</option><option value="1.1">110%</option><option value="1.25">125%</option>
-      </select>
-    </label>
-    <label>Volume <input id="volume" type="range" min="0" max="100" value="80"></label>
-    <label><input id="follow" type="checkbox" checked> Follow</label>
-    <label>Sound <select id="soundSel" title="Auto picks the sound that matches the track's instrument"></select></label>
-    <button id="soundDel" type="button" title="Forget the selected sound" hidden>✕</button>
-    <button id="soundBtn" type="button" title="Add one or more sounds: a recording of single notes, or MIDI.js soundfont files (*-mp3.js)">Load sound…</button>
-    <input id="soundInput" type="file" accept="audio/*,.mp3,.wav,.ogg,.js" multiple hidden>
-    <span id="sndStatus"></span>
+<header id="bar">
+  <h1><button id="songBtn" class="btn" type="button" popovertarget="songMenu"><span id="songTitle">Tab Viewer</span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button></h1>
+  <button id="trackBtn" class="btn" type="button" popovertarget="trackMenu" hidden><span id="trackTitle"></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+  <span class="spacer"></span>
+  <div class="group right">
+    <button class="btn" type="button" popovertarget="viewPanel" data-align="end" aria-label="View"><svg class="ico" aria-hidden="true"><use href="#i-view"/></svg><span>View</span></button>
+    <button class="btn" type="button" popovertarget="helpPanel" data-align="end" aria-label="Help"><svg class="ico" aria-hidden="true"><use href="#i-help"/></svg><span>Help</span></button>
   </div>
 </header>
 
 <main>
-  <div id="errors"></div>
-  <div id="empty">
-    <p><strong>Open or drop one or more guitar track JSON files</strong> (for example <code>tabs/4.json</code>).</p>
-    <p>Each file is one track. When you load several, the track menu switches between them.
-      When this page is served by a local web server, the <strong>Tab</strong> menu lists the files in the <code>tabs</code> folder next to it;
-      a subfolder there counts as one song whose files are its tracks.</p>
-    <p class="sounds">To play a track, click <strong>Load sound…</strong> and pick one or more sound files (or drop them here).
-      Each file can be a recording of single guitar notes with a gap between them (such as <code>gtr_clean.mp3</code>),
-      or a MIDI.js soundfont file, which holds every note already labelled:
-      <a href="https://gleitz.github.io/midi-js-soundfonts/MusyngKite/electric_guitar_clean-mp3.js">clean</a> ·
-      <a href="https://gleitz.github.io/midi-js-soundfonts/MusyngKite/overdriven_guitar-mp3.js">overdrive</a> ·
-      <a href="https://gleitz.github.io/midi-js-soundfonts/MusyngKite/distortion_guitar-mp3.js">distortion</a> ·
-      <a href="https://gleitz.github.io/midi-js-soundfonts/MusyngKite/electric_guitar_muted-mp3.js">muted</a> ·
-      <a href="https://gleitz.github.io/midi-js-soundfonts/FatBoy/electric_guitar_jazz-mp3.js">jazz</a> ·
-      <a href="https://gleitz.github.io/midi-js-soundfonts/FatBoy/acoustic_guitar_steel-mp3.js">acoustic steel</a> ·
-      <a href="https://gleitz.github.io/midi-js-soundfonts/FluidR3_GM/acoustic_guitar_nylon-mp3.js">acoustic nylon</a>
-      (save each link, then load the saved files). When this page is served by a local web server (for example
-      <code>python3 -m http.server</code>), it also lists every sound file in the <code>sounds</code> folder next to it, and in that folder's subfolders.
-      With the sound menu on <em>Auto</em>, each track plays with the sound that matches its instrument.</p>
-  </div>
-  <div id="info"></div>
+  <section id="home" hidden>
+    <h2 id="homeTitle"></h2>
+    <p id="homeText"></p>
+    <ul id="homeList" class="menu"></ul>
+    <button id="homeOpen" class="solid" type="button" data-open-files><svg class="ico" aria-hidden="true"><use href="#i-open"/></svg>Open tab files…</button>
+  </section>
+  <h2 id="printTitle"></h2>
+  <div id="facts" hidden><span id="factList"></span></div>
   <div id="out"></div>
-  <div id="legend" hidden></div>
 </main>
+
+<section id="dock" aria-label="Player" hidden>
+  <div class="group">
+    <button id="toStart" class="icon-btn" type="button" aria-label="Back to start" title="Back to start (Home)"><svg class="ico" aria-hidden="true"><use href="#i-start"/></svg></button>
+    <button id="playBtn" type="button" aria-label="Play" title="Play (Space)">
+      <svg class="ico play" aria-hidden="true"><use href="#i-play"/></svg><svg class="ico pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="spin"></span>
+    </button>
+  </div>
+  <div id="now">
+    <div class="now-row">
+      <button id="sectionBtn" class="btn" type="button" popovertarget="sectionMenu" title="Jump to a section"><span id="sectionName"></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+      <button id="loopBtn" type="button" aria-pressed="false" aria-label="Repeat this section" title="Repeat this section (L)"><svg class="ico" aria-hidden="true"><use href="#i-loop"/></svg><span>Repeat</span></button>
+      <span id="barNo"><span id="barCur"></span><span id="barAll"></span></span>
+      <span id="time"><b id="timeNow">0:00</b> / <span id="timeAll">0:00</span></span>
+    </div>
+    <div id="seek" role="slider" tabindex="0" aria-label="Position in the song" aria-valuemin="0">
+      <div id="seekLoop" hidden></div>
+      <div id="seekTrack"><div id="seekFill"></div><span id="seekTicks"></span></div>
+      <div id="seekThumb"></div>
+      <div id="seekTip" hidden></div>
+    </div>
+  </div>
+  <div id="tools" class="group">
+    <div class="stepper" role="group" aria-label="Playback speed">
+      <button id="slower" class="icon-btn" type="button" aria-label="Slower" title="Slower (−)"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button>
+      <button id="speedVal" class="val" type="button" popovertarget="speedMenu" title="Playback speed"><span id="speedPct">100%</span><small id="speedBpm"></small></button>
+      <button id="faster" class="icon-btn" type="button" aria-label="Faster" title="Faster (+)"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button>
+    </div>
+    <button id="soundBtn" class="btn" type="button" popovertarget="soundMenu" data-align="end" title="Guitar sound"><svg class="ico" aria-hidden="true"><use href="#i-sound"/></svg><span id="soundName">Sound</span></button>
+    <div id="volBox" class="group">
+      <button id="muteBtn" class="icon-btn" type="button" aria-label="Mute" aria-pressed="false" title="Mute"><svg class="ico" aria-hidden="true"><use href="#i-vol"/></svg></button>
+      <input id="volume" type="range" min="0" max="100" aria-label="Volume">
+    </div>
+  </div>
+</section>
+
+<div id="songMenu" popover>
+  <ul class="menu"></ul>
+  <div class="foot"><button class="btn" type="button" data-open-files><svg class="ico" aria-hidden="true"><use href="#i-open"/></svg>Open tab files…</button></div>
+</div>
+<div id="trackMenu" popover><ul class="menu"></ul></div>
+<div id="sectionMenu" popover><ul class="menu"></ul></div>
+<div id="speedMenu" popover style="min-width:120px"><ul class="menu"></ul></div>
+<div id="soundMenu" popover>
+  <div id="soundHelp" class="help" hidden>
+    <p>No guitar sound is loaded, so the tab cannot be played yet. Add a MIDI.js soundfont file, or a recording of single notes with a gap between them.</p>
+    <p>Soundfont files to download:
+      <a href="https://gleitz.github.io/midi-js-soundfonts/MusyngKite/electric_guitar_clean-mp3.js">clean</a>,
+      <a href="https://gleitz.github.io/midi-js-soundfonts/MusyngKite/overdriven_guitar-mp3.js">overdrive</a>,
+      <a href="https://gleitz.github.io/midi-js-soundfonts/MusyngKite/distortion_guitar-mp3.js">distortion</a>,
+      <a href="https://gleitz.github.io/midi-js-soundfonts/MusyngKite/electric_guitar_muted-mp3.js">muted</a>,
+      <a href="https://gleitz.github.io/midi-js-soundfonts/FatBoy/electric_guitar_jazz-mp3.js">jazz</a>,
+      <a href="https://gleitz.github.io/midi-js-soundfonts/FatBoy/acoustic_guitar_steel-mp3.js">acoustic steel</a>,
+      <a href="https://gleitz.github.io/midi-js-soundfonts/FluidR3_GM/acoustic_guitar_nylon-mp3.js">acoustic nylon</a>.</p>
+  </div>
+  <ul class="menu"></ul>
+  <div class="foot"><button id="addSound" class="btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Add sound file…</button></div>
+</div>
+
+<div id="viewPanel" class="panel" popover>
+  <div class="row"><span>Size</span>
+    <div class="stepper" role="group" aria-label="Size">
+      <button id="smaller" class="icon-btn" type="button" aria-label="Smaller"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button>
+      <span id="zoomVal" class="val" aria-live="polite">110%</span>
+      <button id="larger" class="icon-btn" type="button" aria-label="Larger"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button>
+    </div>
+  </div>
+  <label class="row"><span>Rhythm notation<small>Stems, beams, rests and dynamics below the strings</small></span><input id="rhythm" class="switch" type="checkbox" role="switch"></label>
+</div>
+
+<div id="helpPanel" class="panel" popover>
+  <h2>Symbols</h2>
+  <dl id="symbols" class="symbols"></dl>
+  <h2 class="mouse">Keyboard</h2>
+  <dl class="keys mouse">
+    <dt><kbd>Space</kbd></dt><dd>Play or pause</dd>
+    <dt><kbd>←</kbd><kbd>→</kbd></dt><dd>Back or forward one bar</dd>
+    <dt><kbd>L</kbd></dt><dd>Repeat the current section</dd>
+    <dt><kbd>−</kbd><kbd>+</kbd></dt><dd>Slower or faster</dd>
+    <dt><kbd>Home</kbd></dt><dd>Back to the start</dd>
+  </dl>
+</div>
+
+<div id="float">
+  <button id="backBtn" type="button" hidden>Back to playhead</button>
+  <div id="toast" role="alert" hidden><span id="toastText"></span><button id="toastClose" class="icon-btn" type="button" aria-label="Dismiss"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+</div>
+<div id="drop" aria-hidden="true"><div>Drop tab or sound files to open them</div></div>
+<input id="fileInput" type="file" accept=".json,application/json" multiple hidden>
+<input id="soundInput" type="file" accept="audio/*,.mp3,.wav,.ogg,.js" multiple hidden>
 
 <script>
 /* ======================= Data: track JSON → columns ======================= */
@@ -242,7 +471,7 @@ function prepareTrack(track) {
   let sig = [4, 4];
   const measures = (track.measures || []).map((m, mi) => {
     const sigChanged = !!m.signature;
-    if (m.signature) sig = m.signature;
+    if (m.signature) sig = [0, 1].map(i => Math.round(+m.signature[i]) || 4);
     const cols = new Map();
     (m.voices || []).forEach(v => {
       let t = 0;
@@ -299,6 +528,7 @@ const G = {
 const FRET_FONT  = '600 12px "Helvetica Neue", Arial, sans-serif';
 const GRACE_FONT = '600 9px "Helvetica Neue", Arial, sans-serif';
 const CHORD_FONT = '700 12px system-ui, -apple-system, "Segoe UI", sans-serif';
+const TEXT_FONT  = 'italic 400 11px system-ui, -apple-system, "Segoe UI", sans-serif';
 const TAG_FONT   = '700 11px system-ui, -apple-system, "Segoe UI", sans-serif';
 
 let measureCtx = null;
@@ -314,8 +544,7 @@ const r1 = v => Math.round(v * 10) / 10;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const beamLevel = type => (type >= 8 ? Math.round(Math.log2(type)) - 2 : 0);   // 8th → 1, 16th → 2, 32nd → 3
 
-function noteLabel(n, o, grace) {
-  if (n.tie && !o.ties) return null;
+function noteLabel(n, grace) {
   const dead = !!n.dead || n.fret == null;
   const paren = !dead && (n.tie || n.ghost);
   const text = dead ? '' : (paren ? `(${n.fret})` : String(n.fret));
@@ -324,46 +553,70 @@ function noteLabel(n, o, grace) {
 }
 
 /* Natural width of a column: room for its rhythm value, widened to fit its widest label. */
-function colBase(ticks, spacing) {
+function colBase(ticks) {
   const sixteenths = ticks / UNIT * 16;
-  if (spacing === 'compact') return 16;
-  if (spacing === 'proportional') return Math.max(14, sixteenths * 9);
   return 14 + 9 * Math.log2(Math.max(sixteenths, 1));   // 16th 14, 8th 23, quarter 32, half 41, whole 50
 }
 
-function measureGeom(M, o) {
+function measureGeom(M) {
   const cols = M.cols.map(c => {
-    const labels = c.notes.map(n => noteLabel(n, o, c.grace)).filter(Boolean);
+    const labels = c.notes.map(n => noteLabel(n, c.grace));
     const lw = Math.max(0, ...labels.map(l => l.w));
-    const chord = o.chords && !c.grace && c.beat.chord && c.beat.chord.text ? plain(c.beat.chord.text) : null;
+    const chord = !c.grace && c.beat.chord && c.beat.chord.text ? plain(c.beat.chord.text) : null;
     const chordW = chord ? textW(chord, CHORD_FONT) : 0;
     const minW = Math.max(lw + 10, chord ? chordW + 8 : 0, 14);
-    const base = c.grace ? 12 : colBase(c.ticks, o.spacing);
+    const base = c.grace ? 12 : colBase(c.ticks);
     return { c, labels, lw, chord, w: Math.max(base, minW) };
   });
   const sigW = M.sig ? G.SIG : 0;
   return { M, cols, sigW, width: G.PADL + sigW + cols.reduce((a, x) => a + x.w, 0) + G.PADR };
 }
 
-/* Pack bars into lines, then stretch each full line so it ends at the right edge. */
-function layoutTrack(P, o, availW) {
-  const built = P.measures.map(M => measureGeom(M, o));
-  const usable = Math.max(200, availW - G.START - 4);
-  const groups = [];
-  let cur = [], w = 0;
-  for (const b of built) {
-    const full = o.perLine > 0 ? cur.length >= o.perLine : w + b.width > usable;
-    const section = o.breakAtSections && b.M.marker;
-    if (cur.length && (full || section)) { groups.push(cur); cur = []; w = 0; }
-    cur.push(b); w += b.width;
+/*
+  Divides one section's bars into as few lines as fit, then evens the lines out: four bars where three
+  would fit become 2 + 2, not 3 + 1. Among all divisions into that many lines, picks the one with the
+  smallest sum of squared leftover widths. A bar wider than a line gets a line to itself.
+*/
+function balanceLines(bars, usable) {
+  let count = 1, w = 0;
+  for (const b of bars) { if (w && w + b.width > usable) { count++; w = 0; } w += b.width; }
+  const n = bars.length;
+  let best = new Array(n + 1).fill(Infinity); best[0] = 0;      // best[e]: cost of putting the first e bars on the lines so far
+  const cuts = [];
+  for (let line = 0; line < count; line++) {
+    const next = new Array(n + 1).fill(Infinity), from = new Array(n + 1).fill(0);
+    for (let e = 1; e <= n; e++) {
+      for (let s = e - 1, sum = 0; s >= 0; s--) {
+        sum += bars[s].width;
+        if (sum > usable && s < e - 1) break;
+        const cost = best[s] + (usable - sum) ** 2;
+        if (cost < next[e]) { next[e] = cost; from[e] = s; }
+      }
+    }
+    cuts.push(from); best = next;
   }
-  if (cur.length) groups.push(cur);
+  const lines = [];
+  for (let line = count - 1, e = n; line >= 0; line--) { lines.unshift(bars.slice(cuts[line][e], e)); e = cuts[line][e]; }
+  return lines;
+}
 
-  return groups.map((ms, li) => {
+/* Pack bars into lines (each section starts a new one), then stretch the lines so they end at the right edge. */
+function layoutTrack(P, availW) {
+  const usable = Math.max(200, availW - G.START - 4);
+  const parts = [];
+  for (const b of P.measures.map(measureGeom)) {
+    if (!parts.length || b.M.marker) parts.push([]);
+    parts[parts.length - 1].push(b);
+  }
+  const groups = parts.flatMap(bars => {
+    const lines = balanceLines(bars, usable);
+    return lines.map(ms => ({ ms, only: lines.length === 1 }));
+  });
+
+  return groups.map(({ ms, only }, li) => {
     const natural = ms.reduce((a, m) => a + m.width, 0);
-    const endsEarly = li === groups.length - 1 || (o.breakAtSections && groups[li + 1][0].M.marker);
     let extra = usable - natural;
-    if (extra < 0 || (endsEarly && natural < usable * 0.7)) extra = 0;   // short lines keep natural spacing
+    if (extra < 0 || (only && natural < usable * 0.7)) extra = 0;        // a short section keeps its natural spacing
     const sumCols = ms.reduce((a, m) => a + m.cols.reduce((b, c) => b + c.w, 0), 0) || 1;
 
     let x = G.START;
@@ -380,7 +633,7 @@ function layoutTrack(P, o, availW) {
       x = g.end;
       return g;
     });
-    return { li, bars, width: x };
+    return { li, bars, width: x, avail: availW };
   });
 }
 
@@ -408,23 +661,52 @@ function vibratoPath(x, y, len) {
   return `<path class="tech" d="${d}"/>`;
 }
 
+/* Break text into lines no wider than maxW. */
+function wrapText(s, font, maxW) {
+  const lines = [];
+  for (const word of s.split(/\s+/)) {
+    const joined = lines.length ? lines[lines.length - 1] + ' ' + word : word;
+    if (lines.length && textW(joined, font) <= maxW) lines[lines.length - 1] = joined; else lines.push(word);
+  }
+  return lines;
+}
+
+/*
+  Place a line's written annotations. Each starts at its beat, moved left if it would run past the right edge;
+  one that would touch its neighbour goes a row higher. Row 0 is the lowest.
+  Returns { rows, items: [{ x, row, s }], right: where the rightmost text ends }.
+*/
+function placeTexts(L, cols) {
+  const ends = [], items = [], maxW = L.avail - G.STAFF_X;
+  for (const gc of cols) {
+    const s = gc.col.c.beat.text && gc.col.c.beat.text.text;
+    if (!s || !s.trim()) continue;
+    const lines = wrapText(plain(s).trim(), TEXT_FONT, maxW), w = Math.max(...lines.map(l => textW(l, TEXT_FONT)));
+    const x = Math.max(G.STAFF_X, Math.min(gc.cx - gc.col.lw / 2, L.avail - w));
+    let row = 0;
+    while (lines.some((_, k) => (ends[row + k] || -Infinity) + 14 > x)) row++;
+    lines.forEach((l, k) => { const r = row + lines.length - 1 - k; ends[r] = x + w; items.push({ x, row: r, s: l }); });
+  }
+  return { rows: ends.length, items, right: Math.min(L.avail, Math.max(0, ...ends)) };
+}
+
 function renderLine(L, P, o, pos, names, isLastLine) {
   const S = G.S, nStr = P.nStr;
   const allCols = L.bars.flatMap(g => g.cols);
   const pickable = gc => !gc.col.c.rest && !gc.col.c.grace && gc.col.c.beat.pickStroke;
   const hasMarker = L.bars.some(g => g.m.M.marker);
-  const hasChord = o.chords && allCols.some(gc => gc.col.chord);
-  const hasPick = o.picks && allCols.some(pickable);
+  const hasChord = allCols.some(gc => gc.col.chord);
+  const hasPick = allCols.some(pickable);
   const hasTech = allCols.some(gc => gc.col.labels.some(l => l.n.hp || l.n.leftHandVibrato || l.n.vibrato));
   const hasDyn = o.rhythm && allCols.some(gc => (gc.col.c.beat.velocity && !gc.col.c.rest) || gc.col.c.beat.gradualVelocity);
-  const hasText = allCols.some(gc => gc.col.c.beat.text && gc.col.c.beat.text.text);
+  const texts = placeTexts(L, allCols);
   const hasTuplet = o.rhythm && allCols.some(gc => gc.col.c.beat.tuplet);
 
   // Vertical rows, top to bottom; a row takes space only if this line uses it.
   const Y = {};
   let y = 4;
   if (hasMarker) { Y.marker = y; y += 23; }
-  if (hasText) { Y.text = y + 11; y += 16; }
+  if (texts.rows) { y += texts.rows * 15; Y.text = y - 4; y += 1; }
   if (hasChord) { Y.chord = y + 11; y += 17; }
   if (hasPick) { Y.pick = y + 1; y += 14; }
   if (hasTech) { Y.tech = y + 8; y += 12; }
@@ -434,10 +716,14 @@ function renderLine(L, P, o, pos, names, isLastLine) {
   y = o.rhythm ? Y.stemBot + 4 : Y.bot + 8;
   if (hasTuplet) { Y.tup = y + 3; y += 12; }
   if (hasDyn) { Y.dyn = y + 10; y += 15; }
-  const H = Math.ceil(y + 6), W = Math.ceil(L.width + 2);
+  // Annotations and section labels may run past a short staff; the line's box has to include them.
+  const tagW = M => textW(sectionName(M.marker), TAG_FONT) + 12;
+  const right = Math.max(texts.right, ...L.bars.map(g => g.m.M.marker ? g.x + tagW(g.m.M) + 4 : 0));
+  const H = Math.ceil(y + 6), staffW = Math.ceil(L.width + 2), W = Math.max(staffW, Math.floor(Math.min(right, L.avail)));
   const sy = s => Y.top + s * S;
 
   const hl = [], staff = [], top = [], notes = [], tech = [], rhy = [];
+  for (const t of texts.items) top.push(`<text class="note-text" x="${r1(t.x)}" y="${Y.text - t.row * 15}">${esc(t.s)}</text>`);
 
   // Staff: tuning letters, string lines, system bracket, TAB clef
   for (let s = 0; s < nStr; s++) {
@@ -461,14 +747,14 @@ function renderLine(L, P, o, pos, names, isLastLine) {
     }
     top.push(`<text class="barNo" x="${r1(g.x + 2)}" y="${Y.top - 9}">${M.mi + 1}</text>`);
     if (M.marker) {
-      const t = plain(M.marker), tw = textW(t, TAG_FONT) + 12;
+      const t = sectionName(M.marker), tw = tagW(M);
       top.push(`<g class="tag"><rect x="${r1(g.x + 2)}" y="${Y.marker}" width="${r1(tw)}" height="18" rx="4"/>` +
                `<text x="${r1(g.x + 8)}" y="${Y.marker + 13}">${esc(t)}</text></g>`);
     }
     if (M.sig) {
       const sx = g.x + G.PADL / 2 + G.SIG / 2, mid = (Y.top + Y.bot) / 2;
-      top.push(`<text class="sig" x="${r1(sx)}" y="${r1(mid - 2)}" text-anchor="middle">${M.sig[0]}</text>`);
-      top.push(`<text class="sig" x="${r1(sx)}" y="${r1(mid + 15)}" text-anchor="middle">${M.sig[1]}</text>`);
+      top.push(`<text class="sig" x="${r1(sx)}" y="${r1(mid - 2)}" text-anchor="middle">${esc(M.sig[0])}</text>`);
+      top.push(`<text class="sig" x="${r1(sx)}" y="${r1(mid + 15)}" text-anchor="middle">${esc(M.sig[1])}</text>`);
     }
 
     // Columns: highlight, notes, chord, picking, techniques
@@ -477,8 +763,7 @@ function renderLine(L, P, o, pos, names, isLastLine) {
       const at = `data-m="${M.mi}" data-c="${ci}"`;   // lets a click on this beat start playback here
       hl.push(`<rect class="hl" ${at} x="${r1(gc.x - 2)}" y="${Y.top - 7}" width="${r1(gc.w)}" height="${r1((o.rhythm ? Y.stemBot : Y.bot) - Y.top + 14)}"/>`);
       if (col.chord) top.push(`<text class="chord" x="${r1(cx - col.lw / 2)}" y="${Y.chord}">${esc(col.chord)}</text>`);
-      if (hasText && b.text && b.text.text) top.push(`<text class="note-text" x="${r1(cx - col.lw / 2)}" y="${Y.text}">${esc(plain(b.text.text))}</text>`);
-      if (o.picks && pickable(gc)) {
+      if (pickable(gc)) {
         top.push(b.pickStroke === 'down' ? use('pick-down', cx - 4.5, Y.pick, 9, 8, 'pick') : use('pick-up', cx - 4, Y.pick, 8, 9, 'pick'));
       }
 
@@ -636,13 +921,13 @@ function renderLine(L, P, o, pos, names, isLastLine) {
 
   const inner = hl.join('') + staff.join('') + tech.filter(t => t.includes('tieArc')).join('') + notes.join('') +
                 tech.filter(t => !t.includes('tieArc')).join('') + top.join('') + rhy.join('');
-  // cTop/cBot: vertical extent of the playback cursor on this line
-  return { W, H, inner, cTop: Y.top - 9, cBot: (o.rhythm ? Y.stemBot : Y.bot) + 5 };
+  // staffW: width of the staff alone; cTop/cBot: vertical extent of the playhead on this line
+  return { W, H, inner, staffW, from: L.bars[0].m.M.mi, to: L.bars[L.bars.length - 1].m.M.mi, cTop: Y.top - 9, cBot: (o.rhythm ? Y.stemBot : Y.bot) + 5 };
 }
 
 /* Returns the drawn lines plus, for every column, where it sits (line index, x, end of its bar). */
 function renderTrack(P, o, availW) {
-  const lines = layoutTrack(P, o, availW);
+  const lines = layoutTrack(P, availW);
   const pos = new Map(), colPos = new Map();
   for (const L of lines) for (const g of L.bars) for (const gc of g.cols) {
     colPos.set(gc.col.c, { li: L.li, x: gc.cx, endX: g.end });
@@ -764,9 +1049,13 @@ function trackKind(track) {
 
 const VELOCITY = { ppp: 0.35, pp: 0.45, p: 0.55, mp: 0.66, mf: 0.78, f: 0.9, ff: 1, fff: 1 };
 
+// "[B] Intro II (Band-In) 0:10" → "Intro II (Band-In)": menus show their own times.
+const sectionName = s => plain(s).replace(/^\s*\[\w+\]\s*/, '').replace(/\s+\d+:\d\d\s*$/, '').trim() || plain(s).trim();
+
 /*
   Turns the prepared track into seconds:
   - cols: every column (including rests), for the cursor and for click-to-play
+  - bars, sections, tempos: start times, for the seek bar, the section menu and the tempo display
   - notes: every plucked note, with its end time (tied notes extend the note they continue),
     strum offset (chords are spread in the direction of the pick stroke), loudness, slide target and vibrato.
 */
@@ -836,15 +1125,21 @@ function buildTimeline(P) {
     }
   }
   notes.sort((a, b) => a.t - b.t);
-  return { cols, notes, duration: toSec(acc) };
+  const bars = mStart.map(tick => ({ t: toSec(tick) }));
+  const sections = P.measures.flatMap((M, mi) => M.marker && M.marker.trim() ? [{ t: bars[mi].t, name: sectionName(M.marker) }] : []);
+  const quarter = UNIT / 4;
+  return { cols, notes, bars, sections, tempos: tempos.map(t => ({ t: t.sec, bpm: 60 / (t.spt * quarter) })), duration: toSec(acc) };
 }
-
+const TUNING_NAMES = {
+  '64,59,55,50,45,40': 'Standard tuning', '64,59,55,50,45,38': 'Drop D tuning',
+  '63,58,54,49,44,39': 'Half step down', '62,57,53,48,43,38': 'Whole step down', '62,57,53,48,43,36': 'Drop C tuning',
+};
 function trackSummary(t) {
   const tuning = (t.tuning || []).slice().reverse().map(m => NOTE_NAMES[m % 12]).join(' ');
-  const tempo = t.automations && t.automations.tempo && t.automations.tempo[0];
+  const named = TUNING_NAMES[(t.tuning || []).join()];
   return {
-    title: t.name || 'Untitled track',
-    meta: [t.instrument, tuning && `tuning ${tuning}`, tempo && `${tempo.bpm} bpm`, `${(t.measures || []).length} bars`].filter(Boolean).join(' · ')
+    name: (t.name || 'Untitled track').split('|').map(s => s.trim()).filter(Boolean).join(' · '),
+    tuning: tuning && (named ? `${named} (${tuning})` : `Tuning ${tuning}`),
   };
 }
 
@@ -852,46 +1147,167 @@ function trackSummary(t) {
 
 if (typeof document !== 'undefined') {
   const $ = s => document.querySelector(s);
-  const out = $('#out'), info = $('#info'), errors = $('#errors'), trackSel = $('#trackSel');
-  const state = { tracks: [], cur: 0, systems: [] };
-  const opts = { spacing: 'rhythmic', perLine: 0, chords: true, rhythm: true, picks: true, ties: true, breakAtSections: true, zoom: 110 };
+  const out = $('#out'), seekEl = $('#seek');
+  // song: name shown in the top bar, or null to use the name of the open track's file
+  const state = { tracks: [], cur: 0, song: null, systems: [], svgs: [], colPos: null };
 
-  function legend() {
-    const sw = (inner, w = 26, h = 16) => `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${inner}</svg>`;
-    $('#legend').innerHTML = [
-      [sw(use('pick-down', 8, 3, 10, 9, 'pick')), 'downstroke'],
-      [sw(use('pick-up', 8, 3, 10, 10, 'pick')), 'upstroke'],
-      [sw(`<path class="tech" d="M3,12 Q13,4 23,12"/><text class="techT" x="13" y="6" text-anchor="middle">H</text>`), 'hammer-on (P: pull-off)'],
-      [sw(`<line class="tech" x1="4" y1="12" x2="22" y2="4"/>`), 'slide'],
-      [sw(vibratoPath(2, 9, 20)), 'vibrato'],
-      [sw(use('dead-x', 9, 4, 8, 8, 'dead')), 'muted note'],
-      [sw(`<text class="fn tie" x="13" y="12" text-anchor="middle">(5)</text>`), 'tied (held) note'],
-      [sw(`<line class="stem" x1="13" y1="0" x2="13" y2="16"/><polygon class="beam" points="9,8.5 17,5.5 17,7.5 9,10.5"/>`), 'tremolo picking (each slash: twice as fast)'],
-    ].map(([icon, label]) => `<span>${icon}${label}</span>`).join('') +
-    '<span>Hover a note for its string, fret and pitch.</span>';
+  const store = {
+    get(k) { try { return localStorage.getItem('tab-viewer-' + k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem('tab-viewer-' + k, v); } catch { /* storage unavailable */ } },
+  };
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  const saved = (k, fallback, lo, hi) => { const v = parseFloat(store.get(k)); return Number.isFinite(v) ? clamp(v, lo, hi) : fallback; };
+  const opts = { rhythm: store.get('rhythm') !== '0', zoom: saved('zoom', Math.min(innerWidth, innerHeight) < 600 ? 90 : 110, 60, 200) };
+
+  /* ---- Messages ---- */
+
+  let toastTimer;
+  function notify(text, info = false) {
+    $('#toastText').textContent = text; $('#toast').classList.toggle('info', info); $('#toast').hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(clearMessage, info ? 5000 : 10000);
+  }
+  function clearMessage() { $('#toast').hidden = true; }
+  $('#toastClose').onclick = clearMessage;
+
+  /* ---- Menus: a button with popovertarget opens a panel next to itself ---- */
+
+  document.querySelectorAll('[popover]').forEach(pop => {
+    const btn = document.querySelector(`[popovertarget="${pop.id}"]`);
+    pop.addEventListener('beforetoggle', e => {
+      if (e.newState !== 'open') return;
+      const r = btn.getBoundingClientRect(), W = document.documentElement.clientWidth, s = pop.style;
+      const above = r.top > innerHeight / 2;
+      s.top = above ? 'auto' : `${r.bottom + 12}px`;
+      s.bottom = above ? `${innerHeight - r.top + 10}px` : 'auto';
+      if (btn.dataset.align === 'end') { s.left = 'auto'; s.right = `${Math.max(8, W - r.right)}px`; }
+      else { s.right = 'auto'; s.left = `${Math.max(8, r.left)}px`; }
+    });
+    btn.setAttribute('aria-expanded', 'false');
+    pop.addEventListener('toggle', e => {
+      btn.setAttribute('aria-expanded', String(e.newState === 'open'));
+      if (e.newState !== 'open') return;
+      const first = pop.querySelector('[aria-current="true"]') || pop.querySelector('.item');
+      if (first) first.focus();                          // so the arrow keys work in the menu, not on the page behind it
+    });
+    pop.addEventListener('keydown', e => {               // up and down arrows walk through a menu
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      const items = [...pop.querySelectorAll('.item')];
+      if (!items.length) return;
+      e.preventDefault();
+      const i = items.indexOf(document.activeElement), step = e.key === 'ArrowDown' ? 1 : -1;
+      items[i < 0 ? 0 : (i + step + items.length) % items.length].focus();
+    });
+  });
+  const closeMenus = () => document.querySelectorAll('[popover]:popover-open').forEach(p => p.hidePopover());
+
+  // items: { label, detail, current, pick(), remove() }
+  function fillMenu(ul, items) {
+    ul.innerHTML = items.map((it, i) =>
+      `<li><button type="button" class="item" data-i="${i}"${it.current ? ' aria-current="true"' : ''}><span class="lbl">${esc(it.label)}</span>` +
+      `${it.detail ? `<span class="det">${esc(it.detail)}</span>` : ''}</button>` +
+      `${it.remove ? `<button type="button" class="icon-btn" data-remove="${i}" aria-label="Remove ${esc(it.label)}" title="Remove"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>` : ''}</li>`).join('');
+    ul.onclick = e => {
+      const rm = e.target.closest('[data-remove]'), hit = e.target.closest('[data-i]');
+      if (rm) items[+rm.dataset.remove].remove();
+      else if (hit) { closeMenus(); items[+hit.dataset.i].pick(); $('#playBtn').focus({ preventScroll: true }); }   // Space now plays
+    };
   }
 
-  function render() {
-    const has = state.tracks.length > 0;
-    $('#empty').hidden = has; $('#legend').hidden = !has;
-    $('#svgBtn').disabled = $('#printBtn').disabled = trackSel.disabled = !has;
-    if (!has) { out.innerHTML = info.innerHTML = ''; player.refreshButtons(); return; }
+  /* ---- Symbols panel ---- */
 
+  function legend() {
+    const sw = (inner, w = 26, h = 16) => `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${inner}</svg>`;
+    $('#symbols').innerHTML = [
+      [sw(use('pick-down', 8, 3, 10, 9, 'pick')), 'Downstroke'],
+      [sw(use('pick-up', 8, 3, 10, 10, 'pick')), 'Upstroke'],
+      [sw(`<path class="tech" d="M3,14 Q13,6 23,14"/><text class="techT" x="13" y="7" text-anchor="middle">H</text>`), 'Hammer-on (P: pull-off)'],
+      [sw(`<line class="tech" x1="4" y1="12" x2="22" y2="4"/>`), 'Slide'],
+      [sw(vibratoPath(2, 9, 20)), 'Vibrato'],
+      [sw(use('dead-x', 9, 4, 8, 8, 'dead')), 'Muted note'],
+      [sw(`<text class="fn tie" x="13" y="12" text-anchor="middle">(5)</text>`), 'Held over from the previous note'],
+      [sw(`<text class="fn" x="13" y="12" text-anchor="middle">(5)</text>`), 'Ghost note, played quietly'],
+      [sw(`<line class="stem" x1="13" y1="0" x2="13" y2="16"/><polygon class="beam" points="9,8.5 17,5.5 17,7.5 9,10.5"/>`), 'Tremolo picking: each slash doubles the speed'],
+    ].map(([icon, label]) => `<dt>${icon}</dt><dd>${label}</dd>`).join('');
+  }
+
+  /* ---- Drawing the open track ---- */
+
+  const songName = () => {
     const T = state.tracks[state.cur];
-    T.prepared = T.prepared || prepareTrack(T.data);
-    T.timeline = T.timeline || buildTimeline(T.prepared);
-    const z = opts.zoom / 100;
-    const r = renderTrack(T.prepared, opts, out.clientWidth / z);
+    return state.song || (T && (T.data.title || prettyName(T.name))) || 'Tab Viewer';
+  };
+
+  const narrow = matchMedia('(max-width: 760px)');
+  let printing = false;
+
+  // The bar the reader is looking at and how far its line is from the top of the view; null at the top of the page.
+  // While the page follows the music, that is the bar being played.
+  function readingPlace() {
+    if (scrollY < 40 || !state.svgs.length) return null;
+    const top = player.view().top;
+    let i = player.followedLine();
+    if (i == null) i = state.svgs.findIndex(s => s.getBoundingClientRect().bottom > top + 20);
+    return i < 0 ? null : { bar: state.systems[i].from, off: state.svgs[i].getBoundingClientRect().top - top };
+  }
+  function returnTo(place) {
+    if (!place) return;
+    const i = state.systems.findIndex(s => s.to >= place.bar);
+    if (i >= 0) window.scrollTo(0, scrollY + state.svgs[i].getBoundingClientRect().top - player.view().top - place.off);
+  }
+
+  function render(place = printing ? null : readingPlace()) {
+    const T = state.tracks[state.cur];
+    $('#home').hidden = !!T || !state.started;
+    $('#dock').hidden = $('#facts').hidden = !T;
+    $('#songTitle').textContent = $('#printTitle').textContent = songName();
+    $('#songBtn').disabled = !T;                           // the first screen already lists the songs
+    document.title = T ? `${songName()} – Tab Viewer` : 'Tab Viewer';
+    document.documentElement.style.setProperty('--dock-h', `${$('#dock').offsetHeight}px`);
+    if (!T) { out.innerHTML = ''; state.svgs = []; return; }
+
+    // On paper: the width of an A4 page at normal size, whatever the window is.
+    const avail = printing ? 700 : out.clientWidth, zoom = printing ? 1 : opts.zoom / 100;
+    const r = renderTrack(T.prepared, opts, avail / zoom);
+    // A bar too long for the window (common on phones) is drawn smaller so it still fits.
+    for (const s of r.systems) s.z = Math.min(zoom, avail / s.staffW);
     state.systems = r.systems; state.colPos = r.colPos;
 
-    const sum = trackSummary(T.data);
-    info.innerHTML = `<h1>${esc(sum.title)}</h1><div class="meta">${esc(sum.meta)} · ${esc(T.name)}</div>`;
+    const sum = trackSummary(T.data), several = state.tracks.length > 1, trackBtn = $('#trackBtn');
+    const bpms = T.timeline.tempos.map(t => Math.round(t.bpm)), lo = Math.min(...bpms), hi = Math.max(...bpms);
+    $('#trackTitle').textContent = sum.name;
+    trackBtn.hidden = !several;
+    // The top bar has no room for the track menu on a phone, so it leads the line above the music there.
+    if (narrow.matches !== $('#facts').contains(trackBtn)) { if (narrow.matches) $('#facts').prepend(trackBtn); else $('#bar .spacer').before(trackBtn); }
+    $('#factList').innerHTML = (several ? '' : `<strong>${esc(sum.name)}</strong>`) +
+      [sum.tuning, `${lo === hi ? lo : `${lo}–${hi}`} bpm`].filter(Boolean).map(f => `<span>${esc(f)}</span>`).join('');
+    const label = s => {
+      const sec = player.sectionAt(T.timeline, T.timeline.bars[s.from].t);
+      return (s.from === s.to ? `Bar ${s.from + 1}` : `Bars ${s.from + 1} to ${s.to + 1}`) + (sec ? `, ${sec.name}` : '');
+    };
     out.innerHTML = state.systems.map(s =>
-      `<svg class="system" viewBox="0 0 ${s.W} ${s.H}" width="${Math.round(s.W * z)}" height="${Math.round(s.H * z)}">${s.inner}</svg>`).join('') +
+      `<svg class="system" role="img" aria-label="${esc(label(s))}" viewBox="0 0 ${s.W} ${s.H}" width="${Math.floor(s.W * s.z)}" height="${Math.round(s.H * s.z)}">${s.inner}</svg>`).join('') +
       '<div id="cursor"></div>';
     state.svgs = [...out.querySelectorAll('svg.system')];
-    player.refreshButtons();
-    player.drawCursor(true);
+    returnTo(place);
+    player.redrawn();
+  }
+
+  // Everything that depends on which track is open: menus and the seek bar's section marks.
+  function trackChanged() {
+    fillMenu($('#trackMenu ul'), state.tracks.map((t, i) => ({
+      label: trackSummary(t.data).name, current: i === state.cur,
+      pick() { player.keepPlace(() => { state.cur = i; render(); trackChanged(); }); },
+    })));
+    const T = state.tracks[state.cur];
+    if (T) {
+      const { sections, duration } = T.timeline;
+      $('#sectionBtn').hidden = !sections.length;
+      const loopName = sections.length ? 'Repeat this section' : 'Repeat four bars from here';
+      $('#loopBtn').title = loopName + ' (L)'; $('#loopBtn').setAttribute('aria-label', loopName);
+      $('#seekTicks').innerHTML = sections.filter(s => s.t > 0).map(s => `<i style="left:${s.t / duration * 100}%"></i>`).join('');
+      seekEl.setAttribute('aria-valuemax', Math.round(duration));
+    }
+    player.soundChanged();
   }
 
   /*
@@ -919,14 +1335,18 @@ if (typeof document !== 'undefined') {
   /* ======================= Player ======================= */
 
   const player = (() => {
-    let ctx = null, master = null, active = null, starting = false;
-    const sounds = new Map();                              // file name → { name, kind, data, pitched, muted }
-    let choice = localStorage.getItem('tab-viewer-sound') || 'auto';
-    let playing = false, songPos = 0, startSong = 0, startCtx = 0, speed = 1, nextNote = 0;
-    let timer = null, raf = null, voices = [], lastLine = -1;
-    const cursorEl = () => $('#cursor');
+    let ctx = null, master = null, active = null;
+    const sounds = new Map();                              // id → sound, see register()
+    let choice = store.get('sound') || 'auto';
+    let playing = false, busy = false, attempt = 0, songPos = 0, startSong = 0, startCtx = 0, speed = 1, nextNote = 0;
+    let volume = saved('volume', 80, 0, 100), mute = false;
+    let timer = null, raf = null, voices = [], lit = [], litCol = null;
+    let loop = null, earlier = null;                       // loop: { from, to } in song seconds; earlier: see schedule()
+    let lastLine = -1, following = true, manual = false;   // manual: the person has scrolled since the page last followed
     const tl = () => state.tracks.length ? state.tracks[state.cur].timeline : null;
     const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+    const setText = (sel, s) => { const el = $(sel); if (el.textContent !== s) el.textContent = s; };
+    const setLabel = (sel, s) => { const el = $(sel); if (el.getAttribute('aria-label') !== s) el.setAttribute('aria-label', s); };
 
     function audio() {
       if (!ctx) {
@@ -934,13 +1354,11 @@ if (typeof document !== 'undefined') {
         const comp = ctx.createDynamicsCompressor();       // keeps loud chords from clipping
         comp.threshold.value = -14; comp.ratio.value = 4;
         master = ctx.createGain();
-        master.gain.value = $('#volume').value / 100;
+        master.gain.value = mute ? 0 : volume / 100;
         master.connect(comp).connect(ctx.destination);
       }
       return ctx;
     }
-
-    function status(text, warn) { const el = $('#sndStatus'); el.textContent = text; el.classList.toggle('warn', !!warn); }
 
     /* ---- Sounds: each loaded file becomes a set of note samples { buffer, start, end, midi, gain } ---- */
 
@@ -1021,25 +1439,23 @@ if (typeof document !== 'undefined') {
     }
 
     /*
-      A sound: { id, name, kind, group, rank, data or url }. id is the menu value: the file name for a file
-      the person loaded, the path for one found in the sounds folder. On Auto, a higher rank wins:
-      2 = loaded by hand, 1 = top of the sounds folder, 0 = a subfolder (for example sets kept for comparison).
+      A sound: { id, name, kind, rank, data or url }. id is the file name for a file the person loaded,
+      the path for one found in the sounds folder. On Auto, a higher rank wins:
+      2 = loaded by hand, 1 = in the sounds folder.
     */
     function register(data, name, from = {}) {
-      const S = { id: from.id || name, name, kind: kindOf(data, name), group: from.group || 'Loaded files',
-                  rank: from.rank != null ? from.rank : 2, data: data || null, url: from.url || null };
+      const S = { id: from.id || name, name, kind: kindOf(data, name), rank: from.url ? 1 : 2, data: data || null, url: from.url || null };
       sounds.delete(S.id);                                 // re-adding a file moves it to the end (newest)
       sounds.set(S.id, S);
       return S;
     }
 
-    // Loads a file the person picked; returns an error message, or null when it worked.
-    async function addSound(data, name) {
+    // Loads a file the person picked; returns an error message, or null when it worked. use: play with it from now on.
+    async function addSound(data, name, use) {
       const S = register(data, name);
-      try { await prepare(S); } catch (e) { sounds.delete(S.id); fillMenu(); return `Could not use ${name}: ${e.message}`; }
+      try { await prepare(S); } catch (e) { sounds.delete(S.id); soundChanged(); return `Could not use ${name}: ${e.message}`; }
       idbSet('sound:' + name, { name, data, added: Date.now() }).catch(() => {});
-      fillMenu();
-      refreshButtons();
+      if (use) setChoice(pick() === S ? choice : S.id); else soundChanged();   // stays on Match the track when that already leads to it
       return null;
     }
 
@@ -1056,14 +1472,13 @@ if (typeof document !== 'undefined') {
       pause();
       sounds.delete(id);
       idbDel('sound:' + S.name).catch(() => {});
-      if (choice === id) setChoice('auto');
-      fillMenu(); refreshButtons();
+      if (choice === id) setChoice('auto'); else soundChanged();
     }
 
     // The sound to play the current track with: the one picked in the menu, or on Auto the sound of the
     // track's kind (or the nearest kind available) with the highest rank, the newest among equals.
-    function pick() {
-      if (choice !== 'auto' && sounds.has(choice)) return sounds.get(choice);
+    function pick(want0 = choice) {
+      if (sounds.has(want0)) return sounds.get(want0);
       const T = state.tracks[state.cur], want = T ? trackKind(T.data) : 'clean';
       const best = list => list.reduce((b, s) => (!b || s.rank >= b.rank ? s : b), null);
       const all = [...sounds.values()];
@@ -1071,34 +1486,31 @@ if (typeof document !== 'undefined') {
       return best(all.filter(s => s.kind !== 'harmonics')) || best(all);
     }
 
-    function describe() {
+    // Updates the sound menu and its button.
+    function soundChanged() {
       freeUnused();
-      const S = pick();
-      if (!S) return status('No sound loaded: click "Load sound…" to add one, or put sound files in the sounds folder next to this page.', true);
-      const auto = !(choice !== 'auto' && sounds.has(choice));
-      const range = S.pitched ? ` · ${S.pitched.length} notes, ${noteName(Math.round(S.pitched[0].midi))}–${noteName(Math.round(S.pitched[S.pitched.length - 1].midi))}` : '';
-      status(`${auto ? 'Auto: ' : ''}${SOUND_KINDS[S.kind]} (${S.name})${range}`);
-    }
-
-    function fillMenu() {
-      const sel = $('#soundSel');
-      const groups = new Map();
-      for (const S of sounds.values()) { if (!groups.has(S.group)) groups.set(S.group, []); groups.get(S.group).push(S); }
-      sel.innerHTML = `<option value="auto">Auto (match the track)</option>` + [...groups].map(([g, list]) =>
-        `<optgroup label="${esc(g)}">` +
-        list.map(S => `<option value="${esc(S.id)}">${esc(SOUND_KINDS[S.kind])} · ${esc(S.name)}</option>`).join('') + '</optgroup>').join('');
-      sel.value = sounds.has(choice) ? choice : 'auto';
-      const S = sounds.get(sel.value);
-      $('#soundDel').hidden = !S || !!S.url;
-      describe();
+      const S = pick(), auto = !sounds.has(choice), T = state.tracks[state.cur];
+      setText('#soundName', S ? SOUND_KINDS[S.kind] : 'No sound');
+      setLabel('#soundBtn', S ? `Guitar sound: ${SOUND_KINDS[S.kind]}` : 'Guitar sound: none loaded');
+      $('#soundHelp').hidden = !!S;
+      const all = [...sounds.values()], order = Object.keys(SOUND_KINDS);
+      const twin = s => all.some(o => o !== s && o.kind === s.kind);   // two sounds of one kind need their file names shown
+      const autoPick = choice === 'auto' || !sounds.has(choice) ? S : pick('auto');
+      fillMenu($('#soundMenu ul'), !S ? [] : [
+        { label: 'Match the track', detail: T && autoPick ? SOUND_KINDS[autoPick.kind] : '', current: auto, pick: () => setChoice('auto') },
+        ...all.sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind)).map(s => ({
+          label: SOUND_KINDS[s.kind], detail: twin(s) || !s.url ? s.name.replace(/(-mp3)?\.\w+$/, '') : '',
+          current: !auto && s.id === choice, pick: () => setChoice(s.id), remove: s.url ? null : () => removeSound(s.id),
+        })),
+      ]);
     }
 
     function setChoice(v) {
-      const was = playing;
+      const was = playing || busy;
       pause();
       choice = v;
-      try { localStorage.setItem('tab-viewer-sound', v); } catch { /* storage unavailable */ }
-      fillMenu();
+      store.set('sound', v);
+      soundChanged();
       if (was) play();
     }
 
@@ -1121,33 +1533,23 @@ if (typeof document !== 'undefined') {
       });
     }
 
-    // The sounds folder next to this page, one level of subfolders included. A server that gives no
-    // folder listing is asked for the usual file names instead.
+    // The sounds folder next to this page. A server that gives no folder listing is asked for the usual file names instead.
     const SOUNDS_DIR = 'sounds/';
     const SOUND_FILE = /\.(mp3|wav|ogg|m4a|flac|js)$/i;
     const KNOWN = ['gtr_clean.mp3', ...['electric_guitar_clean', 'overdriven_guitar', 'distortion_guitar', 'electric_guitar_muted',
       'electric_guitar_jazz', 'acoustic_guitar_steel', 'acoustic_guitar_nylon'].map(n => `${n}-mp3.js`)];
 
     async function findFolderSounds() {
-      const add = (url, rank) => {
-        const parts = decodeURIComponent(url).split('/'), name = parts.pop();
-        register(null, name, { id: url, url, rank, group: parts.join('/') + '/' });
-      };
-      const top = await listFolder(SOUNDS_DIR, SOUND_FILE);
-      if (!top) {
-        const found = await Promise.all(KNOWN.map(async n => {
-          try { return (await fetch(SOUNDS_DIR + n, { method: 'HEAD' })).ok ? n : null; } catch { return null; }
-        }));
-        found.filter(Boolean).forEach(n => add(SOUNDS_DIR + n, 1));
-        return;
-      }
-      top.files.forEach(u => add(u, 1));
-      const subs = await Promise.all(top.dirs.map(d => listFolder(d, SOUND_FILE)));
-      subs.forEach(sub => sub && sub.files.forEach(u => add(u, 0)));
+      const add = url => register(null, lastPart(url), { id: url, url });
+      const dir = await listFolder(SOUNDS_DIR, SOUND_FILE);
+      if (dir) return dir.files.forEach(add);
+      const found = await Promise.all(KNOWN.map(async n => {
+        try { return (await fetch(SOUNDS_DIR + n, { method: 'HEAD' })).ok ? n : null; } catch { return null; }
+      }));
+      found.filter(Boolean).forEach(n => add(SOUNDS_DIR + n));
     }
 
-    async function init() {
-      status('Loading sounds…');
+    async function findSounds() {
       if (location.protocol.startsWith('http')) await findFolderSounds();
       // A saved file that is also in the sounds folder is shown once, as the folder's copy.
       const inFolder = new Map([...sounds.values()].map(S => [S.name, S.id]));
@@ -1163,11 +1565,15 @@ if (typeof document !== 'undefined') {
           }
         }
       } catch { /* storage unavailable */ }
-      fillMenu();
-      refreshButtons();
+      soundChanged();
     }
+    const soundsFound = findSounds();
 
-    const nowSong = () => playing ? startSong + (ctx.currentTime - startCtx) * speed : songPos;
+    function nowSong() {
+      if (!playing) return songPos;
+      const m = earlier && ctx.currentTime < startCtx ? earlier : { startSong, startCtx };
+      return m.startSong + (ctx.currentTime - m.startCtx) * speed;
+    }
     const toCtx = songT => startCtx + (songT - startSong) / speed;
 
     function nearest(S, midi) {
@@ -1238,39 +1644,90 @@ if (typeof document !== 'undefined') {
       voices.push({ src, g, stopAt });
     }
 
+    const firstNote = (T, t) => { let i = 0; while (i < T.notes.length && T.notes[i].t < t - 0.001) i++; return i; };
+
+    // Hands notes to the audio clock a quarter of a second ahead. At the end of a repeated passage the next pass is
+    // lined up on that clock too, so the beat carries on without a gap; until the new pass starts sounding,
+    // the playhead still runs on the earlier pass.
     function schedule() {
       const T = tl(); if (!T || !playing) return;
       const tuning = state.tracks[state.cur].data.tuning || [64, 59, 55, 50, 45, 40];
-      const limit = startSong + (ctx.currentTime + 0.25 - startCtx) * speed;
-      while (nextNote < T.notes.length && T.notes[nextNote].t < limit) playNote(T.notes[nextNote++], tuning);
+      for (;;) {
+        const limit = startSong + (ctx.currentTime + 0.25 - startCtx) * speed, end = loop ? loop.to : Infinity;
+        while (nextNote < T.notes.length && T.notes[nextNote].t < Math.min(limit, end - 0.001)) playNote(T.notes[nextNote++], tuning);
+        if (limit < end) break;
+        const at = toCtx(end);
+        earlier = { startSong, startCtx };
+        startSong = loop.from; startCtx = at;
+        nextNote = firstNote(T, loop.from);
+      }
       const now = ctx.currentTime;
       voices = voices.filter(v => v.stopAt > now);
-      if (nowSong() > T.duration + 0.3) stop();
+      if (nowSong() > T.duration + 0.3) { pause(); songPos = T.duration; drawCursor(); updateBack(); }   // Play starts over from here
     }
 
+    /* ---- Repeating a passage ---- */
+
+    // The section around t, or four bars from t in a song without sections.
+    function passageAt(t) {
+      const T = tl(), marks = T.sections.length ? T.sections : T.bars, n = T.sections.length ? 1 : 4;
+      const i = indexAt(marks, t + 0.001), next = marks[i + n];
+      return { from: i < 0 ? 0 : marks[i].t, to: next ? next.t : T.duration };
+    }
+    function setLoop(l) {
+      loop = l && l.to - l.from > 0.1 ? l : null;
+      const el = $('#seekLoop'), T = tl();
+      el.hidden = !loop;
+      if (loop) { el.style.left = `${loop.from / T.duration * 100}%`; el.style.width = `${(loop.to - loop.from) / T.duration * 100}%`; }
+      $('#loopBtn').setAttribute('aria-pressed', String(!!loop));
+    }
+    // Moving out of the repeated passage repeats the one moved to.
+    const checkLoop = () => { if (loop && (songPos < loop.from - 0.001 || songPos >= loop.to - 0.001)) setLoop(passageAt(songPos)); };
+
+    /* ---- Keep the screen on while playing (browsers allow this only on https and localhost) ---- */
+
+    let wake = null;
+    async function keepAwake(on) {
+      try {
+        if (!on) { const w = wake; wake = null; if (w) await w.release(); return; }
+        if (wake || !navigator.wakeLock) return;
+        const w = await navigator.wakeLock.request('screen');
+        if (!playing) return void w.release();
+        wake = w; w.addEventListener('release', () => { if (wake === w) wake = null; });
+      } catch { /* not allowed, for example on low battery */ }
+    }
+    document.addEventListener('visibilitychange', () => { if (playing && !document.hidden) keepAwake(true); });
+
+    // The first use of a sound downloads and decodes it. Pausing or changing song meanwhile starts a new
+    // attempt number, and an attempt that is no longer the latest gives up quietly.
     async function play() {
-      const S = pick();
-      if (!S || !tl() || playing || starting) return;
-      audio().resume();
-      if (!S.pitched) {                                    // first use of this sound: decode it now
-        starting = true;
-        status(`Preparing ${S.name}…`);
-        try { await prepare(S); } catch (e) { status(`Could not use ${S.name}: ${e.message}`, true); return; } finally { starting = false; }
-        if (playing || pick() !== S) { describe(); return; }   // something changed while it was decoding
-      }
+      if (!tl() || playing) return;
+      const mine = ++attempt;
+      busy = true; refresh();
+      let S = null, problem = null;
+      try {
+        audio().resume();
+        await soundsFound;
+        S = pick();
+        if (S && !S.pitched) await prepare(S);
+      } catch (e) { problem = `Could not use ${S ? S.name : 'audio'}: ${e.message}`; }
+      if (mine !== attempt) return;
+      busy = false;
+      if (problem || !S) { refresh(); if (problem) notify(problem); else $('#soundMenu').showPopover(); return; }
+
       active = S;
-      describe();                                          // also replaces any old message with what is playing
       const T = tl();
-      if (songPos >= T.duration) songPos = 0;
-      startSong = songPos; startCtx = ctx.currentTime + 0.08;
-      nextNote = 0;
-      while (nextNote < T.notes.length && T.notes[nextNote].t < startSong - 0.001) nextNote++;
+      if (songPos >= T.duration) songPos = loop ? loop.from : 0;
+      checkLoop();
+      startSong = songPos; startCtx = ctx.currentTime + 0.08; earlier = null;
+      nextNote = firstNote(T, startSong);
       playing = true;
+      keepAwake(true);
       schedule();
       timer = setInterval(schedule, 25);
-      lastLine = -1;
+      lastLine = -1; following = true; manual = false;
       raf = requestAnimationFrame(frame);
-      refreshButtons();
+      refresh();
     }
 
     function silence() {
@@ -1282,29 +1739,49 @@ if (typeof document !== 'undefined') {
     }
 
     function pause() {
-      if (!playing) return;
-      songPos = nowSong();
-      playing = false;
-      clearInterval(timer); cancelAnimationFrame(raf);
-      silence();
-      refreshButtons(); drawCursor();
+      attempt++; busy = false;
+      if (playing) {
+        songPos = clamp(nowSong(), 0, tl().duration);
+        playing = false;
+        clearInterval(timer); cancelAnimationFrame(raf);
+        silence(); keepAwake(false);
+        drawCursor();
+      }
+      refresh();
     }
 
-    function stop() {
-      pause();
-      songPos = 0;
-      refreshButtons(); drawCursor(true);
-    }
+    function stop() { pause(); songPos = 0; drawCursor(); }
 
-    function seek(songT) {
-      const was = playing;
+    // show: scroll to the new position, for jumps made from the dock or the keyboard
+    function seek(songT, show) {
+      const was = playing || busy;
       pause();
-      songPos = Math.max(0, songT);
-      drawCursor(true);
+      songPos = clamp(songT, 0, tl().duration);
+      checkLoop();
+      drawCursor();
+      if (show) reveal(true); else updateBack();
       if (was) play();
     }
 
-    function setSpeed(v) { const was = playing; pause(); speed = v; if (was) play(); }
+    function setSpeed(v) {
+      v = clamp(Math.round(v * 100) / 100, 0.25, 1.5);
+      const was = playing || busy;
+      pause(); speed = v; if (was) play();
+      setText('#speedPct', `${Math.round(v * 100)}%`);
+      drawCursor();
+      $('#slower').disabled = v <= 0.25; $('#faster').disabled = v >= 1.5;
+    }
+
+    function setVolume(v, m) {
+      volume = v; mute = m;
+      if (master) master.gain.setTargetAtTime(m ? 0 : v / 100, ctx.currentTime, 0.01);
+      const shown = m ? 0 : v, el = $('#volume'), off = shown === 0;
+      el.value = shown; el.style.setProperty('--v', shown + '%');
+      $('#muteBtn use').setAttribute('href', off ? '#i-mute' : '#i-vol');
+      $('#muteBtn').setAttribute('aria-pressed', off);
+      $('#muteBtn').title = off ? 'Unmute' : 'Mute';
+      if (!m) store.set('volume', v);
+    }
 
     function frame() {
       if (!playing) return;
@@ -1312,177 +1789,202 @@ if (typeof document !== 'undefined') {
       raf = requestAnimationFrame(frame);
     }
 
-    // Place the cursor between the current column and the next one, in proportion to elapsed time.
-    function drawCursor(forceScroll) {
-      const el = cursorEl(), T = tl();
+    // Index of the last entry of a time-ordered list that starts at or before t (-1: none).
+    function indexAt(list, t) {
+      let lo = -1, hi = list.length - 1;
+      while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (list[mid].t <= t) lo = mid; else hi = mid - 1; }
+      return lo;
+    }
+    const sectionAt = (T, t) => T.sections[indexAt(T.sections, t + 0.001)];
+
+    // Place the playhead between the current column and the next one, in proportion to elapsed time.
+    function drawCursor() {
+      const el = $('#cursor'), T = tl();
       if (!el || !T || !T.cols.length || !state.colPos) { if (el) el.style.display = 'none'; return; }
-      const t = nowSong();
-      $('#time').textContent = `${fmt(Math.min(t, T.duration))} / ${fmt(T.duration)}`;
-      const cols = T.cols;
-      let lo = 0, hi = cols.length - 1;
-      while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (cols[mid].t <= t) lo = mid; else hi = mid - 1; }
-      const a = cols[lo], pa = state.colPos.get(a.c);
+      const t = clamp(nowSong(), 0, T.duration), cols = T.cols;
+      const i = Math.max(0, indexAt(cols, t)), a = cols[i], b = cols[i + 1];
+
+      const part = T.duration ? t / T.duration : 0, section = sectionAt(T, t);
+      setText('#timeNow', fmt(t)); setText('#timeAll', fmt(T.duration));
+      const bpm = `${Math.round(T.tempos[Math.max(0, indexAt(T.tempos, t + 0.001))].bpm * speed)} bpm`;
+      setText('#barCur', `Bar ${a.mi + 1}`); setText('#barAll', ` of ${T.bars.length}`);
+      setText('#sectionName', section ? section.name : 'Start');
+      setLabel('#sectionBtn', `Section: ${section ? section.name : 'start'}`);
+      setText('#speedBpm', bpm);
+      setLabel('#speedVal', `Speed: ${Math.round(speed * 100)}%, ${bpm}`);
+      $('#seekFill').style.transform = `scaleX(${part})`;
+      $('#seekThumb').style.left = `${part * 100}%`;
+      seekEl.setAttribute('aria-valuenow', Math.round(t));
+      seekEl.setAttribute('aria-valuetext', `${fmt(t)}, bar ${a.mi + 1}${section ? ', ' + section.name : ''}`);
+
+      const pa = state.colPos.get(a.c);
       if (!pa) { el.style.display = 'none'; return; }
       let x = pa.x;
-      const b = cols[lo + 1];
       if (t > a.t) {
         const pb = b && state.colPos.get(b.c);
         const target = pb && pb.li === pa.li ? pb.x : pa.endX;
         const span = (b ? b.t : a.end) - a.t;
-        x = pa.x + (target - pa.x) * Math.min(1, Math.max(0, span > 0 ? (t - a.t) / span : 0));
+        x = pa.x + (target - pa.x) * clamp(span > 0 ? (t - a.t) / span : 0, 0, 1);
       }
-      const svg = state.svgs[pa.li], sys = state.systems[pa.li], z = opts.zoom / 100;
+      const svg = state.svgs[pa.li], sys = state.systems[pa.li], z = sys.z;
       // SVG elements have no offsetLeft/offsetTop, so measure the line relative to its container.
       const sr = svg.getBoundingClientRect(), or = out.getBoundingClientRect();
       el.style.display = 'block';
       el.style.height = `${(sys.cBot - sys.cTop) * z}px`;
-      el.style.transform = `translate(${sr.left - or.left + x * z - 1}px, ${sr.top - or.top + sys.cTop * z}px)`;
+      el.style.transform = `translate(${sr.left - or.left + x * z - 1.5}px, ${sr.top - or.top + sys.cTop * z}px)`;
 
-      if ($('#follow').checked && (pa.li !== lastLine || forceScroll) && (playing || forceScroll === 'seek')) {
+      if (litCol !== a.c) {                                // colour the notes being played
+        lit.forEach(g => g.classList.remove('now'));
+        lit = [...svg.querySelectorAll(`g[data-m="${a.mi}"][data-c="${a.ci}"]`)];
+        lit.forEach(g => g.classList.add('now'));
+        litCol = a.c;
+      }
+      if (playing && pa.li !== lastLine) {
         lastLine = pa.li;
-        const r = svg.getBoundingClientRect(), headH = document.querySelector('header').offsetHeight;
-        if (r.top < headH + 8 || r.bottom > innerHeight - 8) {
-          window.scrollTo({ top: scrollY + r.top - headH - 24, behavior: playing ? 'smooth' : 'auto' });
-        }
+        if (following) reveal();
+        else { following = lineVisible(); updateBack(); }  // the music has reached what the person is looking at
       }
     }
 
-    function refreshButtons() {
-      const ready = sounds.size > 0 && state.tracks.length > 0;
-      $('#playBtn').disabled = !ready;
-      $('#stopBtn').disabled = !ready;
-      $('#playBtn').textContent = playing ? '❚❚ Pause' : '▶ Play';
-      $('#playBtn').classList.toggle('on', playing);
+    /*
+      ---- Following the playhead ----
+      The page scrolls along with the music. Scrolling by hand far enough to lose the current line switches that off
+      until the line is in view again; the Back to playhead button brings it back, also when paused.
+    */
+    const lineNow = () => {
+      const T = tl(); if (!T || !T.cols.length || !state.colPos) return null;
+      const p = state.colPos.get(T.cols[Math.max(0, indexAt(T.cols, nowSong()))].c);
+      return p ? p.li : null;
+    };
+    const view = () => ({ top: getComputedStyle($('#bar')).position === 'sticky' ? $('#bar').offsetHeight : 0, bottom: innerHeight - $('#dock').offsetHeight });
+    // Whether most of the current line shows (or, for a line taller than the view, whether it fills most of the view).
+    function lineVisible() {
+      const li = lineNow(); if (li == null) return true;
+      const r = state.svgs[li].getBoundingClientRect(), v = view();
+      return Math.min(r.bottom, v.bottom) - Math.max(r.top, v.top) >= 0.7 * Math.min(r.height, v.bottom - v.top);
     }
 
+    // Scrolls when the current line, or the one after it (so there is something to read ahead), is out of view.
+    function reveal(jump) {
+      following = true; manual = false; $('#backBtn').hidden = true;
+      const li = lineNow(); if (li == null) return;
+      const r = state.svgs[li].getBoundingClientRect(), next = state.svgs[li + 1], v = view();
+      if (r.top >= v.top && (next ? next.getBoundingClientRect() : r).bottom <= v.bottom) return;
+      const calm = jump || matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: scrollY + r.top - v.top - 12, behavior: calm ? 'auto' : 'smooth' });
+    }
+    function updateBack() {
+      $('#backBtn').hidden = !tl() || (playing ? following : songPos === 0) || lineVisible();
+    }
+    function scrolled() {
+      if (playing && manual) following = lineVisible();
+      updateBack();
+    }
+
+    function refresh() {
+      const b = $('#playBtn'), on = playing || busy;
+      b.classList.toggle('on', playing); b.classList.toggle('busy', busy);
+      b.setAttribute('aria-label', busy ? 'Loading the sound' : on ? 'Pause' : 'Play');
+      b.title = (on ? 'Pause' : 'Play') + ' (Space)';
+      updateBack();
+    }
+
+    setVolume(volume, false);
+
     return {
-      init, addSound, removeSound, setChoice, describe, play, pause, stop, seek, setSpeed, drawCursor, refreshButtons,
-      toggle: () => (playing ? pause() : play()),
-      setVolume: v => { if (master) master.gain.value = v; },
+      play, pause, stop, seek, setSpeed, reveal, scrolled, view, addSound, soundChanged, sectionAt, fmt,
+      toggle: () => (playing || busy ? pause() : play()),
+      speed: () => speed,
+      time: () => clamp(nowSong(), 0, tl().duration),
+      isPlaying: () => playing || busy,
+      setVolume: v => setVolume(v, false),
+      toggleMute: () => (mute || volume === 0 ? setVolume(volume || 80, false) : setVolume(volume, true)),
+      byHand() { manual = true; },
+      followedLine: () => (playing && following ? lineNow() : null),
+      redrawn() { lit = []; litCol = null; drawCursor(); lastLine = -1; updateBack(); },
+      preview(t) { songPos = t; drawCursor(); reveal(true); },
+      toggleLoop() { if (tl()) setLoop(loop ? null : passageAt(Math.min(nowSong(), tl().duration - 0.01))); },
+      clearLoop: () => setLoop(null),
+      keepPlace(change) {                                  // switch track without losing the position in the song
+        const was = playing || busy;
+        pause(); change();
+        songPos = Math.min(songPos, tl().duration);
+        drawCursor(); updateBack();
+        if (was) play();
+      },
       seekToColumn(mi, ci) {
+        const T = tl(), col = T && T.cols.find(c => c.mi === mi && c.ci === ci);
+        if (col) seek(Math.max(0, col.t));
+      },
+      seekBars(d) {                                        // back: to the start of this bar first, then to earlier ones
         const T = tl(); if (!T) return;
-        const col = T.cols.find(c => c.mi === mi && c.ci === ci);
-        if (col) seek(col.t);
+        const t = nowSong(), i = Math.max(0, indexAt(T.bars, t + 0.001));
+        const j = d < 0 && t - T.bars[i].t > 0.4 ? i : i + d;
+        seek(T.bars[clamp(j, 0, T.bars.length - 1)].t, true);
       },
     };
   })();
 
-  function exportSvg() {
-    const T = state.tracks[state.cur], sum = trackSummary(T.data);
-    const W = Math.max(...state.systems.map(s => s.W));
-    let y = 40, body = '';
-    for (const s of state.systems) { body += `<g transform="translate(0,${y})">${s.inner}</g>`; y += s.H + 6; }
-    const vars = 'svg{--bg:#fff;--fg:#1d1d1f;--muted:#86868b;--line:#9c988f;--staff:#c4c0b7;--accent:#b4432b;--chord:#2a5d9f;--tag:#ece6d8;--hl:transparent}';
-    const doc = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${y + 10}" width="${W}" height="${y + 10}">` +
-      `<style>${vars}${$('#svgStyle').textContent}</style>${$('#sprites').innerHTML}` +
-      `<rect width="100%" height="100%" fill="#fff"/>` +
-      `<text x="${G.STAFF_X}" y="24" style="font:700 16px system-ui,sans-serif;fill:#1d1d1f">${esc(sum.title)}</text>${body}</svg>`;
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([doc], { type: 'image/svg+xml' }));
-    a.download = T.name.replace(/\.json$/i, '') + '.svg';
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  }
+  /* ======================= Opening files ======================= */
 
-  function fillTrackMenu() {
-    trackSel.innerHTML = state.tracks.map((t, i) =>
-      `<option value="${i}">${esc(t.data.partId != null ? t.data.partId : '?')} · ${esc(t.data.name || t.name)}</option>`).join('');
-    trackSel.value = state.cur;
-  }
-
-  async function loadFiles(files) {
-    const errs = [];
-    let firstNew = null;
+  // Reads track files and works out their timing, so a damaged file is reported here instead of failing later.
+  async function readTracks(files) {
+    const good = [], errs = [];
     for (const f of files) {
       try {
         const data = JSON.parse(await f.text());
-        if (!data || !Array.isArray(data.measures)) throw new Error('not a track file (no "measures" list)');
-        const entry = { name: f.name, data };
-        const i = state.tracks.findIndex(t => t.name === f.name);
-        if (i >= 0) state.tracks[i] = entry; else state.tracks.push(entry);
-        if (!firstNew) firstNew = entry;
+        if (!data || !Array.isArray(data.measures) || !data.measures.length) throw new Error('not a track file (it has no list of "measures")');
+        const T = { name: f.name, data };
+        try { T.prepared = prepareTrack(data); T.timeline = buildTimeline(T.prepared); } catch { /* reported below */ }
+        if (!T.timeline || !T.timeline.cols.length || !(T.timeline.duration > 0)) throw new Error('the track is empty or damaged');
+        good.push(T);
       } catch (e) { errs.push(`${f.name}: ${e.message}`); }
     }
-    state.tracks.sort((a, b) => (a.data.partId ?? 1e9) - (b.data.partId ?? 1e9) || a.name.localeCompare(b.name));
-    if (firstNew) { state.cur = state.tracks.indexOf(firstNew); player.stop(); }   // set the track first: stop() redraws the cursor for it
-    errors.textContent = errs.join('\n');
-    fillTrackMenu();
-    render();
-    player.describe();
+    if (errs.length) notify(errs.join('\n'));
+    return good;
+  }
+  const inOrder = list => list.sort((a, b) => (a.data.partId ?? 1e9) - (b.data.partId ?? 1e9) || a.name.localeCompare(b.name));
+
+  // Shows the given tracks from the start, at the speed last used for the song.
+  function show(tracks, cur, label, id) {
+    player.stop(); player.clearLoop();
+    Object.assign(state, { tracks, cur, song: label }); songId = id;
+    if (id) player.setSpeed(saved('speed:' + id, 1, 0.25, 1.5));
+    window.scrollTo(0, 0);
+    render(); trackChanged(); fillSongs();
+    if (document.activeElement === document.body) $('#playBtn').focus({ preventScroll: true });
   }
 
-  $('#openBtn').onclick = () => $('#fileInput').click();
-  function forgetTab() {                     // files opened by hand: the Tab menu and the address no longer name the song shown
-    $('#tabSel').value = '';
-    if (location.search) history.replaceState(null, '', location.pathname);
-  }
-  $('#fileInput').onchange = e => { forgetTab(); loadFiles([...e.target.files]); e.target.value = ''; };
-  trackSel.onchange = () => { player.stop(); state.cur = +trackSel.value; render(); player.describe(); window.scrollTo(0, 0); };
-  $('#printBtn').onclick = () => window.print();
-  $('#svgBtn').onclick = exportSvg;
-
-  $('#playBtn').onclick = () => player.toggle();
-  $('#stopBtn').onclick = () => { player.stop(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
-  $('#speedSel').onchange = e => player.setSpeed(+e.target.value);
-  $('#volume').oninput = e => player.setVolume(e.target.value / 100);
-  async function loadSounds(files) {
+  // Files opened by hand replace the song from the tabs folder, and the address no longer names it.
+  async function openByHand(files) {
     if (!files.length) return;
-    player.pause();
-    $('#sndStatus').textContent = 'Loading sounds…';
-    const errs = [];
-    for (const f of files) { const err = await player.addSound(await f.arrayBuffer(), f.name); if (err) errs.push(err); }
-    player.describe();
-    if (errs.length) { $('#sndStatus').textContent = errs.join(' · '); $('#sndStatus').classList.add('warn'); }
+    clearMessage();
+    const mine = ++openCount, good = await readTracks(files);
+    if (!good.length || mine !== openCount) return;
+    const kept = state.song ? [] : state.tracks.filter(t => !good.some(g => g.name === t.name));
+    const first = good[0], all = inOrder([...kept, ...good]);
+    if (location.search) history.replaceState(null, '', location.pathname);
+    show(all, all.indexOf(first), null, null);
   }
-  const isSoundFile = f => !/\.json$/i.test(f.name) && (f.type.startsWith('audio/') || /\.(mp3|wav|ogg|m4a|js)$/i.test(f.name));
 
-  $('#soundBtn').onclick = () => $('#soundInput').click();
-  $('#soundInput').onchange = e => { const fs = [...e.target.files]; e.target.value = ''; loadSounds(fs); };
-  $('#soundSel').onchange = e => player.setChoice(e.target.value);
-  $('#soundDel').onclick = () => player.removeSound($('#soundSel').value);
-  // Click any beat to move the cursor there (and keep playing from there if playing).
-  out.addEventListener('click', e => {
-    const hit = e.target.closest('[data-m]');
-    if (hit) player.seekToColumn(+hit.dataset.m, +hit.dataset.c);
-  });
-  addEventListener('keydown', e => {
-    if (e.code !== 'Space' || e.target.closest('input, select, button, textarea')) return;
-    e.preventDefault();
-    player.toggle();
-  });
-
-  document.querySelectorAll('[data-opt]').forEach(el => {
-    el.addEventListener('input', () => {
-      const k = el.dataset.opt;
-      opts[k] = el.type === 'checkbox' ? el.checked : (k === 'spacing' ? el.value : +el.value);
-      render();
-    });
-  });
-
-  let dragDepth = 0;
-  addEventListener('dragenter', e => { e.preventDefault(); dragDepth++; document.body.classList.add('dragging'); });
-  addEventListener('dragleave', () => { if (--dragDepth <= 0) { dragDepth = 0; document.body.classList.remove('dragging'); } });
-  addEventListener('dragover', e => e.preventDefault());
-  addEventListener('drop', e => {
-    e.preventDefault(); dragDepth = 0; document.body.classList.remove('dragging');
-    const all = [...e.dataTransfer.files];
-    const files = all.filter(f => /\.json$/i.test(f.name) || f.type === 'application/json');
-    loadSounds(all.filter(isSoundFile));
-    if (files.length) { forgetTab(); loadFiles(files); }
-  });
-
-  let resizeTimer, lastWidth = out.clientWidth;
-  addEventListener('resize', () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => { if (out.clientWidth !== lastWidth) { lastWidth = out.clientWidth; render(); } }, 150);
-  });
+  // One added sound is used straight away; several are a set to match tracks with.
+  async function addSounds(files) {
+    if (!files.length) return;
+    clearMessage();
+    const errs = [];
+    for (const f of files) { const err = await player.addSound(await f.arrayBuffer(), f.name, files.length === 1); if (err) errs.push(err); }
+    if (errs.length) notify(errs.join('\n'));
+    else notify(files.length === 1 ? `Added ${files[0].name}.` : `Added ${files.length} sounds. Choose one from the sound menu, or let the track decide.`, true);
+  }
+  const isTrackFile = f => /\.json$/i.test(f.name) || f.type === 'application/json';
+  const isSoundFile = f => !isTrackFile(f) && (f.type.startsWith('audio/') || /\.(mp3|wav|ogg|m4a|flac|js)$/i.test(f.name));
 
   /* ---- The tabs folder ---- */
 
   const TABS_DIR = 'tabs/';
-  let tabEntries = [];                     // { id, label, files: [url] }: one per song
+  let tabEntries = [], songId = null, openCount = 0;   // entries: { id, label, tracks, files: [url] }, one per song
   // "AmericanIdiotGreenDay.json" → "American Idiot Green Day"
-  const prettyName = s => s.replace(/\.json$/i, '').replace(/[_-]+/g, ' ').replace(/([a-z])([A-Z0-9])/g, '$1 $2').trim();
+  function prettyName(s) { return s.replace(/\.json$/i, '').replace(/[_-]+/g, ' ').replace(/([a-z])([A-Z0-9])/g, '$1 $2').trim(); }
 
   async function fetchTrack(url) {
     const r = await fetch(url);
@@ -1496,59 +1998,209 @@ if (typeof document !== 'undefined') {
     if (!top) return [];
     const entries = top.files.map(u => ({ id: u, label: prettyName(lastPart(u)), files: [u] }));
     const subs = await Promise.all(top.dirs.map(d => listFolder(d, /\.json$/i)));
-    top.dirs.forEach((d, i) => {
-      const n = subs[i] ? subs[i].files.length : 0;
-      if (n) entries.push({ id: d, label: `${prettyName(lastPart(d))} (${n} tracks)`, files: subs[i].files });
-    });
+    top.dirs.forEach((d, i) => { if (subs[i] && subs[i].files.length) entries.push({ id: d, label: prettyName(lastPart(d)), files: subs[i].files }); });
     return entries.sort((a, b) => a.label.localeCompare(b.label));
   }
 
-  // A song opens at its first track in the track menu, not at the first file listed.
-  function showFirstTrack() {
-    if (state.cur === 0 || !state.tracks.length) return;
-    state.cur = 0; trackSel.value = 0; render(); player.describe();
+  function fillSongs() {
+    const items = tabEntries.map(e => ({
+      label: e.label, detail: e.files.length > 1 ? `${e.files.length} tracks` : '', current: e.id === songId, pick: () => openSong(e),
+    }));
+    fillMenu($('#songMenu ul'), items);
+    fillMenu($('#homeList'), items);
+    $('#homeList').hidden = !items.length;
+    $('#homeOpen').classList.toggle('quiet', !!items.length);
+    const http = location.protocol.startsWith('http');
+    $('#homeTitle').textContent = items.length ? 'Choose a song' : 'Open a guitar tab';
+    $('#homeText').innerHTML = items.length ? 'These are the files in the <code>tabs</code> folder.<span class="mouse"> You can also drop track files anywhere on this page.</span>'
+      : 'Choose one or more track files in JSON format<span class="mouse">, or drop them anywhere on this page</span>. Each file is one track.' +
+        (http ? '' : ' To list the <code>tabs</code> folder here, serve this page from a local web server, for example with <code>python -m http.server</code>.');
   }
 
-  // Replaces the open tracks with the chosen song's, and puts it in the address (?src=…) so a reload or bookmark reopens it.
-  async function openTab(id) {
-    const e = tabEntries.find(x => x.id === id);
-    if (!e) return;
-    $('#tabSel').value = id;
-    try {
-      const files = await Promise.all(e.files.map(fetchTrack));
-      player.stop();
-      state.tracks = []; state.cur = 0;
-      await loadFiles(files);
-      showFirstTrack();
-      try { localStorage.setItem('tab-viewer-tab', id); } catch { /* storage unavailable */ }
-      history.replaceState(null, '', '?' + e.files.map(f => 'src=' + f).join('&'));   // listing URLs are already %-encoded
-      window.scrollTo(0, 0);
-    } catch (err) { errors.textContent = err.message; }
+  // Replaces the open tracks with urls' and opens the first track. Returns false when that failed or another song was picked meanwhile.
+  async function openUrls(urls, label, id) {
+    const mine = ++openCount;
+    clearMessage();
+    let files;
+    try { files = await Promise.all(urls.map(fetchTrack)); } catch (e) { if (mine === openCount) notify(`Could not open the tab. ${e.message}`); return false; }
+    const good = mine === openCount ? await readTracks(files) : [];
+    if (!good.length || mine !== openCount) return false;
+    show(inOrder(good), 0, label, id);
+    return true;
   }
-  $('#tabSel').onchange = e => { if (e.target.value) openTab(e.target.value); };
+
+  // The song goes into the address (?src=…) so a reload or bookmark reopens it.
+  async function openSong(e) {
+    if (!await openUrls(e.files, e.label, e.id)) return;
+    store.set('tab', e.id);
+    history.replaceState(null, '', '?' + e.files.map(f => 'src=' + f).join('&'));   // listing URLs are already %-encoded
+  }
 
   async function start() {
-    if (!location.protocol.startsWith('http')) return;
-    const srcs = new URLSearchParams(location.search).getAll('src');
-    tabEntries = await findTabs();
-    $('#tabPick').hidden = !tabEntries.length;
-    $('#tabSel').innerHTML = '<option value="">Choose a tab…</option>' +
-      tabEntries.map(e => `<option value="${esc(e.id)}">${esc(e.label)}</option>`).join('');
-    // ?src=tabs/4.json&src=tabs/AmericanIdiotGreenDay.json opens those files; otherwise reopen the last tab picked.
-    if (srcs.length) {
-      const same = tabEntries.find(e => e.files.length === srcs.length && e.files.every((f, i) => decodeURIComponent(f) === srcs[i]));
-      $('#tabSel').value = same ? same.id : '';
-      try { await loadFiles(await Promise.all(srcs.map(fetchTrack))); showFirstTrack(); } catch (e) { errors.textContent = e.message; }
-    } else {
-      let last = null;
-      try { last = localStorage.getItem('tab-viewer-tab'); } catch { /* storage unavailable */ }
-      if (last && tabEntries.some(e => e.id === last)) openTab(last);
+    if (location.protocol.startsWith('http')) {
+      const srcs = new URLSearchParams(location.search).getAll('src');
+      tabEntries = await findTabs();
+      // ?src=tabs/4.json&src=tabs/AmericanIdiotGreenDay.json opens those files; otherwise reopen the last song picked.
+      if (srcs.length) {
+        const same = tabEntries.find(e => e.files.length === srcs.length && e.files.every((f, i) => decodeURIComponent(f) === srcs[i]));
+        await openUrls(srcs, same ? same.label : null, same ? same.id : null);
+      } else {
+        const last = tabEntries.find(e => e.id === store.get('tab'));
+        if (last) await openSong(last);
+      }
     }
+    state.started = true;
+    fillSongs();
+    if (!state.tracks.length) render();
   }
 
+  /* ======================= Controls ======================= */
+
+  // Whether the person is moving around with the keyboard. After a mouse click on a button, Space should
+  // still play or pause instead of pressing that button again.
+  let byKeyboard = false;
+  addEventListener('pointerdown', () => { byKeyboard = false; }, true);
+  addEventListener('keydown', e => { if (e.key === 'Tab' || e.key === 'Enter' || e.key.startsWith('Arrow')) byKeyboard = true; }, true);
+
+  document.querySelectorAll('[data-open-files]').forEach(b => { b.onclick = () => { closeMenus(); $('#fileInput').click(); }; });
+  $('#fileInput').onchange = e => { const fs = [...e.target.files]; e.target.value = ''; openByHand(fs); };
+  $('#addSound').onclick = () => { closeMenus(); $('#soundInput').click(); };
+  $('#soundInput').onchange = e => { const fs = [...e.target.files]; e.target.value = ''; addSounds(fs); };
+
+  $('#playBtn').onclick = () => player.toggle();
+  $('#loopBtn').onclick = () => player.toggleLoop();
+  $('#toStart').onclick = () => { player.seek(0); window.scrollTo(0, 0); };
+  function changeSpeed(v) { player.setSpeed(v); if (songId) store.set('speed:' + songId, player.speed()); }
+  $('#slower').onclick = () => changeSpeed(player.speed() - 0.05);
+  $('#faster').onclick = () => changeSpeed(player.speed() + 0.05);
+  $('#volume').oninput = e => player.setVolume(+e.target.value);
+  $('#muteBtn').onclick = () => player.toggleMute();
+  $('#backBtn').onclick = () => player.reveal();
+
+  $('#speedMenu').addEventListener('beforetoggle', e => {
+    if (e.newState !== 'open') return;
+    fillMenu($('#speedMenu ul'), [0.5, 0.6, 0.7, 0.75, 0.8, 0.9, 1, 1.1, 1.25].map(v => (
+      { label: `${Math.round(v * 100)}%`, current: Math.abs(v - player.speed()) < 0.001, pick: () => changeSpeed(v) })));
+  });
+  $('#sectionMenu').addEventListener('beforetoggle', e => {
+    if (e.newState !== 'open') return;
+    const T = state.tracks[state.cur].timeline, now = player.sectionAt(T, player.time());
+    fillMenu($('#sectionMenu ul'), T.sections.map(s => ({ label: s.name, detail: player.fmt(s.t), current: s === now, pick: () => player.seek(s.t, true) })));
+  });
+
+  /* ---- View ---- */
+
+  function setZoom(v) {
+    opts.zoom = clamp(v, 60, 200);
+    store.set('zoom', opts.zoom);
+    showView(); render();
+  }
+  function showView() {
+    $('#zoomVal').textContent = `${opts.zoom}%`;
+    $('#smaller').disabled = opts.zoom <= 60; $('#larger').disabled = opts.zoom >= 200;
+    $('#rhythm').checked = opts.rhythm;
+  }
+  $('#smaller').onclick = () => setZoom(opts.zoom - 10);
+  $('#larger').onclick = () => setZoom(opts.zoom + 10);
+  $('#rhythm').onchange = e => { opts.rhythm = e.target.checked; store.set('rhythm', opts.rhythm ? '1' : '0'); render(); };
+
+  /* ---- Seek bar ---- */
+
+  const seekTime = e => {
+    const r = seekEl.getBoundingClientRect();
+    return clamp((e.clientX - r.left) / r.width, 0, 1) * state.tracks[state.cur].timeline.duration;
+  };
+  function seekTip(e) {
+    const T = state.tracks[state.cur].timeline, t = seekTime(e), s = player.sectionAt(T, t), tip = $('#seekTip');
+    tip.textContent = `${s ? s.name + '  ' : ''}${player.fmt(t)}`;
+    tip.hidden = false;
+    const w = seekEl.clientWidth, half = tip.offsetWidth / 2;
+    tip.style.left = `${clamp(t / T.duration * w, half, w - half)}px`;
+  }
+  let dragging = false, resume = false;
+  seekEl.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    dragging = true; resume = player.isPlaying();
+    seekEl.setPointerCapture(e.pointerId);
+    player.pause(); player.preview(seekTime(e)); seekTip(e);
+  });
+  seekEl.addEventListener('pointermove', e => { if (dragging) player.preview(seekTime(e)); seekTip(e); });
+  const endDrag = () => { if (!dragging) return; dragging = false; $('#seekTip').hidden = true; player.seek(player.time()); if (resume) player.play(); };
+  seekEl.addEventListener('pointerup', endDrag);
+  seekEl.addEventListener('pointercancel', endDrag);
+  seekEl.addEventListener('pointerleave', () => { if (!dragging) $('#seekTip').hidden = true; });
+
+  /* ---- Sheet: click any beat to move the playhead there (and keep playing from there if playing) ---- */
+
+  out.addEventListener('click', e => {
+    const hit = e.target.closest('[data-m]');
+    if (hit) player.seekToColumn(+hit.dataset.m, +hit.dataset.c);
+  });
+  addEventListener('wheel', e => { if (!e.ctrlKey && !e.target.closest('[popover], #dock')) player.byHand(); }, { passive: true });
+  addEventListener('touchmove', e => { if (!e.target.closest('[popover], #dock')) player.byHand(); }, { passive: true });
+  addEventListener('pointerdown', e => { if (e.clientX >= document.documentElement.clientWidth) player.byHand(); });   // scrollbar
+  addEventListener('scroll', () => player.scrolled(), { passive: true });
+
+  /* ---- Keyboard ---- */
+
+  addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || !state.tracks.length || e.target.closest('[popover]')) return;
+    const onSeek = e.target === seekEl, field = e.target.closest('input');
+    if (e.key === ' ') {
+      if (byKeyboard && e.target.closest('button')) return;
+      if (!e.repeat) { if (e.target !== document.body) e.target.blur(); player.toggle(); }
+    } else if (field) return;
+    else if (e.key === 'ArrowLeft' || (onSeek && e.key === 'ArrowDown')) player.seekBars(-1);
+    else if (e.key === 'ArrowRight' || (onSeek && e.key === 'ArrowUp')) player.seekBars(1);
+    else if (e.key === 'Home') { player.seek(0); window.scrollTo(0, 0); }
+    else if (e.key === 'End' && onSeek) player.seekBars(1e6);
+    else if (e.key === 'l' || e.key === 'L') { if (!e.repeat) player.toggleLoop(); }
+    else if (e.key === '-' || e.key === '−') changeSpeed(player.speed() - 0.05);
+    else if (e.key === '+' || e.key === '=') changeSpeed(player.speed() + 0.05);
+    else { if (['PageUp', 'PageDown', 'ArrowUp', 'ArrowDown', 'End'].includes(e.key)) player.byHand(); return; }
+    e.preventDefault();
+  });
+
+  /* ---- Drag and drop, window size ---- */
+
+  let dragDepth = 0;
+  const hasFiles = e => e.dataTransfer && [...e.dataTransfer.types].includes('Files');
+  addEventListener('dragenter', e => { if (!hasFiles(e)) return; e.preventDefault(); dragDepth++; document.body.classList.add('dragging'); });
+  addEventListener('dragleave', e => { if (hasFiles(e) && --dragDepth <= 0) { dragDepth = 0; document.body.classList.remove('dragging'); } });
+  addEventListener('dragover', e => { if (hasFiles(e)) e.preventDefault(); });
+  addEventListener('drop', e => {
+    if (!hasFiles(e)) return;
+    e.preventDefault(); dragDepth = 0; document.body.classList.remove('dragging');
+    const all = [...e.dataTransfer.files], tracks = all.filter(isTrackFile), snds = all.filter(isSoundFile);
+    openByHand(tracks); addSounds(snds);
+    if (all.length && !tracks.length && !snds.length) notify('These files are neither tab files (.json) nor sound files (.mp3, .wav, .ogg, .js).');
+  });
+
+  // Turning a phone can reset the scroll position before this page hears about it, so the reading place is noted
+  // whenever scrolling settles, and the last one noted is used once the new width is known.
+  let resizeTimer, placeTimer, lastPlace = null, turning = false, lastWidth = out.clientWidth;
+  addEventListener('scroll', () => {
+    clearTimeout(placeTimer);
+    placeTimer = setTimeout(() => { if (!turning) lastPlace = readingPlace(); }, 100);
+  }, { passive: true });
+  addEventListener('resize', () => {
+    if (!printing && out.clientWidth !== lastWidth) turning = true;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      turning = false;
+      if (printing || out.clientWidth === lastWidth) return;          // a phone's address bar sliding away changes only the height
+      closeMenus();
+      lastWidth = out.clientWidth; render(lastPlace);
+    }, 150);
+  });
+
+  let screenY = 0;
+  addEventListener('beforeprint', () => { screenY = scrollY; printing = true; render(); });
+  addEventListener('afterprint', () => { printing = false; render(); window.scrollTo(0, screenY); });
+
   legend();
+  showView();
   render();
-  player.init();
   start();
 }
 

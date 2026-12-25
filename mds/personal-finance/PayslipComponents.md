@@ -106,3 +106,18 @@ Most payslips show **YTD (Year-to-Date)** figures alongside the monthly ones. Th
 4. PF deduction matches the credit in your EPFO passbook (check the EPFO portal or app).
 5. TDS looks reasonable for your chosen regime. If it jumps suddenly, check whether you missed submitting investment proofs.
 6. Keep every payslip. They are needed for loans, visas, rental agreements and tax disputes.
+
+## Cheatsheet
+
+The examples use the figures from the worked example above.
+
+| Term | Definition | Calculation | Example (₹) |
+|---|---|---|---|
+| **CTC** | Employer's total yearly spend on you | Yearly gross + employer PF + gratuity + other employer-paid costs | 11,49,540 + 21,600 + 28,860 = 12,00,000 |
+| **Basic** | Core pay, the base for PF, gratuity and HRA | Set by the employer, usually 40-50% of CTC | 50% of 12,00,000 ÷ 12 = 50,000 a month |
+| **Gross** | Monthly earnings before deductions | Basic + HRA + allowances + any bonus | 50,000 + 20,000 + 25,795 = 95,795 |
+| **Employee PF** | Your own retirement contribution | 12% of Basic, or 12% of 15,000 if capped | 12% × 15,000 = 1,800 a month |
+| **Gratuity** | Lump sum paid when you leave after about 5 years | Last monthly Basic × 15/26 × years of service | 50,000 × 15/26 × 5 = 1,44,231 |
+| **Taxable income** | The yearly amount income tax is worked out on | Yearly gross − standard deduction (75,000, new regime) | 11,49,540 − 75,000 = 10,74,540 |
+| **TDS** | Income tax your employer deducts in advance | Estimated yearly tax ÷ 12 | 0, as income is under the rebate limit |
+| **Net pay** | Amount credited to your bank account | Gross − (employee PF + professional tax + TDS) | 95,795 − 2,000 = 93,795 |
