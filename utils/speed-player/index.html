@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121715">
+<title>Speed Player</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6e5b'/%3E%3Cpath d='M7 9l9 7-9 7zM16 9l9 7-9 7z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #ffffff; --raised: #ffffff; --border: #84918c; --fg: #15201c; --muted: #586660;
+    --accent: #0b6e5b; --on-accent: #ffffff; --track: #dfe6e3; --danger: #a8321c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #121715; --raised: #222a27; --border: #6f7d77; --fg: #e7edea; --muted: #9aa8a2;
+      --accent: #62d0b4; --on-accent: #06231c; --track: #2b3531; --danger: #ff9b80;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; min-height: 100dvh; padding: 24px;
+    display: grid; place-items: center;
+    background: var(--bg); color: var(--fg);
+    font: 16px/1.45 "Segoe UI Variable Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { width: 100%; max-width: 400px; }
+  h1 { margin: 0 0 24px; font-size: 24px; font-weight: 650; letter-spacing: -.015em; }
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  label { display: block; margin-bottom: 6px; font-size: 14px; color: var(--muted); }
+  select {
+    width: 100%; height: 48px; padding: 0 12px; font: inherit; color: inherit;
+    background: var(--raised); border: 1px solid var(--border); border-radius: 8px;
+  }
+  button {
+    width: 100%; height: 112px; font: inherit; font-size: 20px; font-weight: 600;
+    color: var(--on-accent); background: var(--accent); border: 0; border-radius: 12px;
+    cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  @media (hover: hover) { button:hover { background: color-mix(in srgb, var(--accent) 88%, var(--fg)); } }
+  button:active { background: color-mix(in srgb, var(--accent) 80%, var(--fg)); }
+  button:disabled { opacity: .6; cursor: default; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #meter { height: 6px; margin: 20px 0 10px; border-radius: 3px; background: var(--track); overflow: hidden; }
+  #level { height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+  #status { margin: 0; min-height: 3em; font-size: 14px; color: var(--muted); }
+  #status.error { color: var(--danger); }
+
+  /* Phones: the button fills the free space, so it can be hit without looking or putting the guitar down. */
+  @media (max-width: 600px), (max-height: 500px) {
+    body {
+      display: block;
+      padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+               max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    }
+    main {
+      display: flex; flex-direction: column; max-width: none;
+      min-height: calc(100dvh - max(16px, env(safe-area-inset-top)) - max(16px, env(safe-area-inset-bottom)));
+    }
+    h1 { margin-bottom: 16px; font-size: 20px; }
+    button { flex: 1; min-height: 96px; padding: 0 24px; font-size: 24px; }
+    #meter { flex: none; margin: 16px 0 8px; }
+  }
+  @media (max-height: 500px) {
+    h1 { display: none; }
+    #status { min-height: 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Speed Player</h1>
+  <div class="options">
+    <div>
+      <label for="seconds">Play the last</label>
+      <select id="seconds">
+        <option value="5">5 seconds</option>
+        <option value="10" selected>10 seconds</option>
+        <option value="15">15 seconds</option>
+        <option value="20">20 seconds</option>
+        <option value="30">30 seconds</option>
+        <option value="45">45 seconds</option>
+        <option value="60">60 seconds</option>
+        <option value="120">2 minutes</option>
+      </select>
+    </div>
+    <div>
+      <label for="speed">At speed</label>
+      <select id="speed">
+        <option value="0.5">0.5×</option>
+        <option value="0.75">0.75×</option>
+        <option value="1">1×</option>
+        <option value="1.25">1.25×</option>
+        <option value="1.5">1.5×</option>
+        <option value="1.75">1.75×</option>
+        <option value="2" selected>2×</option>
+        <option value="2.5">2.5×</option>
+        <option value="3">3×</option>
+        <option value="4">4×</option>
+      </select>
+    </div>
+  </div>
+  <button id="main">Start recording</button>
+  <div id="meter" aria-hidden="true"><div id="level"></div></div>
+  <p id="status" role="status">Audio stays in this browser tab. Nothing is uploaded or saved.</p>
+</main>
+
+<script>
+const MAX_SECONDS = 120;   // longest option in the "Play the last" menu
+const RESUME_DELAY = 250;  // ms to let the speakers fall silent before recording again
+
+const $ = id => document.getElementById(id);
+const button = $('main'), secondsSel = $('seconds'), speedSel = $('speed');
+const player = new Audio();
+player.preservesPitch = true;  // change tempo only, so the notes stay in tune
+
+let ring = null;      // circular buffer holding the last MAX_SECONDS of samples
+let writeAt = 0;      // next position to write in the ring
+let filled = 0;       // number of valid samples in the ring
+let sampleRate = 0;
+let state = 'off';    // off | recording | playing
+let capturing = false;
+let resumeTimer = 0;
+let graph = null;     // audio context and nodes, referenced so they are not garbage-collected
+let wakeLock = null;
+
+// Runs on the audio thread and forwards the microphone samples in blocks.
+const workletCode = `
+  registerProcessor('tap', class extends AudioWorkletProcessor {
+    constructor() { super(); this.block = new Float32Array(2048); this.n = 0; }
+    process([input]) {
+      if (input[0]) {
+        this.block.set(input[0], this.n);
+        this.n += input[0].length;
+        if (this.n >= this.block.length) { this.port.postMessage(this.block); this.n = 0; }
+      }
+      return true;
+    }
+  });`;
+
+async function startRecording() {
+  button.disabled = true;
+  let stream, ctx;
+  try {
+    if (!navigator.mediaDevices) throw new Error('Recording needs an https:// or localhost address.');
+    // These filters are tuned for speech and distort sustained guitar notes.
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+    });
+    ctx = new AudioContext();
+    // A data: URL, because Chrome refuses blob: modules when the page is opened from disk.
+    await ctx.audioWorklet.addModule('data:text/javascript,' + encodeURIComponent(workletCode));
+
+    sampleRate = ctx.sampleRate;
+    ring = new Float32Array(sampleRate * MAX_SECONDS);
+    writeAt = filled = 0;
+
+    const tap = new AudioWorkletNode(ctx, 'tap', {
+      numberOfOutputs: 0, channelCount: 1, channelCountMode: 'explicit'
+    });
+    tap.port.onmessage = e => store(e.data);
+    const mic = ctx.createMediaStreamSource(stream);
+    mic.connect(tap);
+    graph = { ctx, mic, tap };
+    await ctx.resume();
+
+    stream.getAudioTracks()[0].onended = () => {
+      ctx.close();
+      graph = null;
+      wakeLock?.release();
+      stopPlayback();
+      clearTimeout(resumeTimer);
+      capturing = false;
+      state = 'off';
+      render();
+      showError('The microphone was disconnected. Start recording again to continue.');
+    };
+    capturing = true;
+    state = 'recording';
+    render();
+    keepScreenOn();
+  } catch (err) {
+    stream?.getTracks().forEach(t => t.stop());
+    ctx?.close();
+    showError(
+      err.name === 'NotAllowedError' ? 'Microphone access is blocked. Allow it in the browser’s site settings, then try again.' :
+      err.name === 'NotFoundError' ? 'No microphone found. Connect one, then try again.' :
+      'Could not start recording: ' + err.message);
+  }
+  button.disabled = false;
+  button.focus();
+}
+
+// A phone that locks its screen stops the microphone, so hold the screen on while recording.
+async function keepScreenOn() {
+  try { wakeLock = await navigator.wakeLock?.request('screen'); } catch { /* refused, e.g. battery saver */ }
+}
+
+// Switching apps releases the wake lock and can suspend audio. Restore both on return.
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible' || !graph) return;
+  graph.ctx.resume().catch(() => {});
+  keepScreenOn();
+});
+
+function store(block) {
+  let peak = 0;
+  for (const s of block) peak = Math.max(peak, Math.abs(s));
+  // Level on a decibel scale from -60 dB to 0 dB, which is closer to perceived loudness.
+  const level = capturing && peak > 0 ? Math.min(1, Math.max(0, 1 + 20 * Math.log10(peak) / 60)) : 0;
+  $('level').style.transform = `scaleX(${level})`;
+  if (!capturing) return;
+
+  const head = Math.min(block.length, ring.length - writeAt);
+  ring.set(block.subarray(0, head), writeAt);
+  ring.set(block.subarray(head), 0);
+  writeAt = (writeAt + block.length) % ring.length;
+  filled = Math.min(ring.length, filled + block.length);
+  renderStatus();
+}
+
+function lastSamples(seconds) {
+  const n = Math.min(filled, Math.round(seconds * sampleRate));
+  const start = (writeAt - n + ring.length) % ring.length;
+  const out = new Float32Array(n);
+  const head = Math.min(n, ring.length - start);
+  out.set(ring.subarray(start, start + head));
+  out.set(ring.subarray(0, n - head), head);
+  return out;
+}
+
+function toWav(samples) {
+  // Raise quiet recordings, by at most 8x so that near-silence is not turned into loud hiss.
+  let peak = 0;
+  for (const s of samples) peak = Math.max(peak, Math.abs(s));
+  const gain = peak > 0 ? Math.min(8, 0.9 / peak) : 1;
+
+  const bytes = samples.length * 2;
+  const v = new DataView(new ArrayBuffer(44 + bytes));
+  const text = (at, s) => [...s].forEach((c, i) => v.setUint8(at + i, c.charCodeAt(0)));
+  text(0, 'RIFF'); v.setUint32(4, 36 + bytes, true); text(8, 'WAVE');
+  text(12, 'fmt '); v.setUint32(16, 16, true);
+  v.setUint16(20, 1, true); v.setUint16(22, 1, true);                       // PCM, mono
+  v.setUint32(24, sampleRate, true); v.setUint32(28, sampleRate * 2, true);
+  v.setUint16(32, 2, true); v.setUint16(34, 16, true);                      // 16-bit
+  text(36, 'data'); v.setUint32(40, bytes, true);
+  for (let i = 0; i < samples.length; i++) v.setInt16(44 + i * 2, samples[i] * gain * 32767, true);
+  return new Blob([v], { type: 'audio/wav' });
+}
+
+async function startPlayback() {
+  if (!filled) return;
+  clearTimeout(resumeTimer);
+  capturing = false;  // otherwise the microphone would record the playback itself
+  state = 'playing';
+  player.src = URL.createObjectURL(toWav(lastSamples(+secondsSel.value)));
+  player.defaultPlaybackRate = player.playbackRate = +speedSel.value;
+  render();
+  try {
+    await player.play();
+  } catch (err) {
+    if (err.name === 'AbortError') return;  // stopped before playback began
+    stopPlayback();
+    showError('Could not play the recording: ' + err.message);
+  }
+}
+
+function stopPlayback() {
+  if (state !== 'playing') return;
+  player.pause();
+  URL.revokeObjectURL(player.src);
+  state = 'recording';
+  resumeTimer = setTimeout(() => { capturing = true; }, RESUME_DELAY);
+  render();
+}
+
+const optionText = sel => sel.selectedOptions[0].textContent;
+
+function render() {
+  button.textContent =
+    state === 'off' ? 'Start recording' :
+    state === 'playing' ? 'Stop' :
+    `Play last ${optionText(secondsSel)} at ${optionText(speedSel)}`;
+  renderStatus();
+}
+
+function renderStatus() {
+  if (state === 'off') return;
+  const want = +secondsSel.value, have = Math.floor(filled / sampleRate);
+  const text =
+    state === 'playing' ? 'Playing. Recording is paused until playback ends.' :
+    have < want ? `Recording. ${have} of ${want} seconds captured so far.` :
+    'Recording.';
+  $('status').className = '';
+  if ($('status').textContent !== text) $('status').textContent = text;
+}
+
+function showError(message) {
+  $('status').textContent = message;
+  $('status').className = 'error';
+}
+
+button.onclick = () =>
+  state === 'off' ? startRecording() : state === 'playing' ? stopPlayback() : startPlayback();
+player.onended = stopPlayback;
+
+for (const sel of [secondsSel, speedSel]) {
+  const key = 'speed-player-' + sel.id;
+  try {
+    const saved = localStorage.getItem(key);
+    if ([...sel.options].some(o => o.value === saved)) sel.value = saved;
+  } catch { /* storage unavailable */ }
+  sel.onchange = () => {
+    try { localStorage.setItem(key, sel.value); } catch { /* storage unavailable */ }
+    player.playbackRate = +speedSel.value;  // a speed change applies during playback too
+    render();
+  };
+}
+</script>
+</body>
+</html>

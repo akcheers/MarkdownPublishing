@@ -67,6 +67,8 @@ nav:
       Running Muscles: mds/fitness/research/RunningMuscleResearch.md
       Strength Training and Running Performance: mds/fitness/research/RunningStrengthResearch.md
       Running Injuries: mds/fitness/research/RunningInjuryResearch.md
+  Food Safety:
+    Protein Bars in India: mds/food-safety/ProteinBars.md
   Guitar:
     Reading Tablature: mds/guitar/init.md
     Chords: mds/guitar/chords.md
@@ -96,6 +98,7 @@ nav:
     Choosing a Shampoo: mds/haircare/ShampooSelection.md
     Shampoo Recommendations: mds/haircare/ShampooRecommendations.md
   Personal Finance:
+    To-Do List: mds/personal-finance/Todo.md
     Reading a Payslip: mds/personal-finance/PayslipComponents.md
     How Insurance Works: mds/personal-finance/Insurance.md
     How Pensions Work: mds/personal-finance/Pension.md
@@ -111,3 +114,5 @@ nav:
     Sunscreen: mds/skincare/Sunscreen.md
     Skin Care Info: mds/skincare/SkinCareInfo.md
     Skin Care Chemicals: mds/skincare/SkinCareChemicals.md
+  Utils:
+    Utils: mds/utils/Utils.md
