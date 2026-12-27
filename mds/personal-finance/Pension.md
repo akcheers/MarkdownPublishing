@@ -8,6 +8,40 @@ icon: piggy-bank
 This note explains how retirement income is built in India: the provident fund (PF) and its types, the pension attached to it (EPS), the National Pension System (NPS), and the government schemes around them. It is written mainly for a private-sector salaried employee. Figures and rules are as of December 2026. Several changed during 2025 and 2026, so older articles often give outdated numbers.
 </callout>
 
+<reveal label="TL;DR for a private-sector employee">
+**Why invest at all?** Inflation. At 6% a year, expenses of ₹50,000 a month become about ₹2.87 lakh in 30 years.
+
+**The main pieces**
+
+| | Who pays in | What you get |
+|---|---|---|
+| **EPF** | You, plus part of the employer's share | Lump sum at retirement |
+| **EPS** | The employer only | Monthly pension for life from age 58 |
+| **VPF** | You only, as extra EPF. No employer match | Added to the EPF lump sum |
+| **NPS** | You, and the employer if it offers this | Lump sum plus annuity |
+
+**EPF:** the core of your savings. You can withdraw part of it early for housing, marriage, illness or education.
+
+**EPS:** needs 10 years of service, and the amount is capped because it counts wages only up to the wage ceiling. Treat it as a small extra, not something to rely on.
+
+| Years of service | Highest monthly pension at 58 (₹) |
+|---|---|
+| 10 | 3,571 |
+| 20 | 7,857 |
+| 33 or more | 12,500 |
+
+*Assumes the ₹25,000 ceiling throughout. Service before 17 September 2026 counts at ₹15,000, so it earns less. The amounts do not rise with inflation.*
+
+**UAN:** your PF number, which stays the same when you change jobs. Give it to each new employer and transfer the old balance. Interest does not stop because you change jobs. It stops mainly if you retire after 55 or move abroad permanently and leave the money unclaimed for 36 months.
+
+**NPS**
+
+- **Tier I:** the pension account, with withdrawal limits and tax benefits.
+- **Tier II:** optional, with no tax deduction for most people. Best avoided, because the law does not say clearly whether gains are taxed as capital gains or as income from other sources.
+- **Investment choice:** *active* (you set the mix) or *auto* (equity falls as you age).
+- **Annuity:** three main types. Life only, joint life (continues to your spouse), or return of purchase price (the original amount goes to your nominee).
+</reveal>
+
 ## Why retirement needs its own plan
 
 Most private-sector employees in India have no employer-guaranteed pension that replaces their salary. Retirement income has to come from money set aside during working years, and three risks make this difficult:
@@ -174,11 +208,11 @@ The **National Pension System** is a defined-contribution scheme regulated by **
 
 ### How the money is invested
 
-- **Active choice:** you set the mix, with equity limited to 75% in the common schemes.
+- **Active choice:** you set the mix, with equity limited to 75% in the common schemes. For non-government subscribers this limit no longer falls with age (until October 2022 it dropped by 2.5 percentage points a year from age 51, to 50% at 60), so reducing equity before retirement is up to you.
 - **Auto choice:** a *life-cycle fund* sets the mix and lowers the equity share as you age. This reduces the chance that a market fall just before retirement does lasting damage.
-- **Multiple Scheme Framework (MSF):** since October 2025, non-government subscribers can also choose schemes with up to 100% equity. During the vesting period (15 years, or until age 60 if earlier), you can switch out only to a common scheme.
+- **Multiple Scheme Framework (MSF):** since October 2025, non-government subscribers can also choose schemes with up to 100% equity. You can switch between MSF, active choice and auto choice even during the vesting period (15 years, or until age 60 if earlier), and switching does not restart that period. Employer-linked accounts have tighter limits on switching.
 
-Costs are low. Fund management fees in the common schemes are a fraction of a percent a year, and MSF schemes may charge up to 0.30%. Over 30 years, a 1% difference in yearly cost can reduce the final amount by roughly a fifth, so this matters.
+Costs are low. You pay a small percentage of your balance each year, in the same range for common and MSF schemes (see Yearly figures). It is lower if you join directly, because joining through a *point of presence* (an intermediary such as a bank) adds that intermediary's fee. Over 30 years, a 1% difference in yearly cost can reduce the final amount by roughly a fifth, so this matters.
 
 ### Taking money out
 
@@ -278,3 +312,10 @@ EPF and PPF provide stability. NPS adds equity growth and enforces a lifelong in
 - **EPF passbook:** check that each month's deduction has been credited. A deduction on the payslip does not prove that the employer deposited it.
 - **Exit date:** confirm that a former employer has recorded it, because withdrawals and transfers can depend on it.
 - **Service history:** check that EPS service from every employer is linked to your UAN, since the 10-year test depends on it.
+
+## Yearly figures (last checked: December 2026)
+
+| Figure | Value | Applies to | Used in | Source |
+|---|---|---|---|---|
+| NPS yearly charge (fund management plus any intermediary fee), before GST and small fixed charges | 0.24–0.32% of the balance through an intermediary; 0.04–0.12% if you join directly | Circular of 28 August 2026 | NPS: How the money is invested | [PFRDA](https://www.pfrda.org.in/w/circular-standardised-framework-for-classification-and-presentation-of-schemes-under-the-nps) |
+| EPF and EPS wage ceiling | ₹25,000 a month (₹15,000 before) | From 17 September 2026 | TL;DR; EPF: Contributions and the wage ceiling; EPS: Who is a member, The formula | [Nishith Desai](https://www.nishithdesai.com/research-and-articles/hotline/hr-law-hotline/raising-the-epfo-bar-central-government-increases-the-wage-ceiling-to-inr-25000-15634) |

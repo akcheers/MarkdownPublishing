@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="430" viewBox="0 0 360 430" role="img" aria-labelledby="t">
+  <title id="t">Trousers with waist, rise, inseam and outseam marked</title>
+  <defs>
+    <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#9333ea"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#c2410c"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#15803d"/></marker>
+  </defs>
+  <rect width="360" height="430" rx="14" fill="#eef0fa"/>
+  <g fill="#fff" stroke="#3b3f5c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M80 60C70 100 62 150 40 385H108L150 176 192 385H260C238 150 230 100 220 60Z"/>
+    <path d="M77 78H223" fill="none" stroke-width="1.5"/>
+  </g>
+  <path d="M41 375H109M191 375H259" fill="none" stroke="#b6bad3" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <g fill="none" stroke-width="3.5">
+    <g stroke="#4f46e5">
+      <path d="M74 62A76 11 0 0 1 226 62" stroke-dasharray="6 4"/>
+      <path d="M74 62A76 11 0 0 0 226 62"/>
+    </g>
+    <path d="M150 74V170" stroke="#9333ea" marker-start="url(#p)" marker-end="url(#p)"/>
+    <path d="M162 180 204 383" stroke="#c2410c" marker-start="url(#o)" marker-end="url(#o)"/>
+    <path d="M236 62C246 102 254 152 275 383" stroke="#15803d" marker-start="url(#g)" marker-end="url(#g)"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold">
+    <text x="150" y="38" text-anchor="middle" fill="#4f46e5">Waist</text>
+    <text x="160" y="130" fill="#9333ea">Rise</text>
+    <text x="206" y="410" text-anchor="middle" fill="#c2410c">Inseam</text>
+    <text x="268" y="220" fill="#15803d">Outseam</text>
+  </g>
+</svg>

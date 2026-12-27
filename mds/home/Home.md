@@ -2,7 +2,7 @@
 icon: notebook-pen
 ---
 
-<splash aurora full>
+<splash sundry full>
 ![A smiling notebook surrounded by an egg, a guitar pick, a coin and a droplet](notebook.svg)
 
 <pill indigo>Second brain, first draft</pill>

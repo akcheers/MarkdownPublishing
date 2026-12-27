@@ -1,7 +1,8 @@
 site_name: PERSONAL NOTES
 icon: notebook-pen
 theme: default
-accent: indigo
+splash: sundry
+accent: slate
 change-theme: true
 search: false
 
@@ -9,6 +10,30 @@ nav:
   Home: mds/home/Home.md
   Budgeting:
     Budgeting: mds/budgeting/budgeting.md
+  Career:
+    To-Do List: mds/career/Todo.md
+    Applying for Jobs in India:
+      How Tech Hiring Works: mds/career/jobs-in-india/HiringProcess.md
+      Resume and Job Profiles: mds/career/jobs-in-india/ResumeAndProfiles.md
+      Ways to Apply: mds/career/jobs-in-india/WaysToApply.md
+      The Recruiter Call: mds/career/jobs-in-india/RecruiterCall.md
+      Technical Interview Rounds: mds/career/jobs-in-india/TechnicalInterviews.md
+      Tech Lead and Final Rounds: mds/career/jobs-in-india/LeadershipAndFinalRounds.md
+      The Offer: mds/career/jobs-in-india/OfferStage.md
+      From Offer to Joining: mds/career/jobs-in-india/OfferToJoining.md
+    Applying for Jobs Internationally:
+      How International Hiring Works: mds/career/jobs-abroad/HowInternationalHiringWorks.md
+      Country Comparison: mds/career/jobs-abroad/CountryComparison.md
+      Resume and Profiles: mds/career/jobs-abroad/ResumeAndProfilesAbroad.md
+      Finding and Applying for Jobs: mds/career/jobs-abroad/ApplyingFromIndia.md
+      The Recruiter Call: mds/career/jobs-abroad/RecruiterCallAbroad.md
+      Technical Interviews: mds/career/jobs-abroad/TechnicalInterviewsAbroad.md
+      Tech Lead and Final Rounds: mds/career/jobs-abroad/LeadershipRoundsAbroad.md
+      The Offer: mds/career/jobs-abroad/OfferAbroad.md
+      Work Visas: mds/career/jobs-abroad/WorkVisas.md
+      From Offer to First Months: mds/career/jobs-abroad/OfferToJoiningAbroad.md
+  Clothing:
+    Clothing Sizes: mds/clothing/ClothingSizes.md
   Cooking:
     Learning Progression: mds/cooking/CookingProgression.md
     Recipes:
@@ -74,6 +99,7 @@ nav:
     Reading a Payslip: mds/personal-finance/PayslipComponents.md
     How Insurance Works: mds/personal-finance/Insurance.md
     How Pensions Work: mds/personal-finance/Pension.md
+    How RSUs and ESOPs Work: mds/personal-finance/EquityCompensation.md
   Professional Development:
     AI:
       Following AI Tooling: mds/professional-developement/ai/FollowingAITooling.md
@@ -83,3 +109,5 @@ nav:
   Skincare:
     Skin Profile: mds/skincare/Context.md
     Sunscreen: mds/skincare/Sunscreen.md
+    Skin Care Info: mds/skincare/SkinCareInfo.md
+    Skin Care Chemicals: mds/skincare/SkinCareChemicals.md

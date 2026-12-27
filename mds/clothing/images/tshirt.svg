@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="350" viewBox="0 0 360 350" role="img" aria-labelledby="t">
+  <title id="t">T-shirt laid flat, with length marked from the collar end of the shoulder seam to the hem</title>
+  <defs>
+    <marker id="i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#4f46e5"/></marker>
+  </defs>
+  <rect width="360" height="350" rx="14" fill="#eef0fa"/>
+  <g fill="#fff" stroke="#3b3f5c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M143 42 88 64Q72 71 64 88L34 154 80 174 100 134V312H260V134L280 174 326 154 296 88Q288 71 272 64L217 42C212 80 148 80 143 42Z"/>
+    <path d="M129 48C136 98 224 98 231 48" fill="none" stroke-width="1.5"/>
+    <path d="M100 134Q98 112 106 92M260 134Q262 112 254 92" fill="none" stroke-width="1.5"/>
+  </g>
+  <path d="M102 303H258M39 145 84 165M321 145 276 165" fill="none" stroke="#b6bad3" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <path d="M143 46V310" stroke="#4f46e5" stroke-width="3.5" marker-start="url(#i)" marker-end="url(#i)"/>
+  <text x="156" y="206" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#4f46e5">Length</text>
+</svg>
