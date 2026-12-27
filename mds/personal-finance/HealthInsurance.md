@@ -5,7 +5,7 @@ icon: heart-pulse
 # How Health Insurance Works in India
 
 <callout type="info" title="Context">
-This page is the index for a detailed note on health insurance in India. It lists the topics in the order they are best read. Part 1 is written; the other sections are outlines to be filled in later. Until then, [How Insurance Works](Insurance.md#health-insurance) has a shorter explanation of them. The main reader is a private-sector employee choosing cover for themselves and their family.
+This page is the index for a detailed note on health insurance in India. It lists the topics in the order they are best read. Parts 1 and 2 are written; the other sections are outlines to be filled in later. Until then, [How Insurance Works](Insurance.md#health-insurance) has a shorter explanation of them. The main reader is a private-sector employee choosing cover for themselves and their family.
 </callout>
 
 ## Overview
@@ -13,7 +13,7 @@ This page is the index for a detailed note on health insurance in India. It list
 | | Part | Question it answers |
 |---|---|---|
 | 1 | [Why health insurance](#why-health-insurance) | What is the risk, and when should you insure against it? |
-| 2 | [How health insurance works](#how-health-insurance-works) | What does a policy pay for, and what does it leave out? |
+| 2 | [How health insurance works](#how-health-insurance-works) | Which policy terms decide how much of a bill is paid? |
 | 3 | [Where cover comes from](#where-cover-comes-from) | Which kind of policy suits you, your family and your parents? |
 | 4 | [Numbers for choosing a policy](#numbers-for-choosing-a-policy) | How do you compare policies and insurers? |
 | 5 | [Premiums and why they rise](#premiums-and-why-they-rise) | What are you paying for, and why does it cost more each year? |
@@ -46,15 +46,91 @@ These benefits last only while you keep renewing. The cost is usually worth payi
 
 ## How health insurance works
 
-- **The parties involved:** the insurer, the hospital, the third-party administrator (TPA) that processes claims, and the regulator, IRDAI
-- **The life of a policy:** proposal, assessment of your health, issue, claims and renewal
-- **Indemnity and fixed-benefit policies:** paying the actual bill compared with paying a set amount
-- **What is covered:** hospital stays, day-care procedures, costs before and after admission, treatment at home, modern treatments, mental health care and AYUSH (Ayurveda, Yoga, Unani, Siddha and Homeopathy)
-- **What is not covered:** standard exclusions, permanent exclusions and non-payable items on a hospital bill
-- **Waiting periods:** initial, specific-illness, pre-existing disease and maternity
-- **The moratorium period:** when an insurer can no longer contest a policy for non-disclosure
-- **Limits that shrink a payout:** room rent caps and proportionate deduction, co-payment, deductibles and sub-limits
-- **Reading the documents:** the Customer Information Sheet, the policy schedule and the policy wording
+A policy pays the eligible part of a hospital bill, up to the **sum insured**, the most it will pay in a year. Two policies with the same sum insured can pay very different amounts on the same bill, so compare these terms before comparing premiums:
+
+| Term | Prefer | Avoid |
+|---|---|---|
+| **Room rent** | No limit, or at least a single private room | A daily limit in rupees or as a percentage of the sum insured |
+| **Co-payment** | None | Any percentage, unless no insurer will cover you without it |
+| **Limits per treatment** | None | Caps on cataract, joint replacement, robotic surgery or cancer drugs |
+| **Existing illness** | The shortest waiting period you can get | A permanent exclusion, if another insurer will cover the illness |
+| **Consumables** | Covered, or available as an add-on | No way to cover them |
+| **Before and after the stay** | 60 days before and 180 after | 30 days before and 60 after |
+| **Hospitals** | Those you would actually use are in the cashless network | A long list with none near you |
+
+Room rent and co-payment come first because they can reduce every claim. The other terms affect only some claims.
+
+### Limits that cut the payout
+
+**Room rent limit.** If you take a room above your limit, the insurer usually does not deduct only the extra rent. It also cuts the charges that hospitals price by room type, such as doctors, surgery and nursing, in the same ratio. This is **proportionate deduction**. Medicines, implants and tests are normally not cut.
+
+Example: the limit is ₹5,000 a day, and you stay 4 days in a ₹10,000 room, so the ratio is half.
+
+| Part of the bill | Billed (₹) | Paid (₹) |
+|---|---|---|
+| Room, 4 days | 40,000 | 20,000 |
+| Doctors, surgery, nursing | 2,00,000 | 1,00,000 |
+| Medicines, implants, tests | 1,10,000 | 1,10,000 |
+| **Total** | **3,50,000** | **2,30,000** |
+
+The room cost ₹20,000 more than the limit, but you pay ₹1,20,000. Some policies instead charge a co-payment on the whole claim if you choose a higher room category (20–50% in one current policy), so read this clause even when the policy advertises a "private room".
+
+**Co-payment.** You pay a fixed percentage of every claim. At 20%, a ₹10 lakh claim costs you ₹2 lakh. The saving in premium is small and certain, while the cost is largest when the bill is largest. Some policies also charge a co-payment if you pay the premium for a cheaper city and are treated in a costlier one, so check this if you would travel to a metro for treatment.
+
+**Deductible.** You pay a fixed amount first, and the insurer pays the rest. Unlike a co-payment, your share has a ceiling. It makes sense only if savings or employer cover can pay that amount.
+
+**Limits per treatment (sub-limits).** The cap applies however large the sum insured is. For example, a policy may pay at most ₹1 lakh for robotic surgery or oral chemotherapy.
+
+**Consumables.** Gloves, masks and similar items are often not paid for unless the policy or an add-on includes them.
+
+### Waiting periods
+
+| What has to wait | Longest wait | What to do |
+|---|---|---|
+| **Any illness** (accidents are covered at once) | Usually 30 days | Buy before you need it |
+| **Listed conditions**, such as hernia, cataract, gallstones and joint replacement | 36 months; 24 is common | Compare the lists. The wait applies even if the condition starts after you buy |
+| **Existing illness**, meaning one diagnosed or treated in the 36 months before you buy | 36 months | Compare this first if you have one, including the price of a shorter wait |
+| **Maternity**, where covered at all | Set by the policy | Buy well before planning a child |
+
+Three rules affect when and how you buy:
+
+- **The wait counts only continuous cover.** A lapse can restart it. Switching insurer at renewal does not, because the time already served moves with you.
+- **An increase in cover waits again.** If you raise the sum insured from ₹10 lakh to ₹25 lakh, the extra ₹15 lakh has its own waiting periods. This is a reason to choose enough cover at the start.
+- **An existing illness must be declared to be covered after the wait.** If you hide it, the insurer can reject the claim. After 60 months of continuous cover, it can contest a claim only by proving fraud.
+
+### What a basic and a fuller policy pay for
+
+Arogya Sanjeevani is a standard policy that insurers sell on the same main terms, so it is a useful minimum to compare others against.
+
+| | Arogya Sanjeevani | Fuller policies |
+|---|---|---|
+| **Room rent** | 2% of the sum insured, up to ₹5,000 a day | No limit, or a room category |
+| **Intensive care (ICU)** | 5% of the sum insured, up to ₹10,000 a day | Usually no separate limit |
+| **Co-payment** | 5% of every claim | Usually none |
+| **Shortest stay** | 24 hours, except day-care procedures | As little as 2 hours |
+| **Before and after the stay** | 30 and 60 days | 60 and 180 days |
+| **Modern treatments** (robotic surgery, immunotherapy) | Half the sum insured | Full sum insured, or ₹1 lakh in cheaper versions |
+| **Cataract** | ₹40,000 per eye, or 25% of the sum insured if lower | Often no rupee limit, but the lens type may be restricted |
+
+Room rent of ₹5,000 a day is below the price of a private room in many large city hospitals. The lower premium may therefore be lost to proportionate deduction.
+
+### What you will still pay for
+
+Health policies normally exclude these, so plan for them separately:
+
+- Doctor visits, tests and medicines without admission, unless you add outpatient (OPD) cover
+- Admission only for tests or observation
+- Pregnancy and infertility treatment, unless the policy includes them
+- Cosmetic surgery, and spectacle correction below 7.5 dioptres
+- Weight-loss surgery, unless strict medical conditions are met
+- Injuries from adventure sports done professionally
+- Treatment at hospitals the insurer has blacklisted. Check its list before a planned admission
+
+If you have a serious existing illness, an insurer may offer cover that **permanently excludes** it. Try other insurers before accepting, because the excluded illness is the one most likely to put you in hospital.
+
+### Where to check these terms
+
+The **Customer Information Sheet (CIS)** lists the limits, co-payment, waiting periods and exclusions in a few pages. Ask for it before paying, and check the room rent and co-payment clauses in the full policy wording. After the policy arrives, you have 30 days to cancel it (the **free-look period**).
 
 ## Where cover comes from
 
@@ -185,3 +261,8 @@ These benefits last only while you keep renewing. The cost is usually worth payi
 | Heart bypass surgery, private hospital | About ₹1.5–6 lakh; ₹7 lakh or more for robotic surgery in a top metro hospital | Undated page, read 27 December 2026 | Why health insurance | [Niva Bupa](https://www.nivabupa.com/disease-articles/how-much-does-bypass-surgery-cost-in-india.html) (an insurer's estimate) |
 | Yearly rise in the cost of employer health plans | 11.5% in 2026; 10.1% projected for 2027 | 2026 and 2027 | Why health insurance (example uses 10%) | [Business Standard, citing Aon](https://www.business-standard.com/industry/news/india-s-healthcare-paradox-strong-vital-signs-weak-affordability-pulse-126122700454_1.html) |
 | Consumer price inflation for health | 2.47% | November 2026 | Why health insurance | [Business Standard, citing MoSPI](https://www.business-standard.com/industry/news/india-s-healthcare-paradox-strong-vital-signs-weak-affordability-pulse-126122700454_1.html) |
+| Longest waiting period for existing illnesses and listed conditions | 36 months | From 1 April 2024 | How health insurance works: Waiting periods | [IRDAI Insurance Products Regulations, 2024 (copy)](https://taxguru.in/corporate-law/insurance-regulatory-development-authority-india-insurance-products-regulations-2024.html) |
+| Continuous cover after which a claim can be contested only for fraud | 60 months | From 1 April 2024 | How health insurance works: Waiting periods | [IRDAI Insurance Products Regulations, 2024 (copy)](https://taxguru.in/corporate-law/insurance-regulatory-development-authority-india-insurance-products-regulations-2024.html) |
+| Free-look period | 30 days, for policies of one year or more | Circular of 29 May 2024 | How health insurance works: Where to check these terms | [IRDAI Master Circular (copy)](https://mail.caalley.com/irda24/Master_Circular_on_Health_Insurance_Business_29052024.pdf) |
+| Arogya Sanjeevani limits | As in the comparison table | Go Digit wording, read 27 December 2026 | How health insurance works: What a basic and a fuller policy pay for | [Go Digit](https://www.godigit.com/content/dam/godigit/directportal/en/downloads/health/policy-wordings-arogya-sanjeevani-policy-go-digit.pdf) |
+| Terms of fuller policies | As in the comparison table | Two policies, read 27 December 2026 | How health insurance works: opening table, Limits that cut the payout, What a basic and a fuller policy pay for | [HDFC ERGO Optima Secure](https://www.hdfcergo.com/docs/default-source/downloads/prospectus/health/optima-secure-revision-p.pdf); Niva Bupa ReAssure 3.0 [wording](https://transactions.nivabupa.com/pages/doc/policy_wording/ReAssure30_Policy_Wordings.pdf) and [information sheet](https://transactions.nivabupa.com/pages/doc/Customer-Information/CIS_ReAssure-3-0.pdf) |

@@ -130,7 +130,7 @@ If you already hold an endowment policy, surrendering it is not automatically ri
 
 ### What it does
 
-Health insurance pays hospital bills when you are admitted, up to the sum insured each policy year. It is the most important insurance for most people, including those with no dependants, because a serious illness or accident can cost several lakh rupees and happen to anyone at any age. Medical costs in India have risen faster than general inflation, often estimated at 10–14% a year.
+Health insurance pays hospital bills when you are admitted, up to the sum insured each policy year. It is the most important insurance for most people, including those with no dependants, because a serious illness or accident can cost several lakh rupees and happen to anyone at any age. The cost of claims also rises each year, partly from higher prices and partly from more and costlier treatment, so cover that is enough today may not be enough in ten years ([figures](HealthInsurance.md#why-health-insurance)).
 
 Unlike term insurance, health insurance is an **indemnity** product: it reimburses actual costs, subject to the policy's limits.
 

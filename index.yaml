@@ -115,5 +115,7 @@ nav:
     Sunscreen: mds/skincare/Sunscreen.md
     Skin Care Info: mds/skincare/SkinCareInfo.md
     Skin Care Chemicals: mds/skincare/SkinCareChemicals.md
+  Travel:
+    Indian Railways: mds/travel/IndianRailways.md
   Utils:
     Utils: mds/utils/Utils.md
