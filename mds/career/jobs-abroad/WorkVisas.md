@@ -8,7 +8,7 @@ This note covers the work visa process for an Indian developer: the steps, the d
 
 <callout type="warning" title="General information, not legal advice">
 Rules change often and depend on personal circumstances. If you have had a refusal, a criminal record, an overstay or a gap in status, speak to a licensed immigration lawyer before applying. Collected on 27 December 2026.
-</callout>
+</callout
 
 ## How a Sponsored Visa Works
 
@@ -36,6 +36,11 @@ Many countries require you to register an address or collect a residence card wi
 </steps>
 
 **Resign only after the visa is approved,** or at least after the employer's approval when your notice period makes waiting impossible. An offer that depends on a visa isn't secure until the visa exists. [From Offer to First Months Abroad](OfferToJoiningAbroad.md) covers the order of events and what to do about a long notice period.
+
+<callout type="warning">
+**Right to work** is legal permission to be employed in a country—distinct from labor/union protections—and employer sponsorship is how an approved company vouches for a role so you can get a fixed-term work visa. Sponsoring companies bear real costs in non-transferable government/levy fees, legal fees, compliance, and risk, yet their verification **does not make your right to work portable**: switching employers usually requires a new sponsor or transfer filing, and only milestones like permanent residency or open permits detach you from the sponsor.  
+While the government—not the employer—controls the visa itself, ending your job triggers mandatory reporting and can prompt curtailment or a short grace period, creating a sharp power imbalance where losing pay quickly threatens lawful stay.
+</callout>
 
 ### What it costs and who pays
 

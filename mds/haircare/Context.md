@@ -14,11 +14,11 @@ This note records my hair type and the evidence for it. Later haircare notes bui
 | Strand thickness | Fine | <pill green>High</pill> |
 | Density | Medium to high | <pill yellow>Medium</pill> |
 | Porosity | Low (probably) | <pill yellow>Medium</pill> |
-| Scalp | Oily, prone to dandruff | <pill green>High</pill> |
+| Scalp | Oily, with occasional dandruff | <pill green>High</pill> |
 | Condition of lengths | Healthy, slightly dry in places | <pill green>High</pill> |
 | Chemical history | Occasional black root dye (ammonia-free) | — |
 
-Put briefly: **fine, straight hair with low porosity on an oily scalp that is prone to dandruff.** The scalp, rather than the lengths, sets most of the routine.
+Put briefly: **fine, straight hair with low porosity on an oily scalp with occasional dandruff.** The scalp sets how often I wash, and the fine strands set which everyday shampoo suits.
 
 ## Curl Pattern: Straight (1A)
 
@@ -62,15 +62,15 @@ The quick drying is the one conflicting sign. It is a weak sign for short, fine 
 
 **Exception, the dyed sections:** oxidative hair dye has to open the cuticle to work. "Ammonia-free" formulas usually replace ammonia with another alkaline agent, often ethanolamine, so they still open the cuticle, only less harshly. The occasional root dye is the most likely cause of the patches that feel slightly dry: those sections are more porous than the rest.
 
-## Scalp: Oily, Prone to Dandruff
+## Scalp: Oily, With Occasional Dandruff
 
 - It feels heavy after about 2 days and looks greasy after about 3.
-- Dandruff appears if I go more than about 2 days without shampoo.
+- Dandruff is occasional. It tends to appear if I go more than about 2 days without shampoo.
 - Frequent exercise adds sweat.
 
 Most dandruff is linked to *Malassezia*, a yeast that lives on everyone's scalp. It feeds on sebum, and the by-products of breaking sebum down irritate the skin. The irritated skin sheds faster than normal, in visible flakes. More sebum feeds more yeast, so an oily scalp and dandruff tend to appear together. Regular shampooing removes the sebum and controls the dandruff, which explains why it returns after 2+ days without washing.
 
-**Why it matters:** the scalp, not the lengths, sets how often I wash and which shampoo to use. A wash every 2 days suits this scalp. Fine, healthy, low-porosity hair can take frequent washing without the dryness that curly or damaged hair would suffer. Antifungal shampoos target the yeast directly; common active ingredients are ketoconazole, zinc pyrithione, and selenium sulfide. Sweat left on the scalp after exercise adds moisture and salts, so rinsing after workouts should help.
+**Why it matters:** the scalp sets how often I wash. A wash every 2 days suits this scalp. Fine, healthy, low-porosity hair can take frequent washing without the dryness that curly or damaged hair would suffer. Antifungal shampoos target the yeast directly, and are needed only when flakes appear despite regular washing; common active ingredients are ketoconazole, zinc pyrithione, and selenium sulfide. Sweat left on the scalp after exercise adds moisture and salts, so rinsing after workouts should help.
 
 ## Condition of the Lengths
 
@@ -109,4 +109,4 @@ There are three different things "thicker" can mean, and they need different app
 
 - **Miniaturization check:** compare the thickness of strands from the crown and temples with strands from the back of the head.
 - **Porosity confirmation:** compare how long hair from a dyed section and an undyed section takes to dry, or how it behaves when wet.
-- **Dandruff severity:** find out whether an antifungal shampoo used 1–2 times a week lets the gap between washes stretch without flakes.
+- **Dandruff frequency:** note how often flakes appear when I keep to a wash every 2 days. If they are rare, regular washing is enough and an antifungal shampoo is needed only during flares.

@@ -2,129 +2,133 @@
 icon: flask-conical
 ---
 
-# Choosing a Shampoo for an Oily, Dandruff-Prone Scalp
+# Choosing a Shampoo for Fine Hair on an Oily Scalp
 
-This note compares shampoos on the Indian market for the hair described in [Hair Profile](Context.md): fine, straight, low-porosity hair on an oily scalp that develops dandruff after about two days. It covers pharmacy (medicated) shampoos, mass-market brands, Indian direct-to-consumer brands and salon brands.
+This note compares shampoos sold in India for the hair described in [Hair Profile](Context.md): fine, straight, low-porosity hair on an oily scalp, with dandruff only now and then. The everyday shampoo is chosen for the condition of the hair. Dandruff has a short section of its own [near the end](#occasional-dandruff).
 
-Prices are snapshots from Indian retailers taken in December 2026. They change often, so treat them as a rough guide to the price range only.
+Prices were seen on Indian retailers' sites in December 2026. They change often, so use them to compare price ranges.
 
-## What the Shampoo Has to Do
+## What a Shampoo Can Do for Hair Quality
 
-Ranked by importance for this hair:
+The visible part of a hair is dead material. It has no blood supply and cannot heal, so a shampoo cannot feed it or make it grow thicker. A shampoo affects hair quality in three ways:
 
-1. **Control the dandruff.** The dandruff comes from *Malassezia* yeast feeding on sebum. Washing more often only removes the sebum, which is the yeast's food. An **antifungal active**, an ingredient that inhibits the yeast itself, treats the cause instead.
-2. **Remove oil without leaving a film.** Fine, low-porosity hair goes limp under anything that coats it. Ingredients that leave a coating are silicones (e.g. dimethicone, dimethiconol), plant oils and butters, and the "conditioning" polymers in 2-in-1 shampoos.
-3. **Not make the hair look thinner.** No shampoo can increase the diameter of a strand (see [Thickening Shampoos](#thickening-shampoos) below). A shampoo can, however, make fine hair look thinner by weighing it down or leaving the scalp oily, because oily strands stick together in clumps and show more scalp.
+1. **It removes oil and residue.** Oily strands stick together, so fine hair looks flat and thin when it needs a wash.
+2. **It limits wear.** Washing swells the strand, and rubbing lifts and chips the cuticle, the outer layer of overlapping cells. Damage adds up because the strand cannot repair it. A well-made shampoo keeps friction low.
+3. **It leaves something behind.** Conditioning ingredients stay on the strand after rinsing. A light deposit makes hair smoother. A heavy one flattens fine hair.
 
-Points 1 and 2 decide the choice. Point 3 rules out some shampoos but does not pick one.
+The everyday shampoo therefore has to clean an oily scalp every two days, cause little friction, and leave only a light deposit.
 
-## The Anti-Dandruff Actives
+## What to Look for on the Label
 
-The marketing differs a lot between brands, but almost every anti-dandruff shampoo relies on one or more of a handful of active ingredients. Comparing the active is more useful than comparing brands.
-
-| Active | How it works | Strength of evidence |
+| Criterion | Why it matters for this hair | Strength of evidence |
 |---|---|---|
-| **Ketoconazole** (1–2%) | An azole antifungal: blocks the yeast from making ergosterol, a component of its cell membrane | Strongest. Beats placebo in randomised trials; in one trial it matched 2.5% selenium sulfide and caused fewer side effects |
-| **Selenium sulfide** (1–2.5%) | Kills yeast and slows how fast scalp skin cells shed | Effective; can irritate, leave an odour, and discolour dyed or light hair |
-| **Zinc pyrithione (ZPT)** (~1%) | Disrupts the yeast's metabolism | Widely used, but a systematic review rated the evidence as weak |
-| **Piroctone olamine** | Antifungal in the hydroxypyridone class (the same class as the prescription drug ciclopirox) | Used widely in Europe; few head-to-head trials |
-| **Climbazole** | Azole antifungal, related to ketoconazole but weaker | Mostly used in combination with other actives |
-| **Salicylic acid** | Not antifungal; it loosens and removes flakes and dissolves oil | Helps the oily-scalp side; treats flakes, not their cause |
+| **No silicones, oils or butters** (dimethicone, amodimethicone, dimethiconol) | They coat the strand. Fine strands bend under the weight, and low-porosity hair keeps the coating on its surface | Buildup is documented on damaged hair with heavy silicone use; its effect on healthy fine hair is inferred |
+| **pH of about 5.5 or lower** | Alkaline shampoo increases the negative charge on the strand. Charged strands repel and rub against each other, which raises friction and static | Sound mechanism; no direct trial of long-term damage found |
+| **Mild detergents, or a balanced mix** | Detergents remove oil, and long exposure also removes some protein from the hair | Laboratory studies only |
+| **Light conditioning agents** (panthenol, amino acids, a small amount of guar polymer) | They reduce friction and add a little body without a heavy film | Moderate for panthenol; weak for amino acids in a rinse-off product |
 
-### Contact Time
+### pH
 
-An active only works while it is on the scalp. Most label directions and trials call for 3–5 minutes before rinsing. The same shampoo rinsed off after 30 seconds is much less effective, and this is the most common reason a medicated shampoo "doesn't work".
+A 2014 survey measured 123 shampoos. Only 38% had a pH of 5.5 or lower, and among the anti-dandruff shampoos only 19% did. Few brands print the pH, so a stated value is a useful point in a product's favour.
 
-### Ketoconazole and Strand Thickness
+### Sulfates
 
-Several small human studies found that hair strands grew **thicker** with regular 2% ketoconazole use. The proposed mechanism is a mild local anti-androgen effect, meaning it weakly opposes the hormones behind male-pattern thinning. A 2020 systematic review called it promising but noted that no large randomised trial has tested it. In a 2002 study of men with dandruff, ketoconazole and piroctone olamine both increased strand diameter (+5.4% and +7.7%), while zinc pyrithione did not (−2.2%).
+**Sulfates** are a group of strong, cheap detergents. The common one is sodium laureth sulfate (SLES). "Sulfate-free" is a weaker guide to quality than the marketing suggests, because the result depends on the whole formula: how much detergent it contains, which others it is mixed with, and what conditioning agents are added.
 
-This evidence is too weak to justify ketoconazole as a hair-loss treatment. But ketoconazole is already the strongest dandruff active, and it may help with the thickness goal as well, so it is the natural choice for this scalp.
+A 2026 laboratory study did find that sulfate detergents pull protein out of hair. It soaked hair for at least 10 minutes, though, which the authors say is longer than any real wash. The same study found that water 5 °C hotter (42 °C instead of 37 °C) nearly doubled the protein loss. **Water temperature is therefore worth controlling, whichever shampoo is used.**
 
-## The Market, Compared
+### Hair Dye
 
-### Pharmacy and Dermatology Brands
+Dyed hair loses colour in every wash. Tests by consumer organisations found that shampoos sold for coloured hair preserved it no better than ordinary shampoo, and plain water fades it too. In soaking tests, detergents did remove more dye than water alone. A mild shampoo may help the dyed roots slightly, but this is not a reason to pay more.
 
-| Product | Active(s) | Price (approx.) | ₹ / 100 ml | Notes |
+### Panthenol
+
+Panthenol (provitamin B5) is a small molecule that can enter the strand. A 2025 study found that it bonds with hair proteins and increases the force needed to break the hair. The study does not settle how much a shampoo delivers before it is rinsed off, so treat panthenol as a small advantage.
+
+## Wash Frequency
+
+A common belief is that frequent washing ruins hair. A 2021 study of Asian volunteers compared daily with weekly washing. Daily washing gave better results on every measure, with no measurable damage to the hair. People were most satisfied when washing 5–6 times a week. Several of the authors worked for Procter & Gamble, which sells shampoo, so the result needs some caution.
+
+For an oily scalp and short hair, washing every two days is well within the range the study supports. Stretching the gap to "protect" the hair would leave it flatter and make flakes more likely.
+
+## Everyday Shampoos Compared
+
+| Product | What the ingredient list shows | Price (approx.) | ₹ / 100 ml | Fit |
 |---|---|---|---|---|
-| **Nizoral 2%** and generics (Nizol, Ketocip, Ketodac) | Ketoconazole 2% | ₹85–130 / 100 ml | ~₹100 | The reference product. Some Indian pharmacy sites list 2% ketoconazole shampoos as prescription-only |
-| **Ketodaily**, **KetoSCALP** | Ketoconazole 2% + ZPT 1% | ₹289 / 100 ml | ~₹290 | Two actives; marked prescription-required on Indian sites |
-| **Scalpe Plus** | Ketoconazole + ZPT + piroctone olamine | ₹286–344 / 75 ml | ~₹400 | Three actives; widely sold in India |
-| **Be Bodywise 1% Ketoconazole** | Ketoconazole 1% | ₹347 / 150 ml | ~₹230 | Half the concentration of Nizoral at twice the price |
-| **Vichy Dercos Anti-Dandruff (Normal–Oily)** | Selenium disulfide 1% + salicylic acid 1% | Not confirmed in India | — | Well-designed for oily scalps; import pricing only |
+| **Schwarzkopf Bonacure Volume Boost** | Mild detergents, no sulfates or silicones, amino acids, a little guar polymer; pH 5.1–5.5 | ₹900 / 250 ml | ~₹360 | <pill green>Best fit</pill> |
+| **Sebamed Everyday** | Mild detergents, no SLES or silicones, very short list; pH 5.5 | ₹575–605 / 200 ml | ~₹290 | <pill green>Good</pill> |
+| **L'Oréal Professionnel Scalp Advanced Anti-Oiliness** | SLES, salicylic acid, a light conditioning polymer; no silicones | ₹880–1,120 / 300 ml | ~₹290–370 | <pill blue>For heavy oil</pill> |
+| **Wella Invigo Volume Boost** | Full list not confirmed; a US listing names two sulfates | ₹565–650 / 250 ml | ~₹245 | <pill yellow>Check label</pill> |
+| **Minimalist Maleic Bond Repair 3.5%** | Mild detergents, but includes amodimethicone, a silicone | ₹525–599 / 250 ml | ~₹225 | <pill red>Poor</pill> |
+| **Redken Volume Injection** | Full list not confirmed; a retailer describes silicone polymers | ~₹1,930 / 300 ml (import) | ~₹645 | <pill red>Poor</pill> |
+| **Kérastase Spécifique Bain Divalent** | Full list not confirmed; sold for oily roots with dry ends | ₹2,900 / 250 ml | ~₹1,160 | <pill red>Poor value</pill> |
 
-### Indian Direct-to-Consumer Brands
+<callout type="note" title="Limits of this comparison">
+No independent trial comparing these products was found. The ranking comes from matching ingredient lists to the hair's needs. Lists also differ between countries and batches: the L'Oréal list is from its UK site, and the Minimalist list is a partial one from a UK retailer. Check the bottle before buying.
+</callout>
 
-| Product | Active(s) | Price (approx.) | ₹ / 100 ml | Notes |
-|---|---|---|---|---|
-| **Minimalist Anti-Dandruff 3.5%** | Piroctone olamine + climbazole + salicylic acid | ₹396–440 / 200 ml | ~₹200 | Two antifungals plus an oil-dissolving acid; fits oily scalps well |
-| **The Derma Co Triple Actives** | Shampoo's actives not confirmed; the ketoconazole 1% is in the companion serum | ₹439–499 / 200 ml | ~₹230 | Lists dimethiconol (a silicone) among key ingredients, which can weigh fine hair down |
-| **Pilgrim Tea Tree** | ZPT 1% | — | — | Aimed at mild dandruff |
+### Why "Repair" Shampoos Are a Poor Match
 
-### Mass-Market Brands
+Bond-repair and keratin shampoos are made for hair damaged by bleach or heat. That damage makes the surface rough, and a silicone smooths it. This hair has no heat styling, no split ends and only occasional root dye. It would gain little from the repair ingredients and still carry the weight of the coating.
 
-| Product | Active(s) | Notes |
-|---|---|---|
-| **Head & Shoulders** (most variants) | ZPT, with zinc carbonate | Cheap and easy to find. Many variants (2-in-1, "smooth & silky") add silicones; choose a plain or "cool menthol" type |
-| **Clear Men** | Not confirmed from Indian labels | Check the label for a named active before buying |
+### Why Volume Shampoos Can Help
 
-### Salon Brands
+Volume shampoos do not change the strand's real diameter, which is set at the follicle. They leave little weight behind, and some add a thin polymer film that makes strands slightly stiffer until the next wash. The effect is temporary, but useful for fine hair.
 
-| Product | Active(s) | Price (approx.) | ₹ / 100 ml | Notes |
-|---|---|---|---|---|
-| **Kérastase Symbiose Bain Pureté** | Piroctone olamine + salicylic acid | ₹2,600 / 250 ml | ~₹1,040 | Made for oily scalps prone to dandruff; silicone-free and sulfate-free. The best salon match for this profile |
-| **Redken Scalp Relief Dandruff Control** | ZPT | ₹1,850–2,000 / 250 ml | ~₹780 | The same active as Head & Shoulders at several times the price |
-| **Davines Naturaltech Purifying** | Selenium sulfide (per Davines' ingredient list) | ~₹3,750 / 250 ml (import retailer) | ~₹1,500 | Pleasant formula; poor value in India |
+"Densifying" and caffeine shampoos claim more: that they reduce hair thinning. The evidence for that is poor. In 2018 the UK advertising regulator stopped Alpecin from claiming that its caffeine shampoo reduces hair loss.
 
-**What salon shampoos add:** in the anti-dandruff category, they use the same actives as pharmacy and mass-market products. The higher price pays for the surfactant system (the detergents that do the cleaning), fragrance, texture and packaging. A milder surfactant system can matter for a dry, sensitive scalp. For an oily scalp that tolerates frequent washing, the benefit is small. Kérastase Symbiose is a reasonable buy if you value the experience, because its active combination suits this scalp. Redken Scalp Relief is hard to justify over Head & Shoulders.
+## Occasional Dandruff
 
-## Thickening Shampoos
+Dandruff is linked to *Malassezia*, a yeast that feeds on scalp oil. Regular washing removes the oil and may be enough to prevent occasional flakes. An **antifungal** shampoo, which acts on the yeast itself, is needed only when flakes appear despite regular washing.
 
-Several brands are marketed specifically at fine or thinning hair:
-
-| Product | What it contains | Price | What the evidence says |
+| Option | Active ingredient | ₹ / 100 ml | Role |
 |---|---|---|---|
-| **Nioxin System 1** | Salicylic acid, peppermint and wild-mint oils, niacinamide, biotin | Not confirmed in India | Thickening claims rest on a consumer-perception survey paid for by the brand |
-| **L'Oréal Professionnel Density Advanced** | Omega-6 and conditioning agents | ₹700–795 / 300 ml | No independent clinical data found |
-| **Kérastase Densifique** | Conditioning and film-forming agents | Premium | No independent clinical data found |
-| **Caffeine shampoos** (e.g. Alpecin) | Caffeine | — | Caffeine reaches the follicle within a two-minute wash, but clinical studies are of low quality. In 2018 the UK Advertising Standards Authority stopped Alpecin from claiming it reduces hair loss |
+| **Ketoconazole 2%** (Nizoral, or generics such as Ketocip) | Ketoconazole | ~₹100 | First choice: the strongest evidence, and the cheapest |
+| **Minimalist Anti-Dandruff 3.5%** | Piroctone olamine, climbazole, salicylic acid | ~₹200 | Alternative if ketoconazole irritates the scalp |
+| **Head & Shoulders**, plain variants | Zinc pyrithione | — | Easy to find when travelling |
 
-**How they make hair look thicker:** they coat each strand with polymers or proteins. The coating adds a little to the diameter and stiffness and lasts until the next wash. The effect is real but temporary, and for low-porosity hair it can build up.
+**Why not use ketoconazole all the time?** In a trial of 40 women, hair was smoother and easier to comb after a zinc pyrithione shampoo with conditioners than after 2% ketoconazole. Constant use would give up some hair quality to treat a problem that is present only sometimes. Small studies suggest that ketoconazole may thicken strands slightly, but the evidence is too weak to justify regular use for that alone.
 
-A strand's actual diameter is set at the follicle. A shampoo cannot change it. If strands are getting finer over time (miniaturisation, see [Hair Profile](Context.md#hair-loss-and-the-goal-of-thicker-strands)), the evidence-based treatments are minoxidil and finasteride, prescribed by a dermatologist. None of these shampoos addresses the dandruff, which is the scalp's main problem, so none is recommended here.
+**How it is used in trials:** in a trial of 575 people with moderate to severe dandruff or seborrhoeic dermatitis, two washes a week for 2–4 weeks gave an excellent response in 88%. Over the next six months, 19% of those who continued once a week relapsed, compared with 47% on placebo. Occasional dandruff is milder, so weekly maintenance is needed only if it keeps coming back.
 
 ## Recommendation
 
-The final choices, a weekly routine and the reasons for each choice are in [Shampoo Recommendations](ShampooRecommendations.md).
+The final choices and the routine are in [Shampoo Recommendations](ShampooRecommendations.md).
 
 ## Sources
 
-<reveal label="Ingredient evidence">
-- [Topical ketoconazole for the treatment of androgenetic alopecia: a systematic review (2020)](https://pubmed.ncbi.nlm.nih.gov/31858672/)
-- [Ketoconazole shampoo: effect of long-term use in androgenic alopecia (1998)](https://pubmed.ncbi.nlm.nih.gov/9669136/)
-- [Comparison of ketoconazole, piroctone olamine and zinc pyrithione in men with dandruff (2002)](https://pubmed.ncbi.nlm.nih.gov/12476017/)
-- [Ketoconazole 2% vs selenium sulfide 2.5% in moderate to severe dandruff (1993)](https://pubmed.ncbi.nlm.nih.gov/8245236/)
-- [Systematic review of treatments for seborrhoeic dermatitis](https://pmc.ncbi.nlm.nih.gov/articles/PMC4445675)
-- [Zinc pyrithione: a topical antimicrobial with complex pharmaceutics](https://pubmed.ncbi.nlm.nih.gov/26885780/)
-- [Follicular penetration of caffeine via a shampoo formulation (2007)](https://pubmed.ncbi.nlm.nih.gov/17396054/)
+<reveal label="Hair quality and washing">
+- [The shampoo pH can affect the hair: myth or reality? (2014)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4158629)
+- [Hair cosmetics: an overview (2015)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4387693)
+- [The impact of shampoo wash frequency on scalp and hair conditions (2021)](https://karger.com/sad/article/7/3/183/295193/The-Impact-of-Shampoo-Wash-Frequency-on-Scalp-and)
+- [Analyzing hair damage caused by SLS and SLES (2026)](https://ps.tbzmed.ac.ir/FullHtml/ps-42483)
+- [Sulfate-free shampoo: the science (Lab Muffin)](https://labmuffin.com/sulfate-free-shampoo-science/)
+- [Strengthening benefits of panthenol for hair (2025)](https://pubmed.ncbi.nlm.nih.gov/40905518/)
+- [Shampoo for coloured hair (Choice)](https://choice.com.au/health-and-body/beauty-and-personal-care/hair-care-and-removal/articles/shampoo-for-coloured-hair)
+- [Shampoo does not slow colour fade (NZ Herald, on Consumer NZ's test)](https://nzherald.co.nz/business/shampoo-does-not-slow-colour-fade/NP3NKTOOJR7IZ6DA6C4JJC2FAI)
+- [Hair dye dissolution in water and surfactants (Journal of Cosmetic Science)](https://library.scconline.org/v060n02/126)
 - [Does caffeine shampoo work for hair loss? (Patient.info)](https://patient.info/features/skin-conditions/does-caffeine-shampoo-work-for-hair-loss)
 </reveal>
 
+<reveal label="Dandruff">
+- Peter and Richarz-Barthauer, treatment and prevention trial of 2% ketoconazole shampoo, *British Journal of Dermatology* 1995; 132: 441–445. The relapse figures above come from later reviews that quote it, not from the paper itself.
+- [Systematic review of treatments for seborrhoeic dermatitis (2015)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4445675)
+- [Hair quality after two anti-dandruff shampoos (2005)](https://pubmed.ncbi.nlm.nih.gov/16382664/)
+- [Ketoconazole 2% vs selenium sulfide 2.5% (1993)](https://pubmed.ncbi.nlm.nih.gov/8245236/)
+- [Topical ketoconazole for androgenetic alopecia: a systematic review (2020)](https://pubmed.ncbi.nlm.nih.gov/31858672/)
+</reveal>
+
 <reveal label="Product information and prices">
-- [Kérastase India: Symbiose Bain Pureté](https://www.kerastase.in/shop/collections/symbiose/symbiose-bain-purete-anti-dandruff-shampoo/KER_00225.html)
-- [Kérastase: Bain Pureté product page](https://www.kerastase.com/products/symbiose/bain-purete)
-- [Redken: Scalp Relief Dandruff Control Shampoo](https://www.redken.com/products/hair-care/scalp-relief-dandruff-control-shampoo)
-- [Nykaa: Redken Scalp Relief](https://www.nykaa.com/redken-scalp-relief-dandruff-control-shampoo/p/13919730)
-- [Davines: Purifying Shampoo](https://world.davines.com/products/purifying-shampoo)
-- [Kiwla: Davines Naturaltech Purifying (India)](https://kiwla.com/davines-naturaltech-purifying-shampoo-anti-dandruff-protection-while-gently-cleansing-and-clarifying-8-45-fl-oz)
-- [Vichy UK: Dercos Anti-Dandruff for Normal to Oily Hair](https://www.vichy.co.uk/all-products/haircare/shampoos/dandruff/dercos-antidandruff-shampoo-for-normal-to-oily-hair)
-- [Head & Shoulders India: anti-dandruff ingredients](https://www.headandshoulders.co.in/en-in/about/ingredient-in-an-anti-dandruff-shampoo)
-- [Nioxin System 1 ingredients (INCIDecoder)](https://incidecoder.com/products/nioxin-system-1-cleanser-shampoo)
-- [Nykaa: L'Oréal Professionnel Density Advanced](https://www.nykaa.com/l-oreal-professionnel-expert-density-advanced-shampoo/p/10495)
+- [Tata CLiQ: Schwarzkopf Bonacure Volume Boost](https://luxury.tatacliq.com/schwarzkopf-professional-bonacure-volume-boost-shampoo-with-creatine--250-ml/p-mp000000017875547)
+- [Tira: Schwarzkopf Bonacure Volume Boost](https://www.tirabeauty.com/product/schwarzkopf-professional-bonacure-volume-boost-shampoo-with-creatine-for-fine-hair-250ml-7578684)
+- [Sebamed India: Everyday Shampoo](https://www.sebamedindia.com/hair-products/sebamed-everyday-shampoo-51)
+- [BigBasket: Sebamed Everyday Shampoo](https://bigbasket.com/pd/40068137/sebamed-everyday-shampoo-200-ml)
+- [L'Oréal Professionnel UK: Scalp Advanced Anti-Oiliness](https://www.lorealprofessionnel.co.uk/hair-care/scalp-advanced/-anti-oiliness-dermo-purifier-shampoo)
+- [Nykaa: L'Oréal Scalp Advanced Anti-Oiliness](https://www.nykaa.com/l-oreal-professionnel-scalp-advanced-anti-oiliness-dermo-purifier-shampoo/p/8776034)
+- [Nykaa: Wella Invigo Volume Boost](https://nykaa.com/wella-professionals-invigo-volume-boost-bodifying-shampoo/p/415931)
+- [Holland & Barrett: Minimalist Maleic Bond Repair](https://www.hollandandbarrett.com/shop/product/minimalist-maleic-bond-repair-complex-3-5-hair-shampoo-6100011160)
+- [Cosmetis: Redken Volume Injection](https://cosmetis.com/in/redken-volume-injection-shampoo-300ml)
+- [Kérastase India: Bain Divalent](https://www.kerastase.in/shop/collections/specifique/specifique-bain-divalent-shampoo/KER_00086.html)
 - [PharmEasy: Nizoral 2%](https://pharmeasy.in/online-medicine-order/nizoral-shampoo-100ml-15383)
-- [PharmEasy: Scalpe Plus](https://pharmeasy.in/health-care/products/scalpe-plus-anti-dandruff-shampoo---75-ml-11943)
-- [Clinikally: Ketodaily](https://www.clinikally.com/products/ketodaily-anti-dandruff-shampoo)
-- [Nykaa: Be Bodywise 1% Ketoconazole](https://www.nykaa.com/be-bodywise-1percent-ketoconazole-dandruff-shampoo/p/6651392)
-- [Flipkart: Minimalist Anti-Dandruff Shampoo 3.5%](https://www.flipkart.com/minimalist-anti-dandruff-shampoo-3-5-100-ml/p/itmcdfbf13c2542a)
-- [The Derma Co: Triple Actives Anti-Dandruff Shampoo](https://thedermaco.com/product/triple-actives-anti-dandruff-shampoo-200ml)
+- [Flipkart: Minimalist Anti-Dandruff 3.5%](https://www.flipkart.com/minimalist-anti-dandruff-shampoo-3-5-100-ml/p/itmcdfbf13c2542a)
 </reveal>

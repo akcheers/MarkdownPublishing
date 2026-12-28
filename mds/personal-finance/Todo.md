@@ -25,7 +25,6 @@ These are the topics from a personal finance roadmap for India that the notes in
 
 ## Debt and credit
 
-- [ ] **Credit scores:** what moves them (payment history, credit utilisation, account age, enquiries) and how to check yours
 - [ ] **Credit cards:** the interest-free period, the minimum due, and how interest builds up
 - [ ] **Judging debt:** education and home loans compared with personal loans, BNPL (buy now, pay later) and gadget EMIs
 - [ ] **How loans work:** EMI calculation, fixed and floating rates, prepayment, and comparing loans by total cost
@@ -63,7 +62,6 @@ These are the topics from a personal finance roadmap for India that the notes in
 
 ## Insurance and retirement gaps
 
-- [ ] **Claim ratios for health insurers:** which figures to compare <pill yellow>Partly covered</pill> [Insurance](Insurance.md) explains claim settlement ratios for life insurers only
 - [ ] **Retirement withdrawal rate:** where the 4% rule comes from, and how Indian inflation changes it <pill yellow>Partly covered</pill> [Pensions](Pension.md) gives a target multiple without the reasoning
 - [ ] **Mutual funds for retirement:** building a corpus outside EPF, PPF and NPS <pill yellow>Partly covered</pill> [Pensions](Pension.md) mentions them as an alternative
 

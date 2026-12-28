@@ -4,116 +4,120 @@ icon: droplets
 
 # Shampoo Recommendations
 
-This note gives the final shampoo choices for the hair described in [Hair Profile](Context.md), with the reasoning for each choice. The market comparison and the evidence behind these choices are in [Choosing a Shampoo](ShampooSelection.md).
+This note gives the final shampoo choices for the hair described in [Hair Profile](Context.md). The everyday shampoo is chosen for hair quality, and dandruff is treated only when it appears. The comparison and evidence are in [Choosing a Shampoo](ShampooSelection.md).
 
-## The Problem These Choices Solve
+## Summary
 
-Three facts about this hair drive every choice below:
+| Need | Choice | When |
+|---|---|---|
+| Everyday shampoo | **Schwarzkopf Bonacure Volume Boost** | Every 2 days |
+| Milder, simpler alternative | **Sebamed Everyday** | Instead of the first choice |
+| Stronger oil removal | **L'Oréal Professionnel Scalp Advanced Anti-Oiliness** | Only if roots still feel oily after washing |
+| Dandruff | **Ketoconazole 2%** | Only when flakes appear |
 
-1. **Dandruff is the main problem.** It comes from *Malassezia*, a yeast that feeds on the scalp's oil (sebum). The current routine controls it only by washing the oil away every two days. An **antifungal** shampoo, which acts on the yeast itself, treats the cause instead.
-2. **The scalp is oily, and the strands are fine and low-porosity.** Fine strands go limp under any coating. Low-porosity hair has a tightly closed outer layer, so it absorbs little and products build up on the surface. Silicones, oils and "conditioning" formulas therefore make the hair look flat and the scalp oily.
-3. **The goal is thicker strands.** No shampoo can increase a strand's diameter. A shampoo can only avoid making the hair look thinner, and at most, in the case of ketoconazole, give a small possible benefit.
+Buy the first one to begin with. The others solve problems that may not come up.
 
-## Final Recommendations
+## Everyday Shampoo: Schwarzkopf Bonacure Volume Boost
 
-### 1. Main Treatment: Ketoconazole 2% Shampoo
+**Cost:** about ₹900 for 250 ml (~₹360 per 100 ml).
 
-- **Product:** Nizoral 2%, or any generic with the same ingredient (Nizol, Ketocip, Ketodac). Buy by ingredient and strength, not by brand.
-- **Use:** 2 washes a week. Leave it on the scalp for 3–5 minutes before rinsing.
-- **Cost:** about ₹100 per 100 ml.
+- **It is made for fine hair and leaves little weight.** Its ingredient list has no silicones or conditioning oils, which would flatten fine strands and stay on the surface of low-porosity hair.
+- **It has a stated pH of 5.1–5.5.** Mildly acidic shampoo keeps friction between strands lower than alkaline shampoo does. Lower friction means less wear on the cuticle, the strand's protective outer layer.
+- **It uses mild detergents.** They suit frequent washing and the slightly dry dyed sections.
+- **It contains a small amount of guar polymer and amino acids.** The polymer reduces friction and gives some body until the next wash.
 
-**Why:**
-- Ketoconazole has the strongest clinical evidence of any anti-dandruff ingredient. It beats placebo in randomised trials and caused fewer side effects than selenium sulfide.
-- Several small studies found strands grew slightly thicker with regular use. The evidence is weak, so this alone would not justify using it. Because ketoconazole is already the best choice for dandruff, the possible thickness benefit comes at no extra cost.
-- It is the cheapest option on this list.
-- Twice a week is enough to keep the yeast down. Daily use can leave hair rough, which fine hair shows quickly.
-- The 3–5 minute wait matters because the ingredient only acts while it is on the scalp. Rinsing it off quickly is the most common reason a medicated shampoo appears not to work.
-
-<callout type="warning" title="Caveat">
-Some Indian pharmacy sites list 2% ketoconazole as prescription-only. If a pharmacy asks for a prescription, a general physician or dermatologist can write one.
+<callout type="note" title="Check the label">
+Two retailers publish different ingredient lists. One includes panthenol, a conditioning ingredient, and the other includes creatine instead. Both are free of sulfates and silicones, so the recommendation holds for either version.
 </callout>
 
-### 2. Everyday Shampoo: Minimalist Anti-Dandruff 3.5%
+**What to expect:** hair that is cleaner at the roots and less flat. The strands themselves will not become thicker.
 
-- **Use:** on the wash days between ketoconazole washes, and after workouts.
-- **Cost:** about ₹200 per 100 ml.
+## Alternative: Sebamed Everyday
 
-**Why:**
-- It contains two antifungals that work differently from ketoconazole: piroctone olamine and climbazole. This keeps the yeast under control on the days ketoconazole isn't used.
-- Its salicylic acid dissolves oil and loosens flakes, which targets the oily side of the problem directly.
-- It has no silicones or oils, so it doesn't coat fine strands.
-- It states its active ingredients and their strength on the label, so it can be compared directly with other products.
+**Cost:** about ₹585 for 200 ml (~₹290 per 100 ml).
 
-### 3. Salon Alternative: Kérastase Symbiose Bain Pureté
+It has a pH of 5.5, mild detergents, no silicones and a very short ingredient list. Choose it if the Schwarzkopf shampoo irritates the scalp or leaves hair limp.
 
-- **Use:** in place of Minimalist, if you prefer a salon shampoo.
-- **Cost:** about ₹1,040 per 100 ml, roughly five times the price of Minimalist.
+It is second because Sebamed sells it for normal to dry hair. It may not remove two days of oil from this scalp in one wash, and it contains less to add body.
 
-**Why it is the salon pick:** it is the only salon shampoo in the comparison designed for this exact profile, an oily scalp prone to dandruff. Its actives (piroctone olamine and salicylic acid) are close to Minimalist's, and it is silicone-free.
+## If the Roots Still Feel Oily: L'Oréal Scalp Advanced Anti-Oiliness
 
-**Why it is not the first choice:** the actives are about the same as Minimalist's. The extra cost pays for texture, fragrance and a milder detergent system. A milder detergent mainly helps dry or sensitive scalps, and an oily scalp gains little from it. Choose it for the experience, not for better results.
+**Cost:** about ₹880–1,120 for 300 ml (~₹290–370 per 100 ml).
 
-### 4. Fallback: Plain Head & Shoulders
+It combines a stronger detergent (SLES, a sulfate) with salicylic acid, which helps loosen oil and flakes. It has no silicones. Use it for one wash a week, or after using styling products, and keep the mild shampoo for the other washes. The stronger detergent may dry the dyed sections if used every time.
 
-- **Use:** when travelling, or when the other two shampoos are unavailable.
+## When Dandruff Appears
 
-**Why:** zinc pyrithione, its antifungal, is weaker than ketoconazole but still targets the yeast. It is available everywhere.
+Washing every two days removes the oil that dandruff yeast feeds on, so it may prevent most flakes. If they appear anyway:
 
-**Which variant:** Classic Clean or Cool Menthol. Avoid the 2-in-1 and "smooth & silky" variants, which add silicones.
+<steps>
+<step title="Treat">
+Use ketoconazole 2% shampoo (Nizoral, or a generic such as Ketocip) for **two washes a week, for 2–4 weeks**, in place of the everyday shampoo. Leave it on the scalp for 3–5 minutes, because it acts only while it is in contact with the skin. It costs about ₹100 per 100 ml.
+</step>
+<step title="Stop">
+When the flakes clear, return to the everyday shampoo. Ketoconazole can leave hair rougher, so there is no reason to continue without dandruff.
+</step>
+<step title="Maintain, only if it returns">
+If flakes return within a few weeks, use ketoconazole once a week. In a six-month trial, weekly use cut relapses from 47% to 19%.
+</step>
+<step title="See a dermatologist">
+Do this if flaking lasts beyond 4 weeks of treatment, or comes with redness or persistent itching. It may be seborrhoeic dermatitis, a more inflammatory form of the same problem.
+</step>
+</steps>
 
-### 5. If Dandruff Is Not Controlled After 4 Weeks: Escalate
+Some Indian pharmacy sites list 2% ketoconazole as prescription-only.
 
-**Step 1:** replace the ketoconazole-only shampoo with **Scalpe Plus**, which combines ketoconazole, zinc pyrithione and piroctone olamine. Using three antifungals together increases the effect on the yeast.
+## Washing Routine
 
-**Step 2:** if flaking, redness or itching continues, see a dermatologist. Dandruff that doesn't respond may be seborrhoeic dermatitis, a more persistent inflammatory form of the same yeast problem. It sometimes needs a prescription anti-inflammatory treatment as well as antifungals.
+<steps>
+<step title="Wash every 2 days">
+On other days, rinse the scalp with water after a workout. If it still feels oily, use the everyday shampoo again.
+</step>
+<step title="Use lukewarm water">
+In a laboratory test, water 5 °C hotter nearly doubled the protein lost from hair during exposure to detergent.
+</step>
+<step title="Shampoo the scalp, not the lengths">
+Massage with the fingertips. The lather that rinses through is enough to clean short lengths, and rubbing them only adds friction.
+</step>
+<step title="Condition only where needed">
+If the dyed sections feel dry or tangle, put a small amount of light, silicone-free conditioner on them and keep it off the scalp. The rest of the hair does not need it.
+</step>
+<step title="Press dry with a towel">
+Rubbing wet hair creates friction while the strand is swollen and weaker.
+</step>
+</steps>
 
-## Weekly Routine
+**Approximate cost:** at 6 ml per wash and 15 washes a month, Schwarzkopf costs about ₹325 a month and Sebamed about ₹265. A 250 ml bottle of Schwarzkopf lasts nearly three months. A course of ketoconazole adds ₹25–50.
 
-The routine keeps the current 2-day wash cycle, because that matches how quickly this scalp gets oily.
+## Current Bblunt Shampoo
 
-| Day | Wash |
-|---|---|
-| Mon | Ketoconazole (leave on 3–5 min) |
-| Wed | Minimalist |
-| Fri | Ketoconazole (leave on 3–5 min) |
-| Sun | Minimalist |
-| After a workout on another day | Rinse the scalp with water, or wash with Minimalist |
+Bblunt sells several shampoos, and they differ. The Intense Moisture version is made for dry hair and contains dimethiconol, a silicone, so it is a poor match. For any other version, check the label for ingredients ending in "-cone" or "-conol". If there are none and the hair feels fine, finish the bottle before switching.
 
-- **Shampoo the scalp, not the lengths.** The rinse water cleans the lengths enough.
-- **Conditioner: none.** Low-porosity hair absorbs little of it, and at this length it mainly adds weight. If the dyed sections feel dry, use a small amount of a light conditioner on those ends only.
-- **The current Bblunt shampoo:** replace it, unless its label names an antifungal active and its percentage.
-
-**Approximate monthly cost** (assuming about 6 ml per wash for short hair, 4 washes a week):
-
-| Setup | Monthly cost |
-|---|---|
-| Ketoconazole + Minimalist | ~₹150 |
-| Ketoconazole + Kérastase | ~₹570 |
-
-## Not Recommended
+## Not Recommended for Everyday Use
 
 | Product or type | Reason |
 |---|---|
-| Thickening shampoos (Nioxin, Kérastase Densifique, L'Oréal Pro Density Advanced) | They coat the strands, and the effect washes out. Their claims rest on surveys paid for by the brands. They contain no antifungal, so they don't address the dandruff |
-| Caffeine shampoos (Alpecin and others) | Clinical evidence is of low quality. A UK regulator ruled that Alpecin could no longer claim to reduce hair loss |
-| Redken Scalp Relief | The same active (zinc pyrithione) as Head & Shoulders at several times the price |
-| Davines Naturaltech Purifying | A reasonable formula, but costs about 15 times as much as ketoconazole in India and offers no clear advantage |
-| The Derma Co Triple Actives (shampoo) | Its antifungal content could not be confirmed, and it contains a silicone that can weigh fine hair down |
-| Be Bodywise 1% Ketoconazole | Half the strength of Nizoral at about twice the price |
-| Any 2-in-1, "smoothing", "repair", keratin or oil-based shampoo | Made for dry or damaged hair; it coats fine, low-porosity strands and makes them look thinner |
+| Minimalist Maleic Bond Repair | Made for damaged hair, and contains amodimethicone, a silicone |
+| Other "repair", keratin, "smoothing", oil-based or 2-in-1 shampoos | They usually coat the strand, which flattens fine hair |
+| Redken Volume Injection | Import pricing (about ₹1,930), and a retailer describes silicone polymers in it |
+| Kérastase Bain Divalent | About three times the price of Schwarzkopf per 100 ml, with no confirmed advantage for this hair |
+| Densifying and caffeine shampoos | Poor evidence that they reduce thinning |
+| Anti-dandruff shampoos | Useful during a flare, but chosen for the scalp rather than the hair |
+
+**Wella Invigo Volume Boost** (about ₹616 for 250 ml) is a possible cheaper alternative. Its full Indian ingredient list could not be confirmed, so check the bottle for silicones first.
 
 ## For the Thickness Goal
 
-Shampoo is at most a small part of the answer. What matters more:
+Shampoo can make fine hair look fuller, but it cannot change the strands. Two things matter more:
 
-1. **Find out whether strands are getting finer.** Compare strands from the crown and temples with strands from the back of the head. If the crown and temple strands are clearly finer, see a dermatologist early. Minoxidil and finasteride are the treatments with real evidence, and they work best when started early.
-2. **Keep the scalp free of oil.** Oily strands stick together in clumps and show more scalp. The routine above handles this.
-3. **Get a textured haircut.** Fine hair cut to one uniform length lies flat. A haircut with texture or layers looks fuller on fine hair.
+1. **Find out whether strands are getting finer.** Compare strands from the crown and temples with strands from the back of the head. If the crown and temple strands are clearly finer, see a dermatologist early. Minoxidil and finasteride have real evidence behind them and work best when started early.
+2. **Get a textured haircut.** Fine hair cut to one uniform length lies flat. Texture or layers make it look fuller.
 
 ## Review Points
 
 | When | What to check | What to do |
 |---|---|---|
-| 4 weeks | Is dandruff clearly reduced? | Yes: continue. No: escalate (step 5) |
-| 3 months | Has dandruff stayed controlled? | Try reducing ketoconazole to once a week |
-| 3–6 months | Compare strand thickness at the crown and the back of the head | If the crown is finer, see a dermatologist |
+| 2 weeks | Do the roots feel clean for 2 days? | No: add one L'Oréal wash a week |
+| 4 weeks | Is the hair limp or coated, or the scalp irritated? | Yes: switch to Sebamed |
+| 3 months | How often did dandruff appear? | Repeatedly: use ketoconazole once a week |
+| 3–6 months | Are crown strands finer than those at the back? | Yes: see a dermatologist |
