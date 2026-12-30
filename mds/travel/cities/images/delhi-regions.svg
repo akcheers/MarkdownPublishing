@@ -20,6 +20,10 @@
     .mixed { fill: #d9c9a8; }
     .avoid { fill: #ee9f9f; }
     .airport { fill: #9fd6d2; }
+    .park { fill: #8dbb86; }
+    .rail { fill: none; stroke: #374151; stroke-width: 4; stroke-linejoin: round; }
+    .rail-dash { fill: none; stroke: #ffffff; stroke-width: 2; stroke-dasharray: 7 7; }
+    .crossed { stroke: #ffffff; stroke-width: 3; stroke-opacity: .8; stroke-linejoin: round; paint-order: stroke; }
     .no { fill: #1f2937; }
     .no-text { fill: #ffffff; font-size: 11px; font-weight: 700; text-anchor: middle; }
     .name { fill: #1f2937; font-size: 12px; font-weight: 700; text-anchor: middle; }
@@ -57,11 +61,21 @@
   <path class="region airport" d="M 169 492 C 168 494, 168 497, 168 498 C 169 500, 171 502, 173 503 C 180 506, 199 512, 212 514 C 226 517, 252 521, 262 521 C 266 521, 271 517, 273 512 C 275 506, 272 490, 274 483 C 276 478, 284 476, 286 473 C 287 471, 288 469, 287 467 C 286 462, 283 451, 278 446 C 273 442, 261 438, 256 437 C 251 437, 247 440, 243 440 C 235 440, 220 432, 211 438 C 199 447, 176 482, 169 492 Z"/>
   <path class="region avoid" d="M 332 102 C 331 109, 327 117, 326 121 C 325 123, 326 126, 327 127 C 331 130, 341 139, 348 142 C 353 144, 360 145, 366 145 C 372 145, 378 144, 383 143 C 389 141, 395 138, 400 134 C 405 130, 409 125, 412 119 C 415 114, 416 108, 417 102 C 417 97, 416 90, 413 84 C 411 79, 407 73, 402 69 C 398 65, 392 62, 386 59 C 381 57, 374 56, 368 56 C 362 56, 355 57, 349 59 C 344 60, 336 61, 334 67 C 331 74, 333 93, 332 102 Z"/>
   <path class="region avoid" d="M 621 276 C 623 281, 629 291, 636 295 C 643 300, 657 304, 663 304 C 668 304, 672 299, 675 296 C 678 293, 681 289, 682 286 C 684 282, 685 276, 685 272 C 685 267, 683 262, 682 258 C 680 254, 678 249, 674 248 C 669 245, 656 243, 649 243 C 644 244, 639 246, 636 250 C 631 254, 623 265, 621 269 C 619 271, 620 274, 621 276 Z"/>
-  <circle class="no" cx="448" cy="292" r="9"/><text class="no-text" x="448" y="296">1</text>
-  <text class="name" x="448" y="313">Connaught</text>
-  <text class="name" x="448" y="326">Place</text>
-  <circle class="no" cx="483" cy="246" r="9"/><text class="no-text" x="483" y="250">2</text>
-  <text class="name" x="483" y="267">Old Delhi</text>
+  <path class="rail" d="M 270 10 C 291 36, 370 128, 395 163 C 408 181, 416 211, 422 223 C 425 228, 432 231, 437 233 C 441 235, 446 235, 451 236 C 455 237, 460 238, 462 242 C 466 253, 467 288, 476 301 C 483 313, 505 319, 512 324 C 515 326, 517 329, 518 332 C 521 338, 525 349, 528 358 C 531 368, 533 379, 534 390 C 536 404, 531 425, 538 441 C 545 459, 569 479, 581 499 C 592 517, 602 540, 608 558 C 614 573, 620 588, 622 604 C 626 638, 633 737, 635 764"/>
+  <path class="rail-dash" d="M 270 10 C 291 36, 370 128, 395 163 C 408 181, 416 211, 422 223 C 425 228, 432 231, 437 233 C 441 235, 446 235, 451 236 C 455 237, 460 238, 462 242 C 466 253, 467 288, 476 301 C 483 313, 505 319, 512 324 C 515 326, 517 329, 518 332 C 521 338, 525 349, 528 358 C 531 368, 533 379, 534 390 C 536 404, 531 425, 538 441 C 545 459, 569 479, 581 499 C 592 517, 602 540, 608 558 C 614 573, 620 588, 622 604 C 626 638, 633 737, 635 764"/>
+  <path class="rail" d="M 432 230 C 440 233, 464 242, 477 245 C 487 247, 499 249, 509 247 C 521 245, 536 234, 550 230 C 565 225, 582 221, 599 220 C 632 218, 717 216, 751 218 C 770 219, 797 229, 806 231"/>
+  <path class="rail-dash" d="M 432 230 C 440 233, 464 242, 477 245 C 487 247, 499 249, 509 247 C 521 245, 536 234, 550 230 C 565 225, 582 221, 599 220 C 632 218, 717 216, 751 218 C 770 219, 797 229, 806 231"/>
+  <path class="rail" d="M 502 318 C 505 319, 513 323, 516 328 C 520 332, 522 342, 524 346 C 525 347, 526 350, 528 349 C 536 349, 557 349, 569 341 C 597 321, 673 246, 702 226 C 713 218, 734 219, 740 218"/>
+  <path class="rail-dash" d="M 502 318 C 505 319, 513 323, 516 328 C 520 332, 522 342, 524 346 C 525 347, 526 350, 528 349 C 536 349, 557 349, 569 341 C 597 321, 673 246, 702 226 C 713 218, 734 219, 740 218"/>
+  <path class="rail" d="M 464 253 C 464 251, 464 244, 461 242 C 458 239, 452 235, 446 235 C 439 236, 428 246, 419 245 C 407 245, 388 233, 376 234 C 365 234, 354 240, 347 248 C 292 318, 104 580, 44 654 C 29 672, -5 686, -14 693"/>
+  <path class="rail-dash" d="M 464 253 C 464 251, 464 244, 461 242 C 458 239, 452 235, 446 235 C 439 236, 428 246, 419 245 C 407 245, 388 233, 376 234 C 365 234, 354 240, 347 248 C 292 318, 104 580, 44 654 C 29 672, -5 686, -14 693"/>
+  <path class="rail" d="M 427 242 C 426 243, 422 245, 420 245 C 413 243, 396 239, 384 235 C 366 228, 338 210, 313 206 C 248 196, 47 180, -6 175"/>
+  <path class="rail-dash" d="M 427 242 C 426 243, 422 245, 420 245 C 413 243, 396 239, 384 235 C 366 228, 338 210, 313 206 C 248 196, 47 180, -6 175"/>
+  <circle class="no" cx="448" cy="295" r="9"/><text class="no-text" x="448" y="299">1</text>
+  <text class="name crossed" x="448" y="316">Connaught</text>
+  <text class="name crossed" x="448" y="329">Place</text>
+  <circle class="no" cx="508" cy="261" r="9"/><text class="no-text" x="508" y="265">2</text>
+  <text class="name" x="508" y="282">Old Delhi</text>
   <circle class="no" cx="427" cy="380" r="9"/><text class="no-text" x="427" y="384">3</text>
   <text class="name" x="427" y="401">Lutyens’ Delhi,</text>
   <text class="name" x="427" y="414">Chanakyapuri</text>
@@ -70,15 +84,15 @@
   <text class="name" x="306" y="418">Cantonment</text>
   <circle class="no" cx="387" cy="256" r="9"/><text class="no-text" x="387" y="260">5</text>
   <text class="name" x="387" y="277">Karol Bagh</text>
-  <circle class="no" cx="451" cy="194" r="9"/><text class="no-text" x="451" y="198">6</text>
-  <text class="name" x="451" y="215">Civil Lines</text>
+  <circle class="no" cx="455" cy="194" r="9"/><text class="no-text" x="455" y="198">6</text>
+  <text class="name crossed" x="455" y="215">Civil Lines</text>
   <circle class="no" cx="321" cy="165" r="9"/><text class="no-text" x="321" y="169">7</text>
   <text class="name" x="321" y="186">Pitampura</text>
   <circle class="no" cx="217" cy="92" r="9"/><text class="no-text" x="217" y="96">8</text>
   <text class="name" x="217" y="113">Rohini</text>
-  <circle class="no" cx="296" cy="208" r="9"/><text class="no-text" x="296" y="212">9</text>
-  <text class="name" x="296" y="229">Punjabi Bagh,</text>
-  <text class="name" x="296" y="242">Rajouri Garden</text>
+  <circle class="no" cx="291" cy="217" r="9"/><text class="no-text" x="291" y="221">9</text>
+  <text class="name" x="291" y="238">Punjabi Bagh,</text>
+  <text class="name" x="291" y="251">Rajouri Garden</text>
   <circle class="no" cx="207" cy="312" r="9"/><text class="no-text" x="207" y="316">10</text>
   <text class="name" x="207" y="333">Janakpuri</text>
   <circle class="no" cx="136" cy="419" r="9"/><text class="no-text" x="136" y="423">11</text>
@@ -93,17 +107,17 @@
   <circle class="no" cx="500" cy="453" r="9"/><text class="no-text" x="500" y="457">15</text>
   <text class="name" x="500" y="474">Greater</text>
   <text class="name" x="500" y="487">Kailash</text>
-  <circle class="no" cx="573" cy="513" r="9"/><text class="no-text" x="573" y="517">16</text>
-  <text class="name" x="573" y="534">Nehru Place,</text>
-  <text class="name" x="573" y="547">Okhla</text>
+  <circle class="no" cx="568" cy="526" r="9"/><text class="no-text" x="568" y="530">16</text>
+  <text class="name crossed" x="568" y="547">Nehru Place,</text>
+  <text class="name crossed" x="568" y="560">Okhla</text>
   <circle class="no" cx="505" cy="340" r="9"/><text class="no-text" x="505" y="344">17</text>
-  <text class="name" x="505" y="361">Pragati</text>
-  <text class="name" x="505" y="374">Maidan</text>
+  <text class="name crossed" x="505" y="361">Pragati</text>
+  <text class="name crossed" x="505" y="374">Maidan</text>
   <circle class="no" cx="618" cy="329" r="9"/><text class="no-text" x="618" y="333">18</text>
   <text class="name" x="618" y="350">Laxmi Nagar,</text>
   <text class="name" x="618" y="363">Mayur Vihar</text>
-  <circle class="no" cx="611" cy="208" r="9"/><text class="no-text" x="611" y="212">19</text>
-  <text class="name" x="611" y="229">Shahdara</text>
+  <circle class="no" cx="611" cy="186" r="9"/><text class="no-text" x="611" y="190">19</text>
+  <text class="name" x="611" y="207">Shahdara</text>
   <circle class="no" cx="722" cy="435" r="9"/><text class="no-text" x="722" y="439">20</text>
   <text class="name" x="722" y="456">Noida</text>
   <circle class="no" cx="239" cy="607" r="9"/><text class="no-text" x="239" y="611">21</text>
@@ -112,12 +126,12 @@
   <circle class="no" cx="234" cy="464" r="9"/><text class="no-text" x="234" y="468">22</text>
   <text class="name" x="234" y="485">Airport,</text>
   <text class="name" x="234" y="498">Aerocity</text>
-  <circle class="no" cx="371" cy="92" r="9"/><text class="no-text" x="371" y="96">23</text>
-  <text class="name" x="371" y="113">Jahangirpuri</text>
-  <circle class="no" cx="652" cy="255" r="9"/><text class="no-text" x="652" y="259">24</text>
-  <text class="name" x="652" y="276">Anand</text>
-  <text class="name" x="652" y="289">Vihar</text>
-  <text class="state" x="91" y="640">HARYANA</text>
+  <circle class="no" cx="376" cy="70" r="9"/><text class="no-text" x="376" y="74">23</text>
+  <text class="name crossed" x="376" y="91">Jahangirpuri</text>
+  <path d="M 697 271 L 662 280" stroke="#1f2937" stroke-width="1"/>
+  <circle class="no" cx="662" cy="280" r="9"/><text class="no-text" x="662" y="284">24</text>
+  <text class="name" x="735" y="275">Anand Vihar</text>
+  <text class="state" x="114" y="640">HARYANA</text>
   <text class="state" x="696" y="124">UTTAR PRADESH</text>
   <text class="water-name" x="656" y="575">Yamuna</text>
   </g>
@@ -137,8 +151,9 @@
     <rect class="avoid" x="610" y="753" width="16" height="16" rx="3"/><text x="634" y="766">Take care after dark</text>
     <rect class="airport" x="40" y="783" width="16" height="16" rx="3"/><text x="64" y="796">Airport</text>
     <rect class="no" x="230" y="783" width="16" height="16" rx="3"/><text x="238" y="795" style="fill:#fff;font-size:11px;font-weight:700;text-anchor:middle">T</text><text x="254" y="796">Main train station</text>
-    <rect class="water" x="420" y="783" width="16" height="16" rx="3"/><text x="444" y="796">Water</text>
-    <rect class="land" x="610" y="783" width="16" height="16" rx="3"/><text x="634" y="796">Not covered</text>
+    <path class="rail" d="M 418 791 H 438"/><path class="rail-dash" d="M 418 791 H 438" style="stroke-dasharray:4 4"/><text x="444" y="796">Main railway line</text>
+    <rect class="water" x="610" y="783" width="16" height="16" rx="3"/><text x="634" y="796">Water</text>
+    <rect class="land" x="40" y="813" width="16" height="16" rx="3"/><text x="64" y="826">Not covered</text>
   </g>
   <text x="760" y="835" fill="#6b7280" font-size="11" text-anchor="end">Shapes simplified from OpenStreetMap data, © OpenStreetMap contributors</text>
 </svg>

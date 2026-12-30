@@ -17,9 +17,19 @@ icon: map-pinned
 
 ### Region map
 
-![Map of Delhi, Noida and Gurugram with 24 numbered areas on both sides of the Yamuna river](images/delhi-regions.svg)
+![Map of Delhi, Noida and Gurugram with 24 numbered areas on both sides of the Yamuna river, and the main railway lines](images/delhi-regions.svg)
 
 This map is schematic: positions are roughly right, but shapes are simplified and enlarged, so they are not official boundaries. Each colour shows an area's main character, though most areas are mixed. Blank land inside the dashed boundary is not covered.
+
+The striped lines are the main long-distance railways, which meet around New Delhi station (marked T) and Old Delhi station. They run:
+
+- **North** towards Punjab
+- **West** towards Rohtak
+- **South-west** past Gurugram towards Rajasthan
+- **South** towards Mathura and Mumbai
+- **East** towards Ghaziabad and Uttar Pradesh, by two routes: through Shahdara and through Anand Vihar
+
+The metro, the local Ring Railway and smaller branch lines are not shown.
 
 ### Street map
 

@@ -21,6 +21,9 @@
     .avoid { fill: #ee9f9f; }
     .airport { fill: #9fd6d2; }
     .park { fill: #8dbb86; }
+    .rail { fill: none; stroke: #374151; stroke-width: 4; stroke-linejoin: round; }
+    .rail-dash { fill: none; stroke: #ffffff; stroke-width: 2; stroke-dasharray: 7 7; }
+    .crossed { stroke: #ffffff; stroke-width: 3; stroke-opacity: .8; stroke-linejoin: round; paint-order: stroke; }
     .no { fill: #1f2937; }
     .no-text { fill: #ffffff; font-size: 11px; font-weight: 700; text-anchor: middle; }
     .name { fill: #1f2937; font-size: 12px; font-weight: 700; text-anchor: middle; }
@@ -68,6 +71,10 @@
   <path class="region mixed" d="M 539 512 C 538 515, 536 520, 538 523 C 541 527, 552 528, 557 534 C 563 540, 565 560, 576 562 C 588 565, 620 553, 630 550 C 633 549, 635 547, 636 545 C 638 542, 639 538, 639 534 C 638 530, 638 523, 636 518 C 632 512, 622 504, 618 497 C 614 491, 615 483, 612 478 C 608 472, 603 465, 596 461 C 589 458, 574 455, 566 456 C 558 456, 549 462, 546 465 C 543 467, 544 472, 544 475 C 544 479, 549 485, 549 490 C 548 496, 541 506, 539 512 Z"/>
   <path class="region mixed" d="M 635 554 C 625 556, 590 565, 580 568 C 578 569, 576 572, 576 575 C 577 584, 581 612, 587 622 C 590 629, 603 629, 608 634 C 612 637, 612 644, 615 648 C 620 653, 628 659, 633 661 C 638 664, 644 664, 649 664 C 656 664, 669 661, 675 659 C 678 658, 681 656, 683 654 C 685 652, 689 648, 690 644 C 692 640, 694 634, 695 629 C 695 623, 693 616, 691 611 C 688 606, 684 601, 680 598 C 674 594, 660 592, 655 587 C 650 582, 651 571, 648 566 C 647 562, 643 558, 641 556 C 639 555, 637 554, 635 554 Z"/>
   <path class="region airport" d="M 648 672 C 647 678, 648 691, 649 699 C 649 706, 651 716, 653 720 C 654 723, 656 726, 659 726 C 670 726, 701 723, 719 721 C 736 719, 759 714, 769 711 C 773 710, 777 706, 778 702 C 779 698, 780 689, 777 683 C 773 676, 764 664, 755 661 C 745 657, 728 664, 719 664 C 713 664, 708 659, 703 660 C 692 660, 666 664, 657 666 C 653 666, 649 669, 648 672 Z"/>
+  <path class="rail" d="M 181 742 C 182 739, 183 730, 185 725 C 194 705, 224 648, 234 627 C 239 618, 242 605, 244 598 C 245 593, 244 588, 243 584 C 240 576, 232 560, 229 552 C 227 545, 224 538, 224 532 C 228 496, 245 385, 248 337 C 251 306, 243 275, 245 244 C 249 207, 266 154, 268 112 C 270 72, 259 12, 257 -8"/>
+  <path class="rail-dash" d="M 181 742 C 182 739, 183 730, 185 725 C 194 705, 224 648, 234 627 C 239 618, 242 605, 244 598 C 245 593, 244 588, 243 584 C 240 576, 232 560, 229 552 C 227 545, 224 538, 224 532 C 228 496, 245 385, 248 337 C 251 306, 243 275, 245 244 C 249 207, 266 154, 268 112 C 270 72, 259 12, 257 -8"/>
+  <path class="rail" d="M 216 806 C 217 803, 221 796, 222 791 C 224 784, 225 769, 225 763 C 225 761, 225 758, 223 756 C 222 753, 216 749, 214 745 C 212 743, 211 740, 211 737 C 210 726, 210 692, 211 679 C 211 672, 213 665, 217 659 C 231 635, 275 563, 298 535 C 314 516, 340 499, 354 489 C 363 482, 374 478, 382 471 C 391 464, 404 450, 410 441 C 414 435, 417 427, 418 420 C 419 408, 414 389, 419 375 C 426 358, 447 337, 457 321 C 465 309, 469 293, 477 282 C 485 270, 495 259, 507 252 C 520 245, 540 240, 552 238 C 562 235, 572 233, 582 235 C 597 237, 626 248, 637 251 C 640 251, 644 251, 647 250 C 657 245, 681 236, 696 226 C 718 211, 766 170, 780 159"/>
+  <path class="rail-dash" d="M 216 806 C 217 803, 221 796, 222 791 C 224 784, 225 769, 225 763 C 225 761, 225 758, 223 756 C 222 753, 216 749, 214 745 C 212 743, 211 740, 211 737 C 210 726, 210 692, 211 679 C 211 672, 213 665, 217 659 C 231 635, 275 563, 298 535 C 314 516, 340 499, 354 489 C 363 482, 374 478, 382 471 C 391 464, 404 450, 410 441 C 414 435, 417 427, 418 420 C 419 408, 414 389, 419 375 C 426 358, 447 337, 457 321 C 465 309, 469 293, 477 282 C 485 270, 495 259, 507 252 C 520 245, 540 240, 552 238 C 562 235, 572 233, 582 235 C 597 237, 626 248, 637 251 C 640 251, 644 251, 647 250 C 657 245, 681 236, 696 226 C 718 211, 766 170, 780 159"/>
   <path d="M 122 831 L 206 827" stroke="#1f2937" stroke-width="1"/>
   <circle class="no" cx="206" cy="827" r="9"/><text class="no-text" x="206" y="831">1</text>
   <text class="name" x="87" y="829">Fort,</text>
@@ -75,15 +82,15 @@
   <path d="M 114 902 L 163 889" stroke="#1f2937" stroke-width="1"/>
   <circle class="no" cx="163" cy="889" r="9"/><text class="no-text" x="163" y="893">2</text>
   <text class="name" x="92" y="906">Colaba</text>
-  <path d="M 289 804 L 214 777" stroke="#1f2937" stroke-width="1"/>
-  <circle class="no" cx="214" cy="777" r="9"/><text class="no-text" x="214" y="781">3</text>
+  <path d="M 289 804 L 209 777" stroke="#1f2937" stroke-width="1"/>
+  <circle class="no" cx="209" cy="777" r="9"/><text class="no-text" x="209" y="781">3</text>
   <text class="name" x="324" y="801">Kalbadevi,</text>
   <text class="name" x="324" y="814">Dongri</text>
   <path d="M 116 769 L 164 757" stroke="#1f2937" stroke-width="1"/>
   <circle class="no" cx="164" cy="757" r="9"/><text class="no-text" x="164" y="761">4</text>
   <text class="name" x="74" y="773">Malabar Hill</text>
-  <path d="M 299 733 L 217 733" stroke="#1f2937" stroke-width="1"/>
-  <circle class="no" cx="217" cy="733" r="9"/><text class="no-text" x="217" y="737">5</text>
+  <path d="M 299 733 L 224 733" stroke="#1f2937" stroke-width="1"/>
+  <circle class="no" cx="224" cy="733" r="9"/><text class="no-text" x="224" y="737">5</text>
   <text class="name" x="324" y="737">Byculla</text>
   <path d="M 130 673 L 190 677" stroke="#1f2937" stroke-width="1"/>
   <circle class="no" cx="190" cy="677" r="9"/><text class="no-text" x="190" y="681">6</text>
@@ -92,8 +99,8 @@
   <path d="M 300 680 L 246 676" stroke="#1f2937" stroke-width="1"/>
   <circle class="no" cx="246" cy="676" r="9"/><text class="no-text" x="246" y="680">7</text>
   <text class="name" x="341" y="684">Parel, Sewri</text>
-  <path d="M 140 597 L 240 593" stroke="#1f2937" stroke-width="1"/>
-  <circle class="no" cx="240" cy="593" r="9"/><text class="no-text" x="240" y="597">8</text>
+  <path d="M 140 597 L 254 574" stroke="#1f2937" stroke-width="1"/>
+  <circle class="no" cx="254" cy="574" r="9"/><text class="no-text" x="254" y="578">8</text>
   <text class="name" x="118" y="595">Dadar,</text>
   <text class="name" x="118" y="608">Mahim</text>
   <circle class="no" cx="279" cy="596" r="9"/><text class="no-text" x="279" y="600">9</text>
@@ -128,17 +135,17 @@
   <text class="name" x="421" y="490">Ghatkopar</text>
   <circle class="no" cx="387" cy="402" r="9"/><text class="no-text" x="387" y="406">20</text>
   <text class="name" x="387" y="423">Powai</text>
-  <circle class="no" cx="446" cy="349" r="9"/><text class="no-text" x="446" y="353">21</text>
-  <text class="name" x="446" y="370">Vikhroli,</text>
-  <text class="name" x="446" y="383">Bhandup</text>
-  <circle class="no" cx="490" cy="284" r="9"/><text class="no-text" x="490" y="288">22</text>
-  <text class="name" x="490" y="305">Mulund</text>
-  <circle class="no" cx="268" cy="303" r="9"/><text class="no-text" x="268" y="307">23</text>
-  <text class="name" x="268" y="324">Goregaon</text>
+  <circle class="no" cx="459" cy="363" r="9"/><text class="no-text" x="459" y="367">21</text>
+  <text class="name" x="459" y="384">Vikhroli,</text>
+  <text class="name" x="459" y="397">Bhandup</text>
+  <circle class="no" cx="496" cy="290" r="9"/><text class="no-text" x="496" y="294">22</text>
+  <text class="name" x="496" y="311">Mulund</text>
+  <circle class="no" cx="285" cy="303" r="9"/><text class="no-text" x="285" y="307">23</text>
+  <text class="name" x="285" y="324">Goregaon</text>
   <circle class="no" cx="172" cy="244" r="9"/><text class="no-text" x="172" y="248">24</text>
   <text class="name" x="172" y="265">Malad</text>
-  <circle class="no" cx="281" cy="199" r="9"/><text class="no-text" x="281" y="203">25</text>
-  <text class="name" x="281" y="220">Kandivali</text>
+  <circle class="no" cx="289" cy="196" r="9"/><text class="no-text" x="289" y="200">25</text>
+  <text class="name" x="289" y="217">Kandivali</text>
   <circle class="no" cx="221" cy="107" r="9"/><text class="no-text" x="221" y="111">26</text>
   <text class="name" x="221" y="128">Borivali,</text>
   <text class="name" x="221" y="141">Dahisar</text>
@@ -161,7 +168,7 @@
   <text class="water-name" x="70" y="368">ARABIAN SEA</text>
   <text class="water-name" x="519" y="627">Thane Creek</text>
   <text class="water-name" x="357" y="868">Mumbai Harbour</text>
-  <text class="state" x="237" y="36">MIRA ROAD</text>
+  <text class="state" x="189" y="36">MIRA ROAD</text>
   <text class="state" x="693" y="455">NAVI MUMBAI</text>
   </g>
 
@@ -179,8 +186,9 @@
     <rect class="airport" x="420" y="989" width="16" height="16" rx="3"/><text x="444" y="1002">Airport</text>
     <rect class="park" x="610" y="989" width="16" height="16" rx="3"/><text x="634" y="1002">National park</text>
     <rect class="no" x="40" y="1019" width="16" height="16" rx="3"/><text x="48" y="1031" style="fill:#fff;font-size:11px;font-weight:700;text-anchor:middle">T</text><text x="64" y="1032">Main train station</text>
-    <rect class="water" x="230" y="1019" width="16" height="16" rx="3"/><text x="254" y="1032">Water</text>
-    <rect class="land" x="420" y="1019" width="16" height="16" rx="3"/><text x="444" y="1032">Not covered</text>
+    <path class="rail" d="M 228 1027 H 248"/><path class="rail-dash" d="M 228 1027 H 248" style="stroke-dasharray:4 4"/><text x="254" y="1032">Main railway line</text>
+    <rect class="water" x="420" y="1019" width="16" height="16" rx="3"/><text x="444" y="1032">Water</text>
+    <rect class="land" x="610" y="1019" width="16" height="16" rx="3"/><text x="634" y="1032">Not covered</text>
   </g>
   <text x="760" y="1071" fill="#6b7280" font-size="11" text-anchor="end">Shapes simplified from OpenStreetMap data, © OpenStreetMap contributors</text>
 </svg>

@@ -7,6 +7,7 @@ See README.md in this folder for the config format.
 Downloaded outlines are cached in temp/city-map/ (ignored by git). Add --refresh
 to download them again.
 """
+import heapq
 import json
 import math
 import sys
@@ -81,6 +82,12 @@ def load_coast(slug, b, refresh):
     return fetch(f"{slug}-coast.json", "https://overpass-api.de/api/interpreter", {"data": q}, refresh)["elements"]
 
 
+def load_tracks(slug, b, refresh):
+    q = (f'[out:json][timeout:40];way["railway"="rail"]["service"!~"."]'
+         f'({b["south"]},{b["west"]},{b["north"]},{b["east"]});out tags geom;')
+    return fetch(f"{slug}-tracks.json", "https://overpass-api.de/api/interpreter", {"data": q}, refresh)["elements"]
+
+
 def osm_id(x):
     """Plain numbers in the config are relations; ways are written as "W123"."""
     return x if isinstance(x, str) else f"R{x}"
@@ -111,6 +118,50 @@ def find_sea(coast, frame):
                 for i in tree.query(p, predicate="within"):
                     votes[i] += side * n
     return unary_union([g for g, v in zip(pieces, votes) if v > 0])
+
+
+def trace_railway(ways, via):
+    """Follow the mapped tracks through the [lat, lon] points in `via`.
+
+    Track names in OpenStreetMap are inconsistent and parallel tracks are often
+    not connected, so each leg may start and end on any track near its points.
+    """
+    def km(p, q):
+        return math.hypot((p[0] - q[0]) * 110.9, (p[1] - q[1]) * 111.2 * math.cos(math.radians(p[0])))
+    links = {}
+    for w in ways:
+        cost = 1 if w["tags"].get("usage") == "main" else 3
+        q = [(p["lat"], p["lon"]) for p in w["geometry"]]
+        for u, v in zip(q, q[1:]):
+            links.setdefault(u, []).append((v, km(u, v) * cost))
+            links.setdefault(v, []).append((u, km(u, v) * cost))
+    near = [{p for p in links if km(p, v) < .4} for v in via]
+    for v, n in zip(via, near):
+        if not n:
+            sys.exit(f"No railway track within 0.4 km of {v}")
+    line = []
+    for i, (start, goal) in enumerate(zip(near, near[1:])):
+        best, back = {p: km(p, via[i]) * 5 for p in start}, {}
+        queue, done = [(d, p) for p, d in best.items()], None
+        heapq.heapify(queue)
+        while queue:
+            d, p = heapq.heappop(queue)
+            if d > best[p]:
+                continue
+            if p in goal:
+                done = p
+                break
+            for r, c in links[p]:
+                if d + c < best.get(r, math.inf):
+                    best[r], back[r] = d + c, p
+                    heapq.heappush(queue, (d + c, r))
+        if done is None:
+            sys.exit(f"The tracks do not connect {via[i]} and {via[i + 1]}; add a point between them")
+        leg = [done]
+        while leg[-1] in back:
+            leg.append(back[leg[-1]])
+        line += leg[::-1]
+    return LineString([(lon, lat) for lat, lon in line])
 
 
 def polygons(g):
@@ -207,6 +258,18 @@ def main():
     if not open_water.is_empty:
         water = water.union(open_water.buffer(2, quad_segs=3)).simplify(.5)
 
+    tracks = load_tracks(slug, b, refresh) if cfg.get("railways") else []
+    railways = []
+    for via in cfg.get("railways", []):
+        q = list(project(trace_railway(tracks, via)).simplify(1.5).coords)
+        for end in (0, -1):  # join a branch to the line it leaves or meets
+            near = [r.interpolate(r.project(Point(q[end]))) for r in railways if r.distance(Point(q[end])) < 15]
+            if near:
+                p = min(near, key=Point(q[end]).distance)
+                q.insert(0 if end == 0 else len(q), (p.x, p.y))
+        railways.append(LineString(q))
+    rail_strip = unary_union([r.buffer(4) for r in railways])
+
     # Starting shapes: real outlines, plus ellipses or hand-drawn polygons.
     geo = []
     for a in areas:
@@ -247,7 +310,10 @@ def main():
     .water-name {{ fill: #2f6ea8; font-size: 13px; font-style: italic; text-anchor: middle; }}
     .state {{ fill: #6b7280; font-size: 13px; letter-spacing: 1px; text-anchor: middle; }}
     .region {{ stroke: #ffffff; stroke-width: 2.5; stroke-linejoin: round; }}
-''' + "".join(f"    .{k} {{ fill: {v[0]}; }}\n" for k, v in TYPES.items()) + f'''    .no {{ fill: #1f2937; }}
+''' + "".join(f"    .{k} {{ fill: {v[0]}; }}\n" for k, v in TYPES.items()) + ('''    .rail { fill: none; stroke: #374151; stroke-width: 4; stroke-linejoin: round; }
+    .rail-dash { fill: none; stroke: #ffffff; stroke-width: 2; stroke-dasharray: 7 7; }
+    .crossed { stroke: #ffffff; stroke-width: 3; stroke-opacity: .8; stroke-linejoin: round; paint-order: stroke; }
+''' if railways else "") + f'''    .no {{ fill: #1f2937; }}
     .no-text {{ fill: #ffffff; font-size: 11px; font-weight: 700; text-anchor: middle; }}
     .name {{ fill: #1f2937; font-size: 12px; font-weight: 700; text-anchor: middle; }}
     .marker {{ fill: #1f2937; stroke: #ffffff; stroke-width: 1.5; }}
@@ -267,6 +333,9 @@ def main():
             for g in polygons(open_water)]
     out += [f'  <path class="river" d="{svg_path(r, 3, closed=False)}"/>' for r in rivers]
     out += [f'  <path class="region {a["type"]}" d="{svg_path(g.exterior, 2.2)}"/>' for a, g in zip(areas, geo)]
+    for r in railways:
+        d = svg_path(r, 2, closed=False)
+        out += [f'  <path class="rail" d="{d}"/>', f'  <path class="rail-dash" d="{d}"/>']
 
     station = project(Point(cfg["station"][1], cfg["station"][0]))
     problems = 0
@@ -276,7 +345,7 @@ def main():
         if "label_at" in a:  # number inside the area, name beside it with a line between them
             x0, y0, x1, y1 = g.bounds
             spots = [Point(x0 + (x1 - x0) * i / 20, y0 + (y1 - y0) * j / 20) for i in range(21) for j in range(21)]
-            spots = [s for s in spots if g.buffer(-10).contains(s) and s.distance(station) > 19] or [g.representative_point()]
+            spots = [s for s in spots if g.buffer(-10).contains(s) and s.distance(station) > 19 and s.distance(rail_strip) > 9] or [s for s in spots if g.buffer(-10).contains(s) and s.distance(station) > 19] or [g.representative_point()]
             c = min(spots, key=lambda s: s.distance(g.centroid))
             q = project(Point(a["label_at"][1], a["label_at"][0]))
             end = q.x + (w / 2 + 3) * (1 if c.x > q.x else -1)
@@ -293,17 +362,20 @@ def main():
                 area = box(x - w / 2 - 1, y - h / 2 + 18, x + w / 2 + 1, y + h / 2).union(
                     box(x - 10, y - h / 2 - 1, x + 10, y - h / 2 + 19))
                 spill = area.difference(g).area + 5 * area.intersection(station.buffer(11)).area
-                cand = ((spill, Point(x, y).distance(g.centroid)), x, y)
+                crossed = area.intersection(rail_strip).area
+                cand = ((spill + crossed / 2, Point(x, y).distance(g.centroid)), x, y, spill)
                 if best is None or cand[0] < best[0]:
                     best = cand
-        (spill, _), x, y = best
+        _, x, y, spill = best
         t = y - h / 2 + 9
         labels.append(box(x - w / 2, y - h / 2, x + w / 2, y + h / 2))
+        text = unary_union([box(x - len(s) * 3.2, t + 11 + 13 * k, x + len(s) * 3.2, t + 24 + 13 * k) for k, s in enumerate(lines)])
+        cls = "name crossed" if text.intersects(rail_strip) else "name"
         if spill > 150:
             problems += 1
             print(f"Label does not fit: {n} {' '.join(lines)} (raise its grow value or shorten the label)")
         out.append(f'  <circle class="no" cx="{x:.0f}" cy="{t:.0f}" r="9"/><text class="no-text" x="{x:.0f}" y="{t + 4:.0f}">{n}</text>')
-        out += [f'  <text class="name" x="{x:.0f}" y="{t + 21 + 13 * k:.0f}">{s}</text>' for k, s in enumerate(lines)]
+        out += [f'  <text class="{cls}" x="{x:.0f}" y="{t + 21 + 13 * k:.0f}">{s}</text>' for k, s in enumerate(lines)]
     for i in range(len(areas)):
         for j in range(i):
             for what, group in (("Areas", geo), ("Labels", labels)):
@@ -323,11 +395,15 @@ def main():
   <g class="key">''')
     shown = {a["type"] for a in areas}
     key = [(k, cfg.get("legend", {}).get(k, v[1])) for k, v in TYPES.items() if k in shown] + [("T", "Main train station")]
+    key += [("rail", "Main railway line")] if railways else []
     key += [("water", "Water")] if rivers or not open_water.is_empty else []
     key += [("land" if "boundary" in cfg else "outside", "Not covered")]
     for i, (k, text) in enumerate(key):
         x, y = 40 + 190 * (i % 4), height + 42 + 30 * (i // 4)
         swatch = f'<rect class="{"no" if k == "T" else k}" x="{x}" y="{y}" width="16" height="16" rx="3"/>'
+        if k == "rail":
+            d = f"M {x - 2} {y + 8} H {x + 18}"
+            swatch = f'<path class="rail" d="{d}"/><path class="rail-dash" d="{d}" style="stroke-dasharray:4 4"/>'
         if k == "outside":
             swatch = swatch.replace("/>", ' stroke="#b9b4a7"/>')
         if k == "T":

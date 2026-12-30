@@ -17,9 +17,11 @@ icon: map-pinned
 
 ### Region map
 
-![Map of Mumbai, Thane and Navi Mumbai with 32 numbered areas, the coastline, Thane Creek and the national park](images/mumbai-regions.svg)
+![Map of Mumbai, Thane and Navi Mumbai with 32 numbered areas, the coastline, Thane Creek, the national park and the two main railway lines](images/mumbai-regions.svg)
 
 This map is schematic: positions are roughly right, but shapes are simplified, so they are not official boundaries. Each colour shows an area's main character, though most areas are mixed.
+
+The striped lines are the two main long-distance railways. The Western line starts at Mumbai Central and runs north towards Gujarat and Delhi. The Central line starts at CSMT, marked T, and runs north-east through Thane towards Pune, the south and the east. Local-only lines, the metro and the line through Panvel towards Goa are not shown.
 
 ### Street map
 

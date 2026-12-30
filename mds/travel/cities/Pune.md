@@ -17,9 +17,17 @@ icon: map-pinned
 
 ### Region map
 
-![Map of Pune and Pimpri-Chinchwad with 29 numbered areas around the Mula, Mutha and Pavana rivers](images/pune-regions.svg)
+![Map of Pune and Pimpri-Chinchwad with 29 numbered areas around the Mula, Mutha and Pavana rivers, and the main railway lines](images/pune-regions.svg)
 
 This map is schematic: positions are roughly right, but shapes are simplified and enlarged, so they are not official boundaries. Each colour shows an area's main character, though most areas are mixed. Blank land is not covered.
+
+The striped lines are the main long-distance railways, which meet at Pune Junction (marked T). They run:
+
+- **North-west** through Pimpri-Chinchwad towards Lonavala and Mumbai
+- **East** past Hadapsar station towards Solapur
+- **South-east** towards Satara and Kolhapur
+
+The metro is not shown.
 
 ### Street map
 

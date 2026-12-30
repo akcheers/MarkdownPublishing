@@ -20,6 +20,7 @@ Copy `cities/delhi.json` and change it. Coordinates are `[latitude, longitude]`;
 | `rivers` | River names as tagged in OpenStreetMap (`name` or `name:en`); leave out if there are none |
 | `coast` | `true` to draw the sea and tidal creeks from the mapped coastline |
 | `lakes` | Ids of lakes to draw |
+| `railways` | Main railway lines to draw. Each is a list of `[lat, lon]` points, such as stations, that the line passes through; the script follows the mapped tracks between them. Start a branch at its junction, and list it after the line it joins |
 | `station` | Position of the main train station |
 | `texts` | Extra labels; `class` is `state` or `water-name` |
 | `legend` | Optional replacement text for a type in the key |
