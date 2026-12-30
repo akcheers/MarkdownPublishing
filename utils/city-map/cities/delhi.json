@@ -1,0 +1,39 @@
+{
+  "name": "Delhi",
+  "bounds": { "west": 76.985, "east": 77.382, "north": 28.765, "south": 28.452 },
+  "boundary": 1942586,
+  "rivers": ["Yamuna River"],
+  "station": [28.6425, 77.2195],
+  "legend": { "avoid": "Take care after dark" },
+  "texts": [
+    { "text": "HARYANA", "class": "state", "at": [28.480, 77.022] },
+    { "text": "UTTAR PRADESH", "class": "state", "at": [28.717, 77.338] },
+    { "text": "Yamuna", "class": "water-name", "at": [28.510, 77.317] }
+  ],
+  "areas": [
+    { "label": ["Connaught", "Place"], "type": "centre", "ellipses": [[28.629, 77.213, 2.1, 1.7]], "grow": 0.6 },
+    { "label": ["Old Delhi"], "type": "mixed", "polygon": [[28.668, 77.229], [28.657, 77.244], [28.641, 77.242], [28.645, 77.222], [28.657, 77.215], [28.667, 77.218]], "grow": 1.1 },
+    { "label": ["Lutyens’ Delhi,", "Chanakyapuri"], "type": "government", "osm": [21180662, 2848066], "grow": 0.4 },
+    { "label": ["Delhi", "Cantonment"], "type": "government", "osm": [3492183], "grow": 0.3 },
+    { "label": ["Karol Bagh"], "type": "mixed", "osm": [3478656, 3573137, 3717708], "grow": 1.3 },
+    { "label": ["Civil Lines"], "type": "mixed", "osm": [3866786, 3859702], "grow": 1.9 },
+    { "label": ["Pitampura"], "type": "mixed", "osm": [3554104], "grow": 1.9 },
+    { "label": ["Rohini"], "type": "mixed", "osm": [3509673], "grow": 0.4 },
+    { "label": ["Punjabi Bagh,", "Rajouri Garden"], "type": "mixed", "osm": [3682298, 3546537], "grow": 1.9 },
+    { "label": ["Janakpuri"], "type": "mixed", "osm": [3448436, 3448369], "grow": 1.2 },
+    { "label": ["Dwarka"], "type": "mixed", "osm": [2816412], "grow": 0.4 },
+    { "label": ["Vasant Vihar,", "Vasant Kunj"], "type": "upscale", "osm": [3646066, 3562238], "grow": 1.5 },
+    { "label": ["Hauz Khas"], "type": "nightlife", "ellipses": [[28.551, 77.198, 1.3, 1.4]], "grow": 1.2 },
+    { "label": ["Saket"], "type": "nightlife", "osm": [3662630, 3662628], "grow": 1.6 },
+    { "label": ["Greater", "Kailash"], "type": "upscale", "osm": [3658913, 3592419, 3661999, 3570572], "grow": 1.2 },
+    { "label": ["Nehru Place,", "Okhla"], "type": "business", "osm": [3570468, 3670761, 3670762], "grow": 1.5 },
+    { "label": ["Pragati", "Maidan"], "type": "events", "ellipses": [[28.609, 77.243, 1.8, 1.8]], "grow": 1.0 },
+    { "label": ["Laxmi Nagar,", "Mayur Vihar"], "type": "mixed", "osm": [3807287, 3679847, 3803951, 3813401], "grow": 1.5 },
+    { "label": ["Shahdara"], "type": "mixed", "osm": [3812076, 3812268], "ellipses": [[28.675, 77.288, 1.5]], "grow": 1.4 },
+    { "label": ["Noida"], "type": "business", "osm": [18814682], "grow": 0 },
+    { "label": ["Gurugram", "(Cyber City)"], "type": "business", "osm": [3587101, 3578808, 3579913, 3583036, 3580927, 3586366], "grow": 1.4 },
+    { "label": ["Airport,", "Aerocity"], "type": "airport", "osm": [19597141], "grow": 0.3 },
+    { "label": ["Jahangirpuri"], "type": "avoid", "ellipses": [[28.728, 77.166, 1.7, 1.4]], "grow": 1.0 },
+    { "label": ["Anand", "Vihar"], "type": "avoid", "ellipses": [[28.649, 77.314, 1.3, 1.3]], "grow": 0.6 }
+  ]
+}

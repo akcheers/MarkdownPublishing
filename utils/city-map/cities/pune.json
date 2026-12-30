@@ -1,0 +1,41 @@
+{
+  "name": "Pune",
+  "bounds": { "west": 73.702, "east": 73.996, "north": 18.675, "south": 18.430 },
+  "rivers": ["Mula", "Mutha", "Mula-Mutha", "Pavana", "Pavana River"],
+  "station": [18.5289, 73.8744],
+  "texts": [
+    { "text": "Mula", "class": "water-name", "at": [18.5665, 73.7450] },
+    { "text": "Mula-Mutha", "class": "water-name", "at": [18.5430, 73.9790] }
+  ],
+  "areas": [
+    {"label": ["Shivajinagar,", "Deccan"], "type": "centre", "ellipses": [[18.529, 73.848, 0.9], [18.519, 73.842, 0.7], [18.531, 73.837, 0.8], [18.539, 73.836, 0.8], [18.529, 73.842, 1.6, 0.9]], "grow": 0.9},
+    {"label": ["Old City", "(Peths)"], "type": "mixed", "ellipses": [[18.513, 73.858, 1.5, 1.1], [18.510, 73.852, 0.9], [18.521, 73.863, 0.9]], "grow": 0.8},
+    {"label": ["Camp"], "type": "government", "osm": ["W53730045"], "ellipses": [[18.513, 73.88, 0.8], [18.501, 73.889, 0.6], [18.494, 73.885, 1.0]], "grow": 0.7},
+    {"label": ["Koregaon", "Park"], "type": "nightlife", "ellipses": [[18.537, 73.894, 0.9], [18.537, 73.884, 0.7], [18.527, 73.902, 0.9]], "grow": 0.8},
+    {"label": ["Erandwane"], "type": "upscale", "ellipses": [[18.509, 73.826, 1.7, 1.0], [18.514, 73.831, 1.1]], "grow": 0.8},
+    {"label": ["Kothrud"], "type": "mixed", "osm": [19586503], "ellipses": [[18.489, 73.821, 0.8], [18.483, 73.803, 0.7]], "grow": 0.8},
+    {"label": ["Swargate,", "Bibwewadi"], "type": "mixed", "ellipses": [[18.497, 73.861, 0.9], [18.49, 73.85, 0.8], [18.478, 73.866, 0.9]], "grow": 0.8},
+    {"label": ["Sinhagad", "Road"], "type": "mixed", "ellipses": [[18.475, 73.823, 0.8], [18.463, 73.822, 0.8], [18.45, 73.817, 0.8]], "grow": 0.9},
+    {"label": ["Katraj"], "type": "mixed", "ellipses": [[18.454, 73.856, 0.9], [18.464, 73.853, 0.7]], "grow": 0.9},
+    {"label": ["Kondhwa"], "type": "mixed", "ellipses": [[18.47, 73.892, 1.0], [18.458, 73.89, 0.7]], "grow": 1.0},
+    {"label": ["Wanawadi"], "type": "mixed", "ellipses": [[18.49, 73.905, 0.9], [18.503, 73.905, 0.5]], "grow": 0.8},
+    {"label": ["Hadapsar,", "Magarpatta"], "type": "business", "ellipses": [[18.513, 73.929, 0.9], [18.5, 73.938, 1.1], [18.49, 73.95, 0.8]], "grow": 1.0},
+    {"label": ["Mundhwa"], "type": "mixed", "ellipses": [[18.530, 73.930, 1.5, 1.1]], "grow": 0.9},
+    {"label": ["Kharadi"], "type": "business", "ellipses": [[18.551, 73.942, 1.0], [18.553, 73.953, 0.8]], "grow": 1.0},
+    {"label": ["Viman Nagar,", "Kalyani Nagar"], "type": "business", "ellipses": [[18.565, 73.915, 1.2, 0.9], [18.549, 73.905, 1.0, 0.8], [18.557, 73.914, 1.5, 0.8]], "grow": 0.9},
+    {"label": ["Airport"], "type": "airport", "osm": ["W481312177"], "grow": 0.5},
+    {"label": ["Yerawada"], "type": "mixed", "ellipses": [[18.555, 73.886, 0.8], [18.573, 73.88, 0.8]], "grow": 0.9},
+    {"label": ["Khadki, Dighi"], "type": "government", "osm": ["W106618528", "W106620396"], "ellipses": [[18.553, 73.842, 0.8], [18.604, 73.885, 1.2, 2.2]], "grow": 0.4},
+    {"label": ["Aundh"], "type": "upscale", "ellipses": [[18.562, 73.81, 1.0]], "grow": 0.8},
+    {"label": ["Baner,", "Balewadi"], "type": "nightlife", "ellipses": [[18.559, 73.787, 0.9], [18.568, 73.777, 0.8], [18.577, 73.764, 0.8]], "grow": 0.8},
+    {"label": ["Pashan,", "Bavdhan"], "type": "mixed", "ellipses": [[18.539, 73.793, 0.8], [18.524, 73.777, 0.9]], "grow": 0.9},
+    {"label": ["Hinjawadi"], "type": "business", "ellipses": [[18.592, 73.738, 1.0], [18.59, 73.722, 0.9], [18.585, 73.715, 0.9]], "grow": 0.9},
+    {"label": ["Wakad, Pimple", "Saudagar"], "type": "mixed", "ellipses": [[18.602, 73.766, 0.9], [18.598, 73.784, 0.8], [18.595, 73.798, 0.8]], "grow": 0.8},
+    {"label": ["Sangvi"], "type": "mixed", "ellipses": [[18.576, 73.817, 1.1, 0.8], [18.587, 73.819, 1.1, 0.8]], "grow": 0.8},
+    {"label": ["Pimpri,", "Chinchwad"], "type": "business", "ellipses": [[18.622, 73.803, 1.0], [18.632, 73.788, 1.0], [18.64, 73.808, 1.0]], "grow": 0.8},
+    {"label": ["Bhosari"], "type": "business", "ellipses": [[18.628, 73.845, 1.0], [18.636, 73.835, 0.9]], "grow": 0.9},
+    {"label": ["Nigdi,", "Akurdi"], "type": "mixed", "ellipses": [[18.657, 73.772, 0.9], [18.648, 73.768, 0.8]], "grow": 0.9},
+    {"label": ["Wagholi"], "type": "mixed", "ellipses": [[18.58, 73.982, 1.0]], "grow": 1.0},
+    {"label": ["NDA,", "Khadakwasla"], "type": "government", "osm": ["W91716246"], "ellipses": [[18.462, 73.768, 1.9, 1.5]], "grow": 0.6}
+  ]
+}

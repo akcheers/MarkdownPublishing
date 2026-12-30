@@ -118,5 +118,10 @@ nav:
     Skin Care Chemicals: mds/skincare/SkinCareChemicals.md
   Travel:
     Indian Railways: mds/travel/IndianRailways.md
+    Cities:
+      Delhi: mds/travel/cities/Delhi.md
+      Mumbai: mds/travel/cities/Mumbai.md
+      Pune: mds/travel/cities/Pune.md
+      City Template: mds/travel/cities/_template.md
   Utils:
     Utils: mds/utils/Utils.md
